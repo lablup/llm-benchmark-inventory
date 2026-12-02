@@ -388,3 +388,11 @@ whitespace removed, so a URL broken across a line counts) and, when nothing is
 found, `claude_approval.defer_missing_link` holds the paper as "공식 저장소 링크
 없음" with a retry after 30 days (a later arXiv version may add the link) and no
 Claude call. The status page and the daily line show it as "공식 링크 없음".
+
+## 25. Keep re-investigation of held papers manual (2026-12-02)
+
+A paper held as "근거 부족 보류" has no automatic retry, unlike the three earlier
+stops (PDF extraction, missing link, card fetch). An automatic path (retry after 30
+and 90 days, 10 papers a run) was drafted and withdrawn the same day: the owner
+re-investigates held papers by hand with `--reaudit`, so the automation leaves them
+alone for now.

@@ -41,7 +41,12 @@ licenses the benchmark or dataset itself forbids absence: cite it as (a).
 Omit pdf_mentions or use [] when no page mentions a license.
 When the benchmark is built from other datasets or sources, name them in
 '이용 시 유의사항' and state that each component's own terms must be checked
-separately before use; cite the page that lists the components. Then set 라이선스 to exactly '미표기(논문·공식 저장소 확인)'
+separately before use; cite the page that lists the components.
+Keep '이용 시 유의사항' to rights and access only, in at most 140 characters of
+itemized Korean (개조식): the unstated-license notice, the named sources whose
+terms must be checked, data-versus-code license scope, license conditions and
+access restrictions. Leave out execution environment, statistical caveats,
+evaluated model names and page references. Then set 라이선스 to exactly '미표기(논문·공식 저장소 확인)'
 and set 상업적 이용, 수정·파생 and 재배포 each to exactly '저작권 전부 보유': an
 unlicensed public release is treated as all rights reserved until the authors
 state a license. If the official card never mentions lm-eval or

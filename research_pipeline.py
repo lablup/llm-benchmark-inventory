@@ -48,9 +48,18 @@ Route by the benchmark task language, not the paper prose: Korean tasks -> ko,
 English tasks -> en; both languages may require one row per track. Text-only
 inputs -> text; tasks requiring images/screenshots/documents -> vision. A paper
 containing figures does not make its benchmark a vision benchmark.
-Record supported dataset/question counts, task counts, splits and evaluation
-metrics in the existing definition/task fields when useful. Preserve units,
-versions and evaluation conditions. Do not infer missing numbers or claim a
+Record the supported total dataset/question or task count and the scoring method
+in the definition. Preserve units, versions and evaluation conditions.
+Keep the Korean row text short and itemized (개조식), like the hand-written rows:
+'정의' at most 160 characters: what is evaluated, total size, core composition,
+scoring method. Leave out per-subcategory counts, the paper's experimental setup,
+evaluated model names, metric definitions and baseline results.
+'대표 과제' is ONE task or split name, at most 30 characters.
+'대표 예시·설명' at most 110 characters: how one task is given and what must be
+produced, with no '과제 설명:' prefix.
+End each phrase with a noun or noun form (…벤치마크, …로 구성, …로 채점), never with
+'~한다', '~이다' or '~된다'. Join phrases with '. ' and put no period at the end.
+No page references and no '논문은 …라고 밝힌다' style reporting phrases. Do not infer missing numbers or claim a
 current global leaderboard. A separate evidence stage adds paper-reported model
 comparisons. A materially new model comparison for an existing benchmark may
 propose its unchanged inventory row for that stage.
@@ -79,9 +88,15 @@ resource at all, choose needs_evidence, not propose.
 For unverified license, commercial use, modification, redistribution, and lm-eval support,
 use exactly '확인 불가'. A code license NEVER proves dataset licensing. Do not introduce
 permissive license claims in automated proposals. For new entries use '확인 불가' for
-these five fields. Explain missing checks in '이용 시 유의사항'. New examples must be
+these five fields. Explain missing checks in '이용 시 유의사항' in at most 140
+characters of itemized Korean, limited to rights and access (no execution
+environment, statistical caveats, model names or page references).
+Do not add cautions that no license or card states, such as '이용 범위 점검'.
+Spell out jargon in plain Korean: write '방어 연구에도 쓰이지만 공격에도 쓰일 수
+있는 자료' instead of '이중 용도'. New examples must be
 marked '과제 설명' in '예시 표기' and describe the task, not invented test items.
 english_copy is required for en, written in English, matching the Korean CSV meanings.
+Keep it as short as the Korean: no detail that the Korean row leaves out.
 The row includes every existing CSV column, even fields not changed. Do not add columns.
 Return no changes for exclude/needs_evidence. No Markdown fences.
 """

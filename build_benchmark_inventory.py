@@ -152,47 +152,79 @@ def summary_counts(rows: list[dict]) -> dict[str, int]:
     return counts
 
 
-README_HEAD = """# LLM 벤치마크 인벤토리
+README_HEAD = """# LLM Benchmark Inventory
 
-![도시와 네트워크를 표현한 파란색 배너](./assets/network.png)
+![한국어 벤치마크 설명에서 뽑은 명사로 그린 워드 클라우드](./assets/wordcloud-ko.png)
 
-공개 페이지는 한국어와 영어 LLM 벤치마크, 서빙 성능 도구, 공개 성능 비교, GPU·엔진 자원 계측 자료를 한국어로 정리합니다.
-영어권 사용자를 위한 영어 인터페이스는 별도 페이지로 추후 제공합니다.
+- 한국어와 영어 LLM 벤치마크를 모아, 벤치마크마다 **무엇을 평가하는지**와 **라이선스**를 정리한 목록
+- 모델 서빙 성능을 재는 도구, 공개된 성능 비교 자료, GPU·엔진 자원 계측 자료도 정리함
+- 영어 인터페이스는 별도 페이지로 제공할 예정임
+
+## 다루는 범위
+
+- **한국어·영어 벤치마크**: 모델 능력(model capability)을 평가하는 데이터셋과 실행 도구
+- **서빙·자원**: 지연 시간과 처리량을 재는 도구, 공개된 성능 비교 자료, GPU·엔진 계측 자료
+  - 항목마다 공식 방법론과 결과 페이지 링크, 재현 조건, 운영 상태를 적어 둠
+  - 목록은 [서빙·자원 인벤토리](https://lablup.github.io/llm-benchmark-inventory/serving.html) 페이지에 있음
+
+- 벤치마크 카드의 **추천 모델**: 같은 출처와 같은 설정에서 점수가 높은 모델 3개와 공개 가중치(open-weight) 모델 3개
+  - 점수, 모델 링크, 출처 링크, 기준일을 보여 줌
+  - 조사 방법과 한계는 [벤치마크별 추천 모델 조사 기록](./docs/recommended-models.md)에 적어 둠
+- 공개 성능 표준·보드 카드의 **대표 측정값**: 모델, 하드웨어, 엔진, 부하 조건을 밝힌 측정값 3개
+
+## 표가 갱신되는 방식
+
+- **벤치마크 표**: 매일 자동으로 논문을 조사해 갱신함
+  - 하루에 초록은 최대 1,000편을 선별하고 본문은 최대 100편을 조사함(실행 시간 90분 한도)
+  - 라이선스는 각 벤치마크를 표에 추가할 때 확인한 내용임
+  - 실행한 날마다 단계별 건수와 그날 결론이 난 논문 목록(최대 40편)이 GitHub의 `research-log` 라벨 이슈에 댓글로 달림
+- **서빙·자원 표**: 사람이 확인하고 고침
+  - 감시기가 매일 도구와 보드의 새 릴리스, 커밋, 페이지 변경을 기록하고, 변경이 있으면 이슈로 알림
+  - 감시 방식은 [서빙·자원 감시 기록](./docs/serving-watch.md)에 적어 둠
+
+자동 조사에서 논문 한 편은 아래 단계 가운데 한 곳에 있음. 4번부터는 본문 조사에서 일이 진행되는 순서임. 논문별 단계는 [조사 현황](https://lablup.github.io/llm-benchmark-inventory/papers.html#research)에서 볼 수 있음
+
+| 순서 | 단계 | 뜻 |
+|---|---|---|
+| 1 | 초록 선별 대기 | arXiv에서 수집했으나 초록 선별 전 |
+| 2 | 초록 선별에서 제외 | 모델이 초록을 보고 관련성이 낮다고 판단해 본문 조사 생략 |
+| 3 | 본문 조사 대기 | 초록 선별을 통과해 본문 조사 차례 대기 |
+| 4 | PDF 추출 실패 | 논문 PDF에서 본문 추출 실패. 7일 뒤와 그 7일 뒤에 재시도하고 이후에는 30일 간격으로 재시도 |
+| 5 | 공식 링크 없음 | PDF에 GitHub나 Hugging Face 주소가 없어 초안 작성 없이 보류. 30일 뒤 재확인 |
+| 6 | 초안 형식 검사 거부 | 모델의 초안이 형식·근거 검사를 통과하지 못함. 한 번 고쳐 쓰게 한 뒤에도 통과하지 못하면 다음 실행에서 재시도 |
+| 7 | 본문 조사 후 제외 | 모델이 본문을 읽고 등재 대상이 아니라고 판단 |
+| 8 | 공식 자료 확인 실패 | 초안이 가리킨 공식 데이터 카드나 저장소를 읽어 오지 못함. 1일 뒤, 7일 뒤에 재시도하고 이후에는 30일 간격으로 재시도 |
+| 9 | Claude 검증 대기 | 초안과 공식 자료를 저장하고 근거 검증 대기. 검증을 마치지 못하면 다음 실행에서 이어서 진행 |
+| 10 | 근거 부족 보류 | 모델이 근거가 부족하다고 판단했거나 근거 검증을 통과하지 못해 반영 보류 |
+| 11 | 표에 반영 | 근거 검증을 통과해 표에 자동 반영 |
+
+## 바로 가기
+
+**페이지**
 
 - [한국어 랜딩 페이지](https://lablup.github.io/llm-benchmark-inventory/)
 - [벤치마크 업데이트 내역](https://lablup.github.io/llm-benchmark-inventory/papers.html)
-- [월별 미반영 논문 조사 기록](research/archive/)
-- [자동 수집과 GitHub 검토 방법](./docs/arxiv-updates.md)
 - [한국어 텍스트 벤치마크](https://lablup.github.io/llm-benchmark-inventory/korean.html)
 - [한국어 이미지 벤치마크](https://lablup.github.io/llm-benchmark-inventory/korean.html?modality=vision)
 - [영어 텍스트 벤치마크](https://lablup.github.io/llm-benchmark-inventory/english.html)
 - [영어 이미지 벤치마크](https://lablup.github.io/llm-benchmark-inventory/english.html?modality=vision)
 - [서빙·자원 인벤토리](https://lablup.github.io/llm-benchmark-inventory/serving.html)
+
+**데이터(CSV)**
+
 - [한국어 벤치마크 CSV](./korean_benchmark_inventory.csv)
 - [영어 벤치마크 CSV](./english_benchmark_inventory.csv)
 - [서빙·자원 CSV](./serving_inventory.csv)
-- [한국어 이미지 벤치마크 조사와 등재 판단](./docs/korean-vision-benchmarks.md)
 - [벤치마크별 추천 모델 CSV](./benchmark_top_models.csv)
-- [벤치마크별 추천 모델 조사 기록](./docs/recommended-models.md)
 - [서빙 보드별 대표 측정값 CSV](./serving_reference_values.csv)
+
+**조사 기록과 방법**
+
+- [미반영 논문 조사 기록](research/archive/)
+- [자동 수집과 GitHub 검토 방법](./docs/arxiv-updates.md)
+- [한국어 이미지 벤치마크 조사와 등재 판단](./docs/korean-vision-benchmarks.md)
+- [벤치마크별 추천 모델 조사 기록](./docs/recommended-models.md)
 - [서빙 보드별 대표 측정값 조사 기록](./docs/serving-reference-values.md)
-
-## 분야 구분
-
-- **한국어·영어 벤치마크**는 모델 능력(model capability)을 평가하는 데이터셋과 실행 도구를 다룹니다.
-- **서빙·자원**은 지연 시간과 처리량을 재는 도구, 공개 성능 비교, GPU·엔진 계측을 다룹니다.
-- 점수는 출처와 확인일을 함께 적습니다. 벤치마크 카드의 **추천 모델**은 한 출처·한 설정 안에서 점수가 높은 모델 3개와 공개 가중치(open-weight) 모델 3개를 점수, 모델 링크, 출처 링크, 기준일과 함께 보여줍니다. 서빙·자원 자료는 공식 방법론과 결과 페이지를 연결하고 재현 조건과 운영 상태를 기록하며, 공개 성능 표준·보드 카드에는 모델·하드웨어·엔진·부하 조건을 함께 적은 **대표 측정값** 3개를 실었습니다. 조사 방법과 한계는 [벤치마크별 추천 모델 조사 기록](./docs/recommended-models.md)에 있습니다.
-- 자동 논문 조사가 어떤 논문을 시도했고 어디서 멈췼는지(PDF 추출 실패, 초안 거부, 근거 부족 보류, 제외, 표 반영)는 [조사 현황](https://lablup.github.io/llm-benchmark-inventory/papers.html#research)에서 논문별로 볼 수 있고, 하루 한 줄 요약은 GitHub의 `research-log` 라벨 이슈에 댓글로 쌓입니다.
-- 서빙·자원 표는 자동으로 바뀌지 않습니다. 대신 매일 감시기가 각 도구·보드의 새 릴리스, 커밋, 페이지 변경을 기록하고 이슈로 알립니다. 방식은 [서빙·자원 감시 기록](./docs/serving-watch.md)에 있습니다.
-
-## 읽는 방법
-
-- **상업적 이용**은 데이터 카드 등에 표시된 라이선스를 기준으로 `가능`, `불가`, `조건 확인 필요`, `저작권 전부 보유`, `확인 불가`의 다섯 가지로 구분합니다.
-- `저작권 전부 보유`는 논문·데이터 카드·공식 저장소를 확인했는데 라이선스가 적혀 있지 않은 경우(라이선스 열 `미표기`)입니다. 라이선스가 없는 공개물은 저작권 전부 보유(all rights reserved) 상태로 간주해 상업적 이용·수정·파생·재배포를 모두 불가로 봅니다. 이용하려면 저자에게 직접 확인해야 합니다.
-- `확인 불가`는 비공개 저장소 등으로 라이선스 확인 자체를 하지 못한 경우(라이선스 열 `확인 불가`)이며 다시 조사할 대상입니다. `미확인`, `unknown` 같은 표기는 쓰지 않습니다.
-- 라이선스는 {checked_on}에 각 데이터 카드와 저장소에서 확인했습니다. 이후 바뀔 수 있으므로 실제 이용 전에 원문을 다시 확인해야 합니다.
-- **대표 예시**는 각 벤치마크의 실제 과제 문항입니다. 영어 벤치마크는 한국어 번역이나 요약을 제공하는 경우가 많으며, CSV의 `예시 표기` 열에서 영문 예시와 한국어 요약을 구분합니다. 자동 조사가 실제 문항 대신 과제 설명을 적은 행은 `과제 설명`으로 표시합니다.
-- `lm-eval 지원`은 오픈소스 평가 프레임워크 [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)(EleutherAI)에 해당 과제가 내장되어 있는지를 뜻합니다. 조사 시점 기준이며 최신 버전에서는 달라질 수 있습니다.
 
 """
 
@@ -200,21 +232,20 @@ README_TAIL = """## 데이터 열
 
 | 열 | 설명 |
 |---|---|
-| `대표 예시·설명` | 실제 또는 대표적인 과제 예시, 번역·요약 설명 |
-| `예시 표기` | 한국어 예시·요약, 한국어 번역·요약, 영문 예시(한국어 주석), 과제 설명 구분 |
+| `대표 예시·설명` | 과제 예시와 그 번역·요약 |
+| `예시 표기` | 한국어 예시·요약, 한국어 번역·요약, 영문 예시(한국어 주석), 과제 설명 가운데 하나 |
 | `라이선스` | 데이터 카드 또는 원 출처에 표시된 라이선스와 조사 메모 |
-| `상업적 이용` | 선언된 라이선스를 기준으로 한 상업적 이용 판단 |
+| `상업적 이용` | 라이선스를 기준으로 가능, 불가, 조건 확인 필요, 저작권 전부 보유, 확인 불가 가운데 하나 |
 | `수정·파생` | 번역, 변형 및 파생 데이터 제작 가능 여부 |
 | `재배포` | 원본 또는 변형본 재배포 가능 여부 |
 | `이용 시 유의사항` | 게이트 접근, 원저작권, 실행 환경 및 평가상 주의점 |
 
 ## 기여 시 확인 사항
 
-1. 데이터 카드와 공식 저장소의 라이선스를 우선 확인
-2. 데이터 라이선스와 코드·평가 하니스 라이선스를 구분
-3. 번역본·미러·수집물은 원본 라이선스가 자동 승계된다고 가정하지 않기
-4. 라이선스 재확인 시 문서 상단의 확인 기준일을 갱신
-5. 어디에도 라이선스가 없으면 `라이선스` 열에 `미표기(확인한 곳)`를, 확인하지 못했으면 `확인 불가`를 적기. `미확인`·`unknown`은 쓰지 않기. `상업적 이용`·`수정·파생`·`재배포` 열은 `build_benchmark_inventory.py`가 채움
+1. 데이터 카드와 공식 저장소의 라이선스를 먼저 확인하기
+2. 데이터 라이선스와 코드·평가 하니스 라이선스를 구분하기
+3. 번역본·미러·수집물이 원본 라이선스를 그대로 물려받는다고 가정하지 않기
+4. 어디에도 라이선스가 없으면 `라이선스` 열에 `미표기(확인한 곳)`를, 확인하지 못했으면 `확인 불가`를 적기. `미확인`·`unknown`은 쓰지 않기. `상업적 이용`·`수정·파생`·`재배포` 열은 `build_benchmark_inventory.py`가 채움
 """
 
 
@@ -225,9 +256,7 @@ def render_readme(normalized: dict[str, list[dict]]) -> str:
         counts = summary_counts(rows)
         parts.append(f"## {title}\n\n")
         parts.append(
-            f"총 {len(rows)}개 · 상업적 이용 가능 {counts.get('가능', 0)}개 · 불가 {counts.get('불가', 0)}개 · "
-            f"조건 확인 필요 {counts.get('조건 확인 필요', 0)}개 · 저작권 전부 보유(미표기) {counts.get(ALL_RIGHTS_RESERVED, 0)}개 · "
-            f"확인 불가 {counts.get(UNCHECKED, 0)}개\n\n"
+            f"총 {len(rows)}개. `수정·파생`과 `재배포`를 따로 적지 않은 행은 두 조건이 `상업적 이용`과 같은 값\n\n"
         )
         grouped: dict[str, list[dict]] = {}
         for row in rows:
@@ -238,11 +267,11 @@ def render_readme(normalized: dict[str, list[dict]]) -> str:
             parts.append("|---|---|---|---|---|---|---|\n")
             for row in category_rows:
                 link_name = f"[{markdown_escape(row['이름'])}]({public_url(row['링크'])})"
+                same_terms = row["상업적 이용"] == row["수정·파생"] == row["재배포"]
                 license_info = "<br>".join(part for part in [
                     markdown_escape(row["라이선스"]),
-                    f"수정·파생: {markdown_escape(row['수정·파생'])}",
-                    f"재배포: {markdown_escape(row['재배포'])}",
-                    markdown_escape(row["이용 시 유의사항"]),
+                    "" if same_terms else f"수정·파생: {markdown_escape(row['수정·파생'])}",
+                    "" if same_terms else f"재배포: {markdown_escape(row['재배포'])}",
                 ] if part)
                 example_info = "<br>".join(part for part in [
                     f"**{markdown_escape(row['대표 과제'])}**" if text_of(row["대표 과제"]) else "",
