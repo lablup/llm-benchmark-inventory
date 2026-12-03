@@ -12,7 +12,9 @@ RANKING_FILE = "benchmark_top_models.csv"
 # Vocabulary (CLAUDE.md): 미표기 = sources were checked and state no license, treated as
 # all rights reserved; 미확인 = not checked, never publishable.
 UNSTATED = re.compile(r"^미표기(?:\(|$)")
-ALL_RIGHTS_RESERVED = "저작권 전부 보유"
+ALL_RIGHTS_RESERVED = "라이선스 표기 없음"
+# Records saved before decision 26 carry the earlier name; they are hash-bound and stay as written.
+RESERVED_NAMES = {ALL_RIGHTS_RESERVED, "저작권 전부 보유"}
 DERIVED_RIGHTS = ("상업적 이용", "수정·파생", "재배포")
 LICENSE_WORDS = re.compile(r"licen[cs]e|licensed|라이선스|라이센스|\bCC[ -]?BY|\bMIT\b|Apache|\bGPL|\bBSD\b|\bODbL\b|\bCDLA|creativecommons|all rights reserved", re.I)
 HARNESS_WORDS = re.compile(r"lm[-_ ]?eval|evaluation[-_ ]harness|EleutherAI", re.I)
@@ -47,7 +49,7 @@ itemized Korean (개조식): the unstated-license notice, the named sources whos
 terms must be checked, data-versus-code license scope, license conditions and
 access restrictions. Leave out execution environment, statistical caveats,
 evaluated model names and page references. Then set 라이선스 to exactly '미표기(논문·공식 저장소 확인)'
-and set 상업적 이용, 수정·파생 and 재배포 each to exactly '저작권 전부 보유': an
+and set 상업적 이용, 수정·파생 and 재배포 each to exactly '라이선스 표기 없음': an
 unlicensed public release is treated as all rights reserved until the authors
 state a license. If the official card never mentions lm-eval or
 lm-evaluation-harness, set lm-eval 지원 to exactly '미표기' with absence evidence.
@@ -101,7 +103,7 @@ If the benchmark derives from other datasets, the usage note must name them and
 say their own terms need separate checking; reject if that note is missing. '미표기' means the paper and the official card were checked and state
 no license: reject it if any supplied source states or names a license. When
 라이선스 is '미표기', 상업적 이용, 수정·파생 and 재배포 must each read exactly
-'저작권 전부 보유' (treated as all rights reserved); reject any other combination.
+'라이선스 표기 없음' (treated as all rights reserved); reject any other combination.
 Check recommendations model identities, every numeric score, units, table row and
 column alignment, metric direction and the exact SAME experimental conditions.
 The list must cover the compared models in the selected experiment so selecting
@@ -200,7 +202,7 @@ def complete(changes):
             raise ValueError("Unconfirmed inventory fields cannot be published")
         row = change["row"]
         unstated = bool(UNSTATED.search(row["라이선스"]))
-        reserved = {field for field in DERIVED_RIGHTS if row[field] == ALL_RIGHTS_RESERVED}
+        reserved = {field for field in DERIVED_RIGHTS if row[field] in RESERVED_NAMES}
         if unstated and reserved != set(DERIVED_RIGHTS):
             raise ValueError("An unstated license must mark commercial use, modification and redistribution as all rights reserved")
         if reserved and not unstated:
@@ -255,7 +257,7 @@ def validate(proposal, context, root):
     for change in proposal["changes"]:
         for field, evidence in change["rights_evidence"].items():
             value = change["row"][field]
-            claims_absence = value == ALL_RIGHTS_RESERVED or bool(UNSTATED.search(value))
+            claims_absence = value in RESERVED_NAMES or bool(UNSTATED.search(value))
             if not isinstance(evidence, dict):
                 raise ValueError("Missing publication evidence")
             if claims_absence != ("absent" in evidence):
