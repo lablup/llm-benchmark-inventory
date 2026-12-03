@@ -88,8 +88,8 @@ function escapeHTML(value) {
 }
 
 function statusClass(status) {
-  if (status === "가능") return "good";
-  if (status === "불가" || status === "저작권 전부 보유") return "bad";
+  if (status === "상업적 이용 가능" || status === "가능") return "good";
+  if (["비상업적 이용 가능", "라이선스 표기 없음", "불가", "저작권 전부 보유"].includes(status)) return "bad";
   return "caution";
 }
 
@@ -144,10 +144,10 @@ function localizeEnglishRow(row) {
 function commercialLabel(status) {
   if (state.uiLanguage !== "en") return status;
   return ({
-    "가능": "Allowed",
-    "불가": "Not allowed",
+    "상업적 이용 가능": "Commercial use allowed",
+    "비상업적 이용 가능": "Non-commercial use only",
     "조건 확인 필요": "Review required",
-    "저작권 전부 보유": "All rights reserved (no license stated)",
+    "라이선스 표기 없음": "No license stated",
     "확인 불가": "Not verified",
   })[status] || status;
 }
@@ -415,7 +415,7 @@ async function loadInventory() {
     state.commercial = elements.commercial.value;
     state.lmeval = elements.lmeval.value;
     document.querySelector("#stat-total").textContent = trackRows.length;
-    document.querySelector("#stat-commercial").textContent = trackRows.filter((row) => row["상업적 이용"] === "가능").length;
+    document.querySelector("#stat-commercial").textContent = trackRows.filter((row) => row["상업적 이용"] === "상업적 이용 가능").length;
     document.querySelector("#stat-lmeval").textContent = trackRows.filter((row) => isLmEvalSupported(row["lm-eval 지원"])).length;
     render();
   } catch (error) {

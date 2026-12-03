@@ -62,6 +62,7 @@
 - [2610.19185 · How to Evaluate When You Don't Know How to Evaluate? Choosing Reliable Setups for Base Language Model Benchmarking](2610.19185-20261128T121231-0d2fc17643bc.md)
 - [2610.19158 · AgentCIScope: Grounded Contextual Integrity Evaluation for LLM Agents](2610.19158-20261128T121100-ee7f146c9105.md)
 - [2610.19157 · DivAlgo: A systematic evaluation of algorithmic diversity for code generation models](2610.19157-20261128T120757-f6e7a515fdf4.md)
+- [2610.18836 · Plan-Bench: Can Existing VLMs Go Well Beyond Perception to Reason and Plan in Embodied Worlds?](2610.18836-20261129T113945-cabf3d2212da.md)
 - [2610.18834 · Game2Real-Bench: Do Toy Games Reveal and Transfer to Real-World Visual Reasoning?](2610.18834-20261128T120057-4ba0e422ce97.md)
 - [2610.18624 · MajorTOM:Elliot Pretrain, A Multi-Sensor, Multi-Temporal Pretraining Dataset for Earth Observation](2610.18624-20261128T115817-5515eb05f506.md)
 - [2610.18569 · CREATE: Creativity Evaluation of VLMs using the Visual Remote Associates Test](2610.18569-20261128T115418-99382fea346b.md)
