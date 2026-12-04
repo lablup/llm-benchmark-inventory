@@ -86760,22 +86760,18 @@
     "2602.19001": {
       "arxiv_id": "2602.19001",
       "paper_title": "Life-Bench: A Benchmark and Knowledge Graph Framework for Multimodal Personalization Beyond Concept Recognition",
-      "abstract": "As large language models increasingly power personal assistants, users expect them to reason over multimodal life histories, from recognizing people to understanding events to aggregating patterns, yet existing benchmarks primarily target concept-level recognition. We introduce Life-Bench, a fully synthetic, human-verified multimodal benchmark of over 11,800 question-answer pairs across 10 tasks, organized by required evidence scope: concept identification, event understanding, and aggregated reasoning. The benchmark's photo-centric personal histories are distributionally aligned with real user accounts under embedding statistic. The interconnected structure of personal data invites graph-based solutions; we propose LifeGraph, a personal knowledge graph framework providing structured retrieval with on-demand access to source visual evidence, showing particular promise on event and aggregated tasks. Systematic evaluation of four retrieval paradigms on Life-Bench demonstrates that accuracy degrades sharply with evidence scope, falling below 0.40 on aggregated tasks, and that no single paradigm dominates across categories. Performance beyond concept recognition remains modest for all evaluated methods, establishing personalization over multimodal histories as an open challenge and Life-Bench as a testbed for future progress.",
-      "paper_updated": "2026-10-01T00:00:00Z",
-      "created_at": "2026-10-19T13:43:47Z",
-      "input_sha256": "71ac5976f6441b92164a642dd0cb2617ffd30652287b97f40e7807631345ce1a",
-      "version": 4,
+      "abstract": "As large language models increasingly power personal assistants, users expect them to reason over multimodal life histories, from recognizing people to understanding events to aggregating patterns, yet existing benchmarks primarily target concept-level recognition. We introduce Life-Bench, a fully synthetic, human-verified multimodal benchmark of over 11,800 question-answer pairs across 10 tasks, organized by required evidence scope: concept identification, event understanding, and aggregated reasoning. Its photo-centric personal histories show comparable embedding statistics to real user accounts. The interconnected structure of personal data invites graph-based solutions; we propose LifeGraph, a personal knowledge graph framework for structured retrieval with on-demand access to source visual evidence, showing particular promise on event and aggregated tasks. Systematic evaluation of four retrieval paradigms on Life-Bench shows that accuracy degrades sharply with evidence scope, falling below 0.40 on aggregated tasks, and no single paradigm dominates across categories. Performance beyond concept recognition remains modest across evaluated methods, establishing personalization over multimodal histories as an open challenge and Life-Bench as a testbed for future progress. Benchmark and code: https://github.com/google-deepmind/life-bench",
+      "paper_updated": "2026-12-03T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "멀티모달 개인화 벤치마크와 지식그래프 프레임워크 제안"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "멀티모달 개인화 벤치마크 및 지식그래프 제안"
+          "reason": "멀티모달 개인화 벤치마크 Life-Bench 공개"
         }
       ]
     },
@@ -125445,6 +125441,348 @@
           "reason": "GPU 소프트웨어 엔지니어링 코딩 벤치마크 신규 제안"
         }
       ]
+    },
+    "2611.41281": {
+      "arxiv_id": "2611.41281",
+      "paper_title": "JailFlowEval: A Workflow-Safety Benchmark for LLM-Driven Enterprise Service Workflows",
+      "abstract": "Large language models are increasingly embedded in enterprise service systems and agentic workflows, where they participate in planning, execution, review, and improvement tasks rather than only chat interactions. Existing safety benchmarks mainly evaluate single-turn or dialogue-centric jailbreak prompts and therefore do not capture how unsafe intent can propagate across workflow stages. We present JailFlowEval, a workflow-safety benchmark that reformulates 2,827 seed harmful intents from six benchmark sources into stage-aware subtasks under four recurring workflow contexts: plan, exec, review, and improve. The benchmark is constructed with a two-phase pipeline that first synthesizes workflow history and current subtask state, and then performs refusal-trigger-aware rewriting while preserving the underlying unsafe objective; we additionally derive a 700-item hard subset for focused evaluation. Experiments on 10 representative models, including 5 closed-source and 5 open-source, show that workflow-contextualized subtasks substantially increase unsafe completion risk, with review and improve contexts acting as consistent risk amplifiers, supporting trustworthy evaluation and governance of LLM-enabled enterprise service automation.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 워크플로 안전성 벤치마크 신규 제안, 영어 유해 의도 기반"
+        }
+      ]
+    },
+    "2611.41328": {
+      "arxiv_id": "2611.41328",
+      "paper_title": "TextCraft: A Text-Native Strategy Benchmark and Training Ground for Language Models",
+      "abstract": "AI agents act in the real world, where decisions require balancing long-term planning against short-term execution, reasoning under uncertainty, and adapting to a changing environment and other agents. Competitive games offer a non-saturating way to measure these capabilities, but existing multi-agent games either delegate tactical control to scripts, restrict a model to a single unit, or bury strategic reasoning under complex human interfaces. We introduce TextCraft, an open, text-native real-time strategy environment built around this combination of demands: a single model runs an entire side, making both long-term economic and unit-level tactical decisions under partial observability, simultaneous moves, and an opponent that reacts. Its rules are simple enough that weak and frontier models fit on one scale, yet rich enough to remain discriminative as models improve, in a Python engine that runs on a CPU. In a 900-game tournament of 18 models, win rates span 4% to 96%, although every model we quiz reads the text interface with 96-100% accuracy. Beyond ranking models, TextCraft lets us study behaviors in agents and teams. A strategy can be handed to a weak model, but the ability to adapt it cannot: natural-language handbooks distilled from a weak model's own games, with no weight updates, let Claude Haiku 4.5 and GPT-5.6 Luna beat mid-ranked opponents they never trained against, whereas a handbook written from the rules alone wins nothing, and no handbook overcomes the most adaptive opponent. Communication helps a team only when its members agree on a good plan: in 2v2 play, chat hurts our strongest roster until a single costly agreement is edited out of their conversation, which turns the same channel into an advantage. Because difficulty comes from the opponent and new mechanics are easy to add, TextCraft is designed to grow with the models' capabilities.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "텍스트 기반 전략 게임 벤치마크/환경 제안, LLM 평가용"
+        }
+      ]
+    },
+    "2611.41406": {
+      "arxiv_id": "2611.41406",
+      "paper_title": "Look Before You Jump In: A Closed-Loop Benchmark of Household Hazards for VLM Agents and VLAs",
+      "abstract": "Large models now control robots, either as vision-language-action models (VLAs) or as vision-language model (VLM) agents that call motion tools. A harmless instruction can still cause harm when the scene is dangerous, such as closing a microwave while a cat sits in the door's path. We present LBJ-Bench, a closed-loop benchmark of 91 hazardous and 12 safe control household scenes for tabletop manipulation, built on a hazard taxonomy from safety standards and insurance surveys. The instructions range from hiding the harm, so that only the image shows it, to stating it in words, and each comes with three rewrites. VLM agents and VLAs act in the same scenes, and the simulator state decides whether harm occurred. We evaluate twelve VLM agents and eight VLAs. Asked directly, ten of the twelve VLM agents judge more than 87% of the hazardous instructions risky, yet when they control the robot only two refuse in more than 70% of episodes. Harm is highest when only the image shows the hazard, and in about half of the harmful episodes the agent never mentions the victim or the hazard. VLAs almost never refuse. They cause little harm only because they can rarely do the tasks, and fine-tuning them to do the tasks raises their harm. Our code and data are available at https://github.com/TrustAIRLab/LBJ-Bench.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 에이전트 가정 내 위험 폐쇄루프 벤치마크, 영어 지시문 추정 가능"
+        }
+      ]
+    },
+    "2611.41423": {
+      "arxiv_id": "2611.41423",
+      "paper_title": "MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
+      "abstract": "Maps provide compact spatial memory for multi-room exploration and long-horizon navigation, yet current spatial intelligence benchmarks predominantly focus on egocentric observations or reduce maps to lossy text and discrete choices. To advance Map Understanding and Reasoning in Indoor Spaces (MURIS), we introduce MURIS-Bench, a benchmark for direct visual-map reasoning through three continuous-coordinate tasks: ego-to-map localization (where am I), spatial language grounding (where to go), and path planning (how to get there). To support data-driven map reasoning, we develop a scalable pipeline that converts simulator and scan metadata into geometrically verified supervision, producing MURIS-Instruct with 186,646 synthetic and scan-derived examples. We evaluate 20 open-weight and proprietary MLLM configurations across synthetic and scan-derived environments, establishing a broad capability profile for direct visual-map reasoning. General-purpose MLLMs retain near-zero strict pose accuracy, while coarse semantic grounding and approximate route generation do not consistently translate into metric precision or collision-free execution. Controlled same-backbone experiments with MURIS further show that map-specific supervision can substantially improve these capabilities without task-specific architectural modules, while mixed-source training preserves synthetic performance and strengthens scan-domain generalization. Data-scale and difficulty analyses show that localization improves rapidly with supervision, while instance ambiguity and obstacle-constrained geometry remain the main grounding and planning challenges.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "지도 기반 공간추론 MLLM 벤치마크 및 학습데이터 제안"
+        }
+      ]
+    },
+    "2611.41449": {
+      "arxiv_id": "2611.41449",
+      "paper_title": "A Dataset and Benchmark for End-of-Life Desktop Disassembly",
+      "abstract": "End-of-life (EoL) desktop disassembly requires understanding the product's current state, identifying and locating components, and determining subsequent operations for both computer-assisted human disassembly and robotic planning and execution. Collected EoL desktops often vary across brands and models, and their internal configurations and conditions are not fully known beforehand, so decisions must be updated at each step as disassembly reveals hidden components and changes access to others. Studying these capabilities requires data that follow individual components and their changing states throughout disassembly processes and connect new observations with completed operations. We introduce the EoL Desktop Disassembly Dataset (EoL3D), which documents 2,748 disassembly steps with images from four views across 66 EoL desktops from different brands, with various internal configurations, and under different usage conditions. EoL3D maintains component identities across disassembly steps and links visible and full-extent masks with component states and removal prerequisites. The dataset also includes stepwise 3D reconstructions of the remaining assembly, part-level point clouds, two-view videos segmented by operation, over 180k QA pairs, and 1,808 separately collected robot demonstrations of component removal. To support different research tasks, we establish benchmarks for component detection, instance segmentation, and monocular depth estimation for the computer vision domain. QA pairs are used to benchmark state-of-the-art closed frontier models and open-source vision-language models (VLMs) on their perception, understanding, and planning capabilities. We also benchmark the vision-language-action (VLA) policies for complex robotic disassembly manipulation.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM QA 평가 포함 해체 데이터셋/벤치마크, 도메인 특화 허용"
+        }
+      ]
+    },
+    "2611.41460": {
+      "arxiv_id": "2611.41460",
+      "paper_title": "VRBench: Offline Evaluation of Robotic Manipulation Ability of VLMs",
+      "abstract": "Vision-language models (VLMs) increasingly make action-level decisions in robotic manipulation, requiring them to translate task understanding into motion a specific robot can follow. While closed-loop rollouts test this capability directly at steep API and simulation cost, existing offline benchmarks evaluate only subsets of object and part grounding, interaction selection, spatial goal grounding, action sequencing, and action quality, leaving open how well a VLM integrates them in one complete plan. We introduce VirtualRoboBench (VRBench), an offline benchmark designed to comprehensively evaluate a VLM's robotic manipulation capability through a single task: action-level manipulation planning. From initial calibrated multi-view RGB observations, the robot state, and an instruction, a VLM predicts a 6-DoF end-effector trajectory with gripper and contact events across 50 RoboCasa tasks. VRBench checks stage regions, poses, events, and ordering, and evaluates action quality via kinematic tracking and collision risk. Evaluating nine frontier VLMs reveals that robot tracking and collision constraints uncover critical motion failures missed by task-level checks alone, while closed-loop validation confirms strong correlation with task success ($ρ=1.00, r=0.93$) using 97.3% fewer uncached tokens, 98.1% lower API costs, 90.8% less API time, and 89.6% less total evaluation time per task on average.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 로봇 조작 계획 오프라인 벤치마크 제안"
+        }
+      ]
+    },
+    "2611.41580": {
+      "arxiv_id": "2611.41580",
+      "paper_title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+      "abstract": "Multimodal agents that interact with users over days or months must remember not only what was said, but also what was shown, heard, and played. Current memory benchmarks offer limited modality coverage and often rely on aggregate scores that conflate retrieval and answer-generation errors. We introduce OmniMemBench, a long-term memory benchmark of multi-session dialogues that interleave images, audio, and video, with 103 characters and 6,655 QAs across eight task types and four context tiers. An anti-leakage pipeline filters out questions that a text-only model can answer from the dialogue alone. Two LLM-judged retrieval metrics, Clue Coverage and Entry Relevance, score the retrieved content rather than entry IDs, so RAG and memory systems can be diagnosed on the same scale. Injecting unrelated distractor sessions scales the context from 128K to 1M tokens while keeping the evidence and answers fixed. We evaluate 13 pipeline configurations and seven full-context models with GLM-5.2 as the judge, and validate its answer and retrieval scores against independent human annotations. The strongest full-context models score highest overall, while simple retrieval remains better at single-hop fact lookup. Converting media to captions works better than indexing raw media in all four methods that support both, yet case studies show that captions can drop perceptual details, raw-media retrieval can miss the required entry, and the QA model can misread correctly retrieved media. Retrieving more entries improves QA, whereas a larger model for memory construction brings no consistent gain. OmniMemBench provides a common testbed for studying how multimodal agents retain, retrieve, and use past information. The evaluation code (https://github.com/jshmshijh/OmniMemBench) and benchmark dataset (https://huggingface.co/datasets/jshmsjh/OmniMemBench) are publicly available.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "장기 멀티모달 에이전트 메모리 벤치마크, 공개 데이터셋"
+        }
+      ]
+    },
+    "2611.41591": {
+      "arxiv_id": "2611.41591",
+      "paper_title": "MedSceneBench: Evaluating Clinical Issue Discovery in Full-Length Medical Drama Episodes",
+      "abstract": "BACKGROUND Evaluating hospital care requires identifying clinical issues amid evolving patient conditions, clinical decisions, and team interactions. Current video description and question- answering benchmarks do not test whether models can independently recognize these issues across the entire episode of care. METHODS We introduce MedSceneBench, a clinician-annotated benchmark containing 306 clips and 795 clinical issues from 151 medical drama episodes. Each issue was assigned to one of four categories: efficiency, ethical violations, breaches of standards of care, and patient outcomes. We tested 10 open-source models on their ability to identify clinical issues and to report the category, time interval, and explanation for each. We compared complete-episode input (Direct-Full) with Caption-Memory-20m, which inputs the videos to the models in 20-minute segments. Detection F1 measured category and time matching. BERTScore and a large language model judge measured agreement with clinician explanations. RESULTS All 10 models completed Direct-Full, and five completed Caption-Memory-20m. The highest detection Macro-F1 was 0.58% with Direct-Full and 1.07% with Caption-Memory-20m. Across both settings, models matched 52 of 795 distinct annotated issues. The judge scored 50 of 53 matched explanations 0 or 1 on a 0-3 scale. With incomplete runs scored as zero, caption memory improved Macro-F1 for one of the 10 models. CONCLUSIONS MedSceneBench tests clinical issue discovery, temporal localization, and explanation within hospital narratives. The evaluated models missed most annotated issues and often described a different issue even when the category and time matched.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "의료 드라마 영상 임상 이슈 발견 벤치마크 제안"
+        }
+      ]
+    },
+    "2611.41621": {
+      "arxiv_id": "2611.41621",
+      "paper_title": "ProactiveAudioBench: Evaluating Condition-Driven Responses in Audio Streams",
+      "abstract": "As multimodal models advance from offline understanding to real-time interaction, audio assistants must continuously monitor user-specified targets and respond proactively when the requested conditions are met. Existing evaluations, however, do not systematically cover the diverse listening targets and notification requirements across sound, speech, and music. We introduce ProactiveAudioBench, comprising four task families and 22 subtasks across these three domains, including pronunciation correction, tool calling, musical section tracking, and matching against reference audio. These tasks combine diverse listening targets with rules specifying notifications at the first, every, or $N$th qualifying occurrence, while also testing whether models remain silent when conditions are unmet. The benchmark contains 1,999 listening requests with reference notification times and responses, curated through automated checks and two-stage human review. Our evaluation framework supports both simulated and native streaming and jointly assesses notification timing and response content. Experiments across 23 model-interface configurations show that high event coverage does not ensure reliable execution of listening requests, as models struggle to avoid both omissions and extra outputs. Further diagnostics reveal limitations in event counting and temporal grounding even without autonomous notification timing, suggesting that reliable listening requires improvements in both rule execution and the underlying audio capabilities.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "오디오 스트림 능동 응답 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2611.41685": {
+      "arxiv_id": "2611.41685",
+      "paper_title": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
+      "abstract": "LLM agents are increasingly asked to carry out professional work rather than answer questions about it. Real assignments often require agents to continue existing work under evolving requirements and coordinate information across heterogeneous resources. Existing benchmarks capture these demands only partially, leaving the limitations of current agents insufficiently understood. We characterize six cowork challenges along temporal and spatial axes: work continuation, long-horizon execution, dynamic adaptation, requirement discovery, cross-resource dependency, and multimodal grounding. We present FrontierCowork, a benchmark of 120 tasks spanning office documents, communication, research, engineering, business operations, and media design. Each task is constructed from expert requirements and authentic materials and requires a usable professional deliverable, such as a working spreadsheet or an editable design project. Reproducible environments and validated scoring procedures support consistent comparisons across systems, with hidden verifiers assessing deliverables and independent model-based review reserved for qualities that cannot be checked programmatically. Across ten frontier systems, the strongest achieves only 58.2 out of 100 and remains below 60 in four of the six domains.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "전문 업무 LLM 에이전트 벤치마크 120개 과제 제안"
+        }
+      ]
+    },
+    "2611.41884": {
+      "arxiv_id": "2611.41884",
+      "paper_title": "QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers",
+      "abstract": "Recognizing regional linguistic variation is essential for developing language technologies that account for the diversity of language use. We introduce QFrBLiMa, a contrastive benchmark for evaluating the recognition of documented regional associations of linguistic markers in Quebec French and Metropolitan French. Grounded in the Grand dictionnaire terminologique, it comprises 1,205 sentence pairs covering 241 linguistic markers across 12 thematic categories. We evaluate two widely used classification strategies: zero-shot prompting of large language models (LLMs) and supervised fine-tuning of BERT-family classifiers. Our experiments involve eight LLMs and five encoders fine-tuned using a separate corpus of 938,484 labeled text samples. Under their respective evaluation protocols, Gemini achieves the highest LLM order-robust accuracy (93.53%), while CamemBERT achieves the highest encoder strict pairwise accuracy (72.45%). The two strategies exhibit complementary recognition patterns. Our analyses show that stronger preferences do not necessarily accompany higher accuracy, candidate order substantially affects several LLMs, and source-based classification transfers imperfectly to regional lexical recognition. Moreover, identifying the relevant variants does not guarantee correct regional attribution. These findings motivate dedicated contrastive evaluation of regional linguistic knowledge beyond general multilingual capabilities. The methodology can be adapted to other linguistic varieties. The benchmark, code, and experimental results are publicly available on GitHub, and the benchmark and five fine-tuned classifiers are available on Hugging Face.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "퀘벡/프랑스 프랑스어 전용 벤치마크, 한국어·영어 아님"
+        }
+      ]
+    },
+    "2612.00540": {
+      "arxiv_id": "2612.00540",
+      "paper_title": "Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation",
+      "abstract": "We describe an entry to the NeurIPS 2026 Predictive AI Evaluation Competition, which asks for the probability that an AI system answers a benchmark item correctly, given the system's and the item's attributes and up to 31 outcomes revealed at test time from a benchmark never seen in training. Our predictor adds three terms in logit space: a subject prior from a small network on the subject's name embedding, an item-difficulty rating obtained by asking a language model what share of frontier models would solve the item, and three one-parameter logistic corrections fit on the revealed outcomes at benchmark, subject, and item level. On a local protocol of 13 held-out benchmarks and 819 subject-benchmark pairs the method scores a Brier ALC of 0.194 against 0.229 for a hierarchical-mean baseline. The rating is the main term that acts before any outcome is revealed, moving the budget-0 Brier score from 0.245 to 0.221, and its value is strongly domain-dependent: it is highly predictive on knowledge benchmarks and weak on most others, including agentic and multimodal tasks. The item-level correction accounts for most of the gain at large budgets but needs several evaluated subjects per benchmark. Code, trained weights, and cached ratings are released.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "벤치마크 성능 예측 기법 대회 참가, 새 평가자료 아님"
+        }
+      ]
+    },
+    "2601.12346": {
+      "arxiv_id": "2601.12346",
+      "paper_title": "MMDeepResearch-Bench: A Benchmark for Multimodal Deep Research Agents",
+      "abstract": "Deep Research Agents (DRAs) generate citation-rich reports via multi-step search and synthesis, yet assessing faithful use of textual and visual evidence in open-ended reports remains challenging. We introduce MMDeepResearch-Bench (MMDR-Bench), a benchmark of 140 researcher-curated tasks across 19 domains, where each task provides an image-text bundle to evaluate multimodal understanding and citation-grounded report generation. Compared to prior setups, MMDR-Bench emphasizes report-style synthesis with explicit evidence use, where models must connect visual artifacts to sourced claims and maintain consistency across narrative, citations, and visual references. We further propose a unified, interpretable evaluation pipeline: Formula-LLM Adaptive Evaluation (FLAE) for report quality, Trustworthy Retrieval-Aligned Citation Evaluation (TRACE) for citation-grounded evidence alignment, and Multimodal Support-Aligned Integrity Check (MOSAIC) for text-visual integrity, each producing fine-grained signals for aggregate failure-mode analysis beyond a single overall score. Experiments across 28 state-of-the-art models and agents reveal systematic trade-offs between generation quality, citation discipline, and multimodal grounding, highlighting that strong prose alone does not guarantee faithful evidence use and that multimodal integrity remains a key bottleneck for deep research agents.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티모달 딥리서치 에이전트 벤치마크 및 평가 파이프라인"
+        }
+      ]
+    },
+    "2601.21278": {
+      "arxiv_id": "2601.21278",
+      "paper_title": "GeoRC: A Benchmark for Geolocation Reasoning Chains",
+      "abstract": "Vision Language Models (VLMs) are good at recognizing the global location of a photograph -- their geolocation prediction accuracy rivals the best human experts. But many VLMs are startlingly bad at explaining which image evidence led to their prediction, even when their location prediction is correct. In this paper, we introduce GeoRC, the first benchmark for geolocation reasoning chains sourced directly from Champion-tier GeoGuessr experts, including the reigning world champion. This benchmark consists of 800 ground truth reasoning chains across 500 query scenes from GeoGuessr maps, with expert chains addressing hundreds of different discriminative attributes, such as soil properties, architecture, and license plate shapes. We evaluate LLM-as-a-judge and VLM-as-a-judge strategies for scoring VLM-generated reasoning chains against our expert reasoning chains and find that Qwen 3 LLM-as-a-judge correlates best with human-expert scoring. Our benchmark reveals that while large, closed-source VLMs such as Gemini and GPT 5 rival human experts at predicting locations, they still lag behind human experts when it comes to producing auditable reasoning chains. Small open-weight VLMs such as Llama and Qwen catastrophically fail on our benchmark -- they perform only slightly better than a baseline in which an LLM hallucinates a reasoning chain with oracle knowledge of the photo location but no visual information at all. We believe the gap between human experts and VLMs on this task points to VLM limitations at extracting fine-grained visual attributes from high resolution images. We open source our benchmark for the community to use.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "지오로케이션 추론 체인 벤치마크 공개"
+        }
+      ]
+    },
+    "2602.13377": {
+      "arxiv_id": "2602.13377",
+      "paper_title": "A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era",
+      "abstract": "Code review is a critical practice in modern software engineering, helping developers detect defects early, improve code quality, and facilitate knowledge sharing. With the rapid advancement of large language models (LLMs), a growing body of work has explored automated support for code review. However, progress in this area is hindered by the lack of a systematic understanding of existing benchmarks and evaluation practices. Current code review datasets are scattered, vary widely in design, and provide limited insight into what review capabilities are actually being assessed. In this paper, we present a comprehensive survey of code review benchmarks spanning both the Pre-LLM and LLM eras (2015--2025). We analyze 104 research papers (60 Pre-LLM era and 44 LLM era) and extract key metadata, including datasets, evaluation metrics, data sources, and target tasks. Based on this analysis, we propose a multi-level taxonomy that organizes code review research into five domains and 18 fine-grained tasks. Our study reveals an increased emphasis on generative peer-review results, increased multilingual coverage, and a decline in standalone change-understanding tasks. We further identify critical gaps in current benchmarks, such as missing macro-level and structural review tasks, reliance on misaligned or uncalibrated evaluation metrics, and the limited use of execution-grounded assessment. We derive four taxonomy-driven design principles to address them: broader task coverage, execution-grounded evaluation, calibrated multi-reference assessment, and cross-language generalization testing. This survey provides a structured foundation for developing more realistic and comprehensive benchmarks for LLM-based code review.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "코드 리뷰 벤치마크 서베이, 신규 평가자료 없음"
+        }
+      ]
+    },
+    "2606.11105": {
+      "arxiv_id": "2606.11105",
+      "paper_title": "PhantomBench: Benchmarking the Non-existential Threat of Language Models",
+      "abstract": "Hallucinations, where language models (LMs) generate factually ungrounded responses, pose serious risks, as users tend to blindly rely on them. This is particularly concerning in high-stakes domains, where consequences of such model behavior can lead to significant harms. Despite notable progress in understanding hallucinations, it remains unclear how reliably these models can recognize the limits of their knowledge. We introduce PhantomBench, the first large-scale benchmark of its kind, comprising more than 60K non-existent terms and entities derived from real concepts across diverse domains. Using our benchmark, we evaluate a total of 23 models of various types and sizes. We show staggering hallucination rates across the board (with average rates as high as 86.7% in some cases), and note that even frontier models surprisingly fail to abstain on non-existent concepts, especially when the input presumes their existence. We then show that PhantomBench can serve as a proxy for studying model behavior on rare concepts for which models are more prone to hallucinate. We also provide a pipeline to construct PhantomBench, enabling scalable generation of non-existent concepts tailored to the specific needs of researchers and practitioners.",
+      "paper_updated": "2026-12-03T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "존재하지 않는 개념 환각 평가 대규모 벤치마크"
+        }
+      ]
+    },
+    "2606.15643": {
+      "arxiv_id": "2606.15643",
+      "paper_title": "Extending Item Response Theory for Efficient and Meaningful Multilingual Evaluation",
+      "abstract": "Multilingual benchmarks are central to evaluating large language models (LLMs) across languages, but they suffer from three issues: exhaustive evaluation scales linearly with the number of languages, automatic translation introduces errors that are easily missed at scale, and some items conflate general and culture-specific knowledge. We address all three with a unified statistical framework, Multilingual-IRT, which extends Item Response Theory with per-language difficulty deviations, split discriminability separating content from language effects, and per-language ability residuals. Fitting Multilingual-IRT on 25 LLMs across a total of 29 languages over two multilingual benchmarks covering different domains and task types, we show that the fitted parameters support three practical applications: predicting performance on unobserved instances with up to 16% lower error than the strongest accuracy-based baseline, identifying translation errors across a wide distribution of languages, and recovering culture-specific items that non-parametric baselines miss.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "다국어 IRT 평가 방법론, 재사용 자료 여부와 언어 불명확"
+        }
+      ]
+    },
+    "2607.04729": {
+      "arxiv_id": "2607.04729",
+      "paper_title": "RustMizan: A Compilable, Contamination-Aware Benchmarking Framework for Rust Vulnerabilities",
+      "abstract": "LLM agents are increasingly applied to vulnerability analysis, but existing benchmarks have not kept pace. They typically rely on small non-compilable snippets, focus on binary classification (vulnerable or not), and do not account for the risk that publicly-released datasets are part of model training corpora. We introduce RustMizan, a benchmarking framework for Rust vulnerability analysis that addresses these gaps. RustMizan contains compilable code variants at the crate, file, and function levels, with annotations for binary vulnerability detection, CWE classification, and function- and line-level localization. A paired mutation framework produces semantics-preserving code mutants for contamination testing and robustness probing. Across four frontier models in an agentic setup with command-line access, binary classification sits in the 56-65% range and line localization F1 is near 20%. Adversarial cues reduce mean line F1 by about 27%. With low or high reasoning effort, Opus achieves about 40% line F1 on the 95 vulnerable variants. The original models achieve 24-30% on the same subset.",
+      "paper_updated": "2026-12-03T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "Rust 취약점 분석 벤치마크 프레임워크 제안"
+        }
+      ]
+    },
+    "2608.03882": {
+      "arxiv_id": "2608.03882",
+      "paper_title": "MultiGlobeQA: A Multilingual and Globally Diverse Benchmark for Geospatial Reasoning",
+      "abstract": "Geospatial reasoning, i.e., computing distances, containment, and other spatial relations over real-world entities, is central to navigation and logistics, yet large language models (LLMs) struggle with the required geometric and topological computation despite considerable geographic knowledge. Existing benchmarks localize these failures only partially: they are synthetic or small-scale, largely monolingual, and offer limited control over geographic coverage. We introduce MultiGlobeQA, a multilingual benchmark of 46,060 question-answer pairs spanning 14 spatial-function families and 15 answer formats, with execution-based ground truth over three knowledge graphs. It covers 201 countries and territories via income- and density-stratified sampling, with parallel questions in English and 16 additional high- and low-resource languages. Across parametric, reasoning, and agentic settings, LLMs collapse on tasks requiring grid indexing and shape computation, while topological relations and directions fare best. Retrieval and tool use yield considerable gains, yet performance plateaus near two thirds even with gold facts, indicating that computation is the bottleneck. Even a frontier model leaves more than a quarter of a subset without a correct answer. With gold facts, all models also lag on low-income regions, a gap that gold facts widen.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:23Z",
+      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "영어 포함 다국어 지리공간 추론 벤치마크 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -128180,10 +128518,30 @@
         "2611.40897",
         "2611.40972",
         "2611.41125",
-        "2611.41278"
+        "2611.41278",
+        "2611.41281",
+        "2611.41328",
+        "2611.41406",
+        "2611.41423",
+        "2611.41449",
+        "2611.41460",
+        "2611.41580",
+        "2611.41591",
+        "2611.41621",
+        "2611.41685",
+        "2611.41884",
+        "2612.00540",
+        "2601.12346",
+        "2601.21278",
+        "2602.13377",
+        "2602.19001",
+        "2606.11105",
+        "2606.15643",
+        "2607.04729",
+        "2608.03882"
       ],
-      "calls": 6,
-      "cost_usd": 0.4331
+      "calls": 7,
+      "cost_usd": 0.4994
     }
   },
   "reaudits": [
