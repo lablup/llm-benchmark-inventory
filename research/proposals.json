@@ -124743,6 +124743,366 @@
           "reason": "VLM 손글씨 산술 전사 충실도 벤치마크"
         }
       ]
+    },
+    "2611.38957": {
+      "arxiv_id": "2611.38957",
+      "paper_title": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation",
+      "abstract": "Citations are important in scientific communication, yet they are frequently misused, either by distorting real sources or by fabricating nonexistent ones. Existing work lacks both a finegrained taxonomy of incorrect citations and resources for explanation annotation. To fill this gap, we introduce VeriCite, comprising a taxonomy of incorrect citations, a manually annotated dataset of 1,453 citations, and a benchmark for fine-grained citation verification. Our taxonomy defines nine distinct citation-error categories plus a Correct label. Each incorrect citation is annotated with both an error category and a researcher-written explanation, supporting future work on explainable detection. We benchmark eight LLMs spanning open-weight and closed-source paradigms, three parameter scales, and both thinking and no-thinking modes. Our analysis yields four findings: (i) open-weight and closed-source models perform comparably at the frontier, (ii) the benefit of thinking appears to be task-dependent, averaging +13.0 macro-F1 on the ten-way taxonomy but only +1.4 when the ten-way taxonomy is reduced post hoc to a binary correct/incorrect decision, (iii) model scaling behavior is metric and mode dependent rather than universally beneficial, and (iv) error categories requiring semantic understanding remain the hardest across all models, and are also where thinking yields its largest gains. We release the taxonomy, the annotated dataset, the benchmark, and all evaluation scripts to support future work on citation verification and explainable citation verification.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "인용 오류 검증 벤치마크이나 과제 언어가 불명확함"
+        }
+      ]
+    },
+    "2611.39000": {
+      "arxiv_id": "2611.39000",
+      "paper_title": "Safety Benchmarks as Measurement Instruments: A Crossed Evaluation of LLM Harm Benchmarks",
+      "abstract": "Safety benchmarks increasingly shape how language models are compared, released, audited, and governed. These scores are often treated as model properties, even when the benchmarks producing them rely on different prompt distributions, judge models and rubrics. We test how much these operational choices matter by studying 5 popular safety benchmarks that all draw from major provider usage policies. Using a fully crossed 5x5 design across 13 open-source models, we recombine each benchmark's prompt set with each scorer to separate prompt-side and scorer-side effects. We find that disagreement is structured by measurement protocol: scorer-side protocols introduce more variation than prompt sets, benchmark choice substantially shifts rankings for middle-ranked and domain fine-tuned models, and cross-benchmark validity varies by harm category. In an exploratory multitrait-multimethod analysis, benchmarks rank models similarly for concrete harmful-use categories such as fraud or adult content, but not for contextual categories such as privacy, political campaigning, and hate. These findings illustrate that safety benchmark scores are protocol-dependent measurements rather than intrinsic model properties, motivating reporting, calibration, and governance practices that tie safety claims more tightly to the operational choices that produce them.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "안전 벤치마크 비교 분석이며 새 자료 여부와 언어 불명확"
+        }
+      ]
+    },
+    "2611.39099": {
+      "arxiv_id": "2611.39099",
+      "paper_title": "Author-Stigmatising Hazards in LLM-Generated Literary Translation: Evaluation and Mitigation through Danmei-EPV",
+      "abstract": "LLM translation is becoming a common way for English-language readers to read non-Western literature. In this setting, the source author can be stigmatised through accumulated translation choices that standard MT metrics do not detect, and NLP currently has no vocabulary for this class of harm. Humanities scholarship documents this process for Chinese danmei author Mo Xiang Tong Xiu (MXTX), whose novels and fan-translated public statements circulate widely in Anglophone fandom. Under China's censorship of queer content, MXTX writes pseudonymously and hedges her public statements. However, Anglophone anti-fans read this survival strategy as suspicious evasion. In this paper, we study whether LLM-based translations reproduce the translation choices underlying this stigmatisation. To this end, we operationalise three measurable hazards, namely voice collapse, connotation flattening, and hedging erasure. We introduce Danmei-EPV, a 412-item benchmark double-annotated by professional literary translators, and evaluate eight LLMs in four prompting conditions against a 2,000-sentence GuoFeng-Webnovel reference. We observe that every model exhibits all hazards at non-trivial rates, 5 to 6 times higher than on the GuoFeng reference. Furthermore, newer high-capacity models optimised for fluent English flatten connotation more than smaller older models. This suggests that optimising for English fluency can trade off against source rhetoricity. Finally, we propose rhetorical-silence prompting, a lightweight inference-time intervention that reduces voice collapse by 27.4% and connotation flattening by 19.6% without retraining.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "중국어→영어 문학 번역 평가 벤치마크 Danmei-EPV 신규 도입"
+        }
+      ]
+    },
+    "2611.39113": {
+      "arxiv_id": "2611.39113",
+      "paper_title": "Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation",
+      "abstract": "Model Context Protocol (MCP) servers connect language models to external tools and services. Prior work has characterized where MCP servers fail, but less is known about how developers repair them or how well automated systems can perform these repairs. We analyze 221 issues with verified fixes and classify 197 of those repairs into 10 repair groups and 60 action patterns using independent open coding and affinity diagramming. Fixes change a median of two files and 59 lines. Patch structure differs across repair groups, but we find no significant differences in repair timing. From a separate corpus of bug reports, we construct MCP-RepairBench, a benchmark of 60 real repair tasks from 25 repositories with pinned buggy and fixed revisions, behavioral evaluators, and reproducible offline environments. An MCP-aware repair agent with evaluator feedback resolves 34 tasks on the first attempt and 41 within three attempts, compared with 18 and 26 for a baseline using the same model and per-attempt limits. Remaining failures often involve configuration, packaging, exact response requirements, or changes that must be coordinated across files.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MCP 소프트웨어 수리용 에이전트 벤치마크 신규 도입"
+        }
+      ]
+    },
+    "2611.39164": {
+      "arxiv_id": "2611.39164",
+      "paper_title": "Right Domain, Wrong Code: Benchmarking LLMs on Multilingual Hierarchical Code Assignment",
+      "abstract": "Can large language models reproduce the fine-grained distinctions of an established coding scheme? We introduce ManifestoBench, a multilingual benchmark derived from the Comparative Manifesto Project (CMP), with 150,000 code-stratified, human-coded quasi-sentences from 513 election manifestos in 48 countries, 32 document languages, and 56 codes nested in seven policy domains. We evaluate eight API models across four families. Four cost-efficient models achieve 21.1-34.3% exact-code accuracy and 38.4-57.0% domain accuracy. On a paired 30,000-instance subset, four stronger models achieve 30.9-48.4% exact-code accuracy and 53.1-65.4% domain accuracy. For the four cost-efficient models, predicting the domain before the code improves exact accuracy by 0.8-8.6 percentage points; supplying the gold domain and restricting the candidate set yields 50.2-55.4% exact accuracy. Reasoning gains vary by model. A training-screened ManifestoBERTa reference reaches 51.9% on a separate paired subset. Taken together, these results show that broad-domain recognition can mask substantial error in the final code. This distinction is especially consequential when the label space is fixed by an external institution: the model must reproduce the scheme as it stands. ManifestoBench therefore releases hierarchy-aware metrics, paired diagnostic conditions, prompts, and reproducible evaluation code.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "32개 언어 다국어 벤치마크, 영어/한국어 포함 여부 불명확"
+        }
+      ]
+    },
+    "2605.06235": {
+      "arxiv_id": "2605.06235",
+      "paper_title": "OBLIQ-Bench: Exposing Overlooked Bottlenecks in Modern Retrievers with Latent and Implicit Queries",
+      "abstract": "Retrieval benchmarks are increasingly saturating, but we argue that efficient search is far from a solved problem. We identify a class of queries we call oblique, which seek documents that instantiate a latent pattern, like finding all tweets that express an implicit stance, chat logs that demonstrate a particular failure mode, or transcripts that match an abstract scenario. We study three mechanisms through which obliqueness may arise and introduce OBLIQ-Bench, a suite of five oblique search problems over real long-tail corpora. OBLIQ-Bench exposes an overlooked asymmetry between retrieval and verification, where reasoning LLMs reliably recognize latent relevance whenever relevant documents are surfaced, but even sophisticated retrieval pipelines fail to surface most relevant documents in the first place. We hope that OBLIQ-Bench will drive research into retrieval architectures that efficiently capture latent patterns and implicit signals in large corpora.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "잠재·암시 질의 검색 벤치마크 OBLIQ-Bench 신규 도입"
+        }
+      ]
+    },
+    "2605.30314": {
+      "arxiv_id": "2605.30314",
+      "paper_title": "SLR-Eval: Benchmarking LLM Agents on Real-World Software Specification Design",
+      "abstract": "As software engineering (SWE) agents grow more proficient at coding, the bottleneck is shifting from implementation to designing specifications. However, existing coding benchmarks primarily evaluate implementation-level reasoning: whether an agent can write code that satisfies a given specification. We argue that the next frontier for SWE agents is specification-level reasoning: the ability to design system specifications that are well defined, consistent, and effective. To evaluate this capability, we introduce SLR-Eval, a novel benchmark built from real Request for Comments (RFC) design proposals and maintainer reviews. SLR-Eval comprises 58 tasks and 1,726 human-verified rubric criteria across seven production open-source systems (Linux, Kubernetes, Rust, Python, React, vLLM, and TVM). Given an initial specification, the codebase, and past RFCs, the agent must identify deficiencies in the proposed specification and design revisions to resolve them. Across 23 frontier SWE agents, the best-performing agent achieves a score of only 0.447 out of 1, and 35.6% of expert-identified criteria are missed by every agent evaluated. We will open-source SLR-Eval and its dataset construction pipeline.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "소프트웨어 명세 설계 에이전트 벤치마크 SLR-Eval 도입"
+        }
+      ]
+    },
+    "2608.12345": {
+      "arxiv_id": "2608.12345",
+      "paper_title": "IntegrityBench: Can LLMs Be Trusted as Co-Scientists? A Research Integrity Benchmark",
+      "abstract": "Language models are increasingly deployed as co-scientists in the real world, yet their ability to uphold research integrity, particularly under institutional pressures, remains unmeasured. We introduce IntegrityBench, a comprehensive benchmark evaluating three facets (misconduct classification, ethical action reasoning and artifact-grounded decision making), using 36 paired misconduct and ethical control tasks under a 5-level implicit-explicit pressure protocol across 3 domains and 4 research stages. Through a large-scale evaluation across 18 frontier model variants, we find that, under the strongest pressures, frontier models fail roughly one in three integrity-critical decisions. Surprisingly, neither scale nor reasoning can reliably enhance research integrity. Explicit pressures reliably induce compliance with misconduct while implicit contextual reframing more often causes over refusal of legitimate research tasks. Across tasks, models treat surface-level cues as evidence of misconduct without recognizing procedural justifications. Further, models failing to classify research requests accurately perform equally or better on artifact-grounded decision making (mean accuracy of 85.7 when classification fails versus 79.4 when it succeeds), demonstrating that the three facets might be structurally dissociated because accurate ethical actions don't require correct classification to precede them. Frontier models can appear helpful while displaying research integrity failures that create two distinct deployment risks: facilitating research misconduct and diminishing trust in AI-assisted research outputs.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "연구 윤리 평가 벤치마크 IntegrityBench 신규 도입"
+        }
+      ]
+    },
+    "2609.00296": {
+      "arxiv_id": "2609.00296",
+      "paper_title": "Toward Workflow-Aware Benchmarking for Healthcare NLP Agents",
+      "abstract": "Large language model (LLM) agents are increasingly proposed for healthcare tasks such as clinical documentation, evidence retrieval, patient messaging, and care coordination. Yet many evaluations remain limited to static medical question answering or one-shot generation, under-representing longitudinal state, interruptions, and human handoffs. We introduce an episode-level evaluation protocol for healthcare NLP agents. The protocol separates evidence across model, agent, and simulated-workflow behavior; specifies a five-field episode schema; and defines annotation and scoring for state continuity, evidence traceability, and escalation decisions. It is instantiated as four task templates: documentation update, evidence retrieval, patient messaging, and triage handoff. The protocol does not claim to measure clinical outcomes or deployment value. Instead, it supplies a reproducible intermediate evaluation layer between static benchmarks and prospective workflow studies, with an explicit cost-sensitive treatment of missed versus unnecessary escalation.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "헬스케어 에이전트 평가 프로토콜, 재사용 자료와 언어 불명확"
+        }
+      ]
+    },
+    "2611.39203": {
+      "arxiv_id": "2611.39203",
+      "paper_title": "Do Time-Series Foundation Models Generalize Across Load? A Leakage-Safe Current-Signature Benchmark for Broken-Rotor-Bar Diagnosis",
+      "abstract": "Time-series foundation models and large language models (LLMs) are increasingly proposed for machine fault diagnosis, but most reported gains come from evaluations in which training and test windows share recordings and operating conditions. We present a leakage-safe benchmark for broken-rotor-bar diagnosis from stator current (motor current signature analysis, MCSA) on a public laboratory dataset (five severities, eight load levels, ten repetitions), in which every recording is assigned to a single split and generalization to unseen loads is tested explicitly. We compare a compact 1D CNN, the MOMENT foundation model (frozen and LoRA-adapted), an LLM fed with textual signal descriptors, and a learned bridge that maps MOMENT tokens into a small LLM (Qwen3-0.6B) answering typed multiple-choice questions. Within the training loads, nearly all methods classify every test recording correctly. Under load interpolation, the frozen foundation model is the bottleneck: the bridge on frozen MOMENT reaches 0.62 recording-level accuracy on the number of broken bars, whereas adapting MOMENT with LoRA raises the bridge to 0.82, statistically indistinguishable from the CNN (0.82; paired bootstrap difference +0.01, 95% CI [-0.04, 0.06]), at about 500 times the inference latency and with slightly worse calibration. Extrapolating from high to low load fails for every method (0.22-0.40). A spectral analysis links this failure to physical observability: the lower sideband at (1-2s)f separates healthy and four-bar rotors by 17 dB at 4 N m but only 2.4 dB at 0.5 N m, where it lies 0.5 Hz from the fundamental. We also specify a complete evaluation protocol for this question, including the experiments still in progress (leave-one-load-out, a slip-aligned classical MCSA baseline, a bridge-versus-rules ablation, paraphrase consistency and per-load calibration), and mark which results are already available.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "고장 진단 벤치마크, LLM 평가 관련성과 언어 불명확"
+        }
+      ]
+    },
+    "2611.39209": {
+      "arxiv_id": "2611.39209",
+      "paper_title": "What Do Explanations and Fixes Add to LLM Code Review? A Replication on Audited Benchmarks",
+      "abstract": "Jin and Chen reported in Automated Software Engineering that asking language models to explain and fix code led them to reject substantially more correct programs. We replicated the study with six models reviewing short Python and Java programs. On the audited benchmarks, asking for an explanation and a fix raised false rejection by 5.4 percentage points over a verdict alone; its 95% interval includes the five-point increase we had specified as practically important. The increase was smaller than in the original study. Using the original scoring, our reviewers rejected 20.3% of programs labelled correct under the explain-and-fix prompt, compared with our average of 60.7% from the original results. The audit found that the released verification code never called the assertions in the Mostly Basic Programming Problems benchmark. Subsequent counterexamples exposed defects in 79 programs that had passed the label audit. In a sensitivity analysis using adjudicated labels, false rejection was 3.7% for verdicts alone and 5.9% for explain-and-fix review. When reviewers correctly rejected buggy code under the richer prompt, their fixes passed the task's tests in 93.1% of reviews. In an exploratory assessment, model judges found that 99.5% of the explanations identified the planted defect. When reviewers rejected correct code, some proposed edits introduced failures. At the adjudicated rates, per 100 submissions with 10 buggy programs, explain-and-fix review would add about 2.0 false rejections and yield 9.2 fixes that pass the tests.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "코드 리뷰 재현 연구, 감사된 벤치마크 재사용 여부 불명확"
+        }
+      ]
+    },
+    "2611.39536": {
+      "arxiv_id": "2611.39536",
+      "paper_title": "WasteBench: A Cross-Domain Benchmark for Waste Detection Across Conveyor, Litter, Aerial and Water Domains",
+      "abstract": "Public datasets for waste detection are numerous but fragmented, and a detector is usually trained and tested on a single one of them. This hides how much accuracy a detector loses when it is moved to another sorting plant or to another type of scene, and what it costs to run. In this paper, we present WasteBench, a benchmark that unifies six public datasets from four domains, industrial conveyors, litter in the wild, aerial images and inland water, under a shared two-level taxonomy (waste versus background, and five material classes) with fixed splits. WasteBench defines five evaluation settings, from in-domain training to zero-shot and few-shot transfer, and applies them to three closed-set detectors, three open-vocabulary detectors and two vision-language models, together with their latency, memory and energy. The gap between datasets is severe: on average, a closed-set detector trained on one dataset keeps 18-48% of its in-domain mean average precision (mAP@0.5) on the others, and conveyor datasets from different plants transfer only slightly better than different domains. Without target labels, the best open-vocabulary detector, OWLv2-Base, reaches a mean mAP@0.5 of 0.424, between YOLO26-s (0.368) and RF-DETR-small (0.453) trained on the other five datasets, at 24 times the GPU latency of YOLO26-s. Fine-tuning on 100 labeled images of the target dataset recovers 77-93% of the in-domain accuracy. A detector moved to a new facility or monitoring site should therefore be planned together with a small local labeling effort. The taxonomy, splits and loaders are available at https://github.com/Bekhouche/WasteBench.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "폐기물 객체 탐지 비전 벤치마크, 언어모델 평가 아님"
+        }
+      ]
+    },
+    "2611.39717": {
+      "arxiv_id": "2611.39717",
+      "paper_title": "CSBench: Evaluating Project-Level System Construction in Computer Science",
+      "abstract": "While LLM-based coding agents have advanced to repository-scale engineering, existing benchmarks predominantly focus on software maintenance, overlooking the foundational capability of system construction. We introduce CSBench, a benchmark evaluating project-level Spec-to-Code implementation across core computer science domains (e.g., OS, compilers, databases). CSBench features 100 expert-curated tasks from top-tier university assignments within containerized environments. Evaluating 9 state-of-the-art LLMs reveals a stark performance disparity: even the strongest model, GPT-5.2, achieves 94.44% on Machine Learning tasks but only 34.78% on the broad System category. Our analysis highlights persistent challenges in systemic reasoning and construction knowledge. Agents often stop before completing all requirements or fail to use execution feedback to identify and fix underlying problems. These findings motivate CSBench as a testbed for evaluating and improving system construction capabilities, advancing autonomous agents toward deep computer science mastery.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "프로젝트 단위 시스템 구축 코딩 벤치마크 CSBench 도입"
+        }
+      ]
+    },
+    "2611.39723": {
+      "arxiv_id": "2611.39723",
+      "paper_title": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
+      "abstract": "Large Language Models (LLMs) now perform strongly on medical licensing exams, but solving multiple-choice questions is very different from helping real patients. This is especially important in low-income countries like Bangladesh where doctor shortages and long waiting times make healthcare difficult to access. AI assistants could help by guiding patients before appointments, organizing symptom details, and answering health queries. However, most medical AI benchmarks still rely on textbook-style multiple-choice datasets, which do not reflect real-world scenarios in which patients describe symptoms informally. In Bangladesh, people often communicate using a mix of Bangla, English, and transliterated Bangla, frequently alongside medical images such as X-rays or reports. To address this gap, we introduce the first open-ended, multimodal medical QA dataset for the Bangla language ecosystem. Our dataset includes Standard Bangla, transliterated Bangla, English and image-based patient scenarios to better reflect real-world communication. Using this benchmark, we evaluate leading proprietary and open-source LLMs and identify where current models succeed and fail in realistic low-resource healthcare settings. The dataset is available under gated access on Hugging Face Hub at https://huggingface.co/datasets/FaiyazAbdullah114708/BanTMedQA",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "벵골어·영어 혼합 멀티모달 의료 QA 벤치마크, 영어 포함"
+        }
+      ]
+    },
+    "2611.39805": {
+      "arxiv_id": "2611.39805",
+      "paper_title": "UniEQA: Benchmarking Hierarchical EEG Understanding through a Unified Question-Answering Formulation",
+      "abstract": "Understanding users' intentions and states is important for personalized and interactive Web systems. Electroencephalography (EEG) captures neural activity related to intention, cognition, and affect, offering physiological evidence that can complement language and behavioral signals. Recent EEG foundation models learn transferable representations, but their downstream application commonly uses a separate prediction head for each dataset and retains dataset-specific target spaces and protocols. Natural language question offers a shared output format, yet existing evaluations either recast dataset-specific labels through fixed prompts or confine richer question sets to short clinical EEG segments. Fine-grained comparison across EEG domains and levels of interpretation therefore remains limited. We introduce UniEQA, a question-conditioned benchmark that casts diverse EEG targets within a common question-answering framework. UniEQA integrates 14 public datasets into 1.52M traceable question--answer pairs over 575K EEG segments. It organizes six hierarchical EEG understanding task families into three signal-to-answer abstraction levels and supports both closed-ended and open-ended evaluation on a subject-disjoint benchmark split. Experiments with signal-native EEG-language models and waveform-based vision-language models reveal distinct capability profiles across tasks and answer formats, limited zero-shot performance, and substantial gains from supervised adaptation. We will release the dataset, the construction and evaluation protocols, and the baseline results after publication.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "EEG 질의응답 벤치마크 UniEQA, 언어모델 평가 포함"
+        }
+      ]
+    },
+    "2611.39889": {
+      "arxiv_id": "2611.39889",
+      "paper_title": "DynaDrive-Bench: Evaluating LLM Driving Agents on User Experience in a Dynamic City",
+      "abstract": "LLM driving agents manage a user's driving day: when to leave, how to route, where to park or charge, and how to adapt. Existing benchmarks judge them like navigators, checking static plans or trip-by-trip completion. Yet users care how the whole day goes as the city changes. We introduce DynaDrive-Bench on LivingCity, a data-calibrated, minute-level simulator over real urban road networks. Traffic, crashes, parking and charger queues, energy, and user requests evolve independently and respond to the agent under driver-level partial observability. Each stressed bilingual day is scored directly from execution, with no LLM judge. Completion is only the floor; the score prices time, lateness, and money against a same-day full-information reference. Evaluating eight LLM agents shows that static plans break down in execution, while high completion masks poor user experience. Agents finish errands but waste user time, reroute unproductively, and most often fail on tomorrow's energy. Guided by these findings, we propose SimAct, a simulate-before-acting baseline that consistently improves performance. Together, LivingCity, DynaDrive-Bench, and SimAct offer a reproducible testbed and direction for user-centered driving agents in changing cities.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "이중언어 LLM 운전 에이전트 벤치마크 DynaDrive-Bench 도입"
+        }
+      ]
+    },
+    "2611.39988": {
+      "arxiv_id": "2611.39988",
+      "paper_title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+      "abstract": "Coding agents are extending digital artifact creation from documents and websites to video. Professional video production requires precise control over appearance, layout, timing and motion, yet existing benchmarks struggle to verify these fine-grained requirements reliably. We introduceFrontierVideo, a benchmark of 100 tasks across five production categories, with 20 in each. Each task requires an editable source project and the video it renders, and FrontierVideo grounds its evaluation in the objects that the task specifies. The Reconstruction track covers Visual Recreation, Footage Editing, Motion Fusion and 3D Camerawork. FrontierVideo executes each submitted project and uses a public object contract to verify object-level properties against a reference. The Creationtrack comprises Script Realization tasks, in which a vision-language model (VLM) judge answers screenplay-derived questions about the objects in each shot while design choices remain open. A five-stage pipeline authors each task, fixes its scoring plan before any agent is evaluated and validates it with controls. We evaluate seven agent systems powered by frontier models, each given six hours per task. The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion. Object-level scores show where systems lose credit, from missing targets in Footage Editing and Motion Fusion to camera framing in 3D Camerawork, and the two tracks rank systems differently.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "영상 제작 코딩 에이전트 벤치마크 FrontierVideo 도입"
+        }
+      ]
+    },
+    "2611.40090": {
+      "arxiv_id": "2611.40090",
+      "paper_title": "How Much Do Language Models Already Know About AI Systems on a Benchmark?",
+      "abstract": "We predict if an AI system will answer each question of a benchmark correctly, starting before we see any of its graded answers. Claude reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On seven public benchmarks not used in development, each with at least 25 systems, the estimates explain 50 to 89% of the true differences in accuracy between systems. This share shows the builders of a benchmark how much of the differences between known systems a language model can already guess. The prompt has no results of these benchmarks, but the benchmarks and the systems all predate the training cutoff of Claude Opus 5.5. On eight benchmarks released after the cutoff, estimates without sample questions order systems little better than their release dates. Before the first graded answer, the estimate is about as accurate as four to eight graded answers. In simulation, it gives most of the gain of the language-model parts of our submitted predictor. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the Brier score on hidden benchmarks before the first answer about a fifth lower than a 50% guess. We release a script that computes this share for other benchmarks with at least 25 measured systems.",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "벤치마크 정확도 예측 방법, 재사용 평가 자료는 스크립트뿐"
+        }
+      ]
+    },
+    "2409.18142": {
+      "arxiv_id": "2409.18142",
+      "paper_title": "A Survey on Multimodal Benchmarks: In the Era of Large AI Models",
+      "abstract": "The rapid evolution of Multimodal Large Language Models (MLLMs) has brought substantial advancements in artificial intelligence, significantly enhancing the capability to understand and generate multimodal content. As MLLMs advance toward omni-modal perception, reflective self-improvement, unified synthesis, and autonomous agency, evaluation has undergone a fundamental departure from traditional static, task-isolated leaderboards. In this paper, we present a systematic and comprehensive overview of 358 peer-reviewed multimodal benchmarks published between 2024 and 2026. Specifically, we structure this rapidly expanding landscape into five core evaluation pillars, namely understanding, reasoning, generation, trustworthiness and safety, and application, examining their task formulations, capability frontiers, and specialized evaluation metrics across diverse modalities and deployment scenarios. Beyond cataloging individual suites, we review end-to-end dataset construction and quality-control pipelines, and critically analyze key methodological pitfalls governing cross-benchmark comparison validity, including unimodal shortcuts, acausal decision protocols, closed-loop sandbox bottlenecks, and cross-stage biases in LLM-based data synthesis and judging. Building on this analysis, we distill actionable benchmark design blueprints and a pre-release validity checklist to guide reliable evaluation design. We hope that this survey will contribute to the ongoing advancement of MLLM research by offering a comprehensive overview of benchmarking practices and identifying promising directions for future work. An associated GitHub repository collecting the latest papers is available at https://github.com/HKUST-LongGroup/Awesome-MLLM-Benchmarks.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "멀티모달 벤치마크 서베이, 새 평가 자료 도입 여부 불명확"
+        }
+      ]
+    },
+    "2508.17472": {
+      "arxiv_id": "2508.17472",
+      "paper_title": "T2I-ReasonBench: Benchmarking Reasoning-Informed Text-to-Image Generation",
+      "abstract": "Text-to-image (T2I) generative models have achieved remarkable progress, demonstrating exceptional capability in synthesizing high-quality images from textual prompts. While existing research and benchmarks have extensively evaluated the ability of T2I models to follow the literal meaning of prompts, their ability to reason over prompts with domain knowledge to uncover implicit meaning and contextual nuances remains underexplored. To bridge this gap, we introduce T2I-ReasonBench, a novel benchmark designed to explore the knowledge-driven reasoning capabilities of T2I models. T2I-ReasonBench comprises 900 meticulously designed prompts organized into four dimensions: (1) Idiom Interpretation, (2) Textual Image Design, (3) Entity Reasoning, and (4) Scientific Reasoning. These dimensions challenge models to integrate domain knowledge, infer implicit meaning, and resolve contextual ambiguities. To quantify the performance, we introduce a two-stage evaluation framework: a large language model (LLM) generates prompt-specific question-criterion pairs that evaluate if the image includes the essential elements resulting from correct reasoning; a multimodal LLM (MLLM) then scores the generated image against these criteria. Our comprehensive study across 16 state-of-the-art diffusion and unified multimodal models (UMMs) reveals two primary bottlenecks. First, many models lack the foundational reasoning ability to fully comprehend complex prompts. Second, even models with stronger reasoning modules exhibit a persistent gap between their internal understanding and the final generated image. This highlights an urgent need for the next generation of T2I systems to not only improve their reasoning capability but also to enhance integration between reasoning and synthesis.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:44:52Z",
+      "input_sha256": "0bd469a03a21bc16f6d05064aceccfac4a948bbd7298314803b558fc25726c45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "추론 기반 T2I 생성 벤치마크 T2I-ReasonBench 도입"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -127438,10 +127798,30 @@
         "2611.38479",
         "2611.38579",
         "2611.38711",
-        "2611.38852"
+        "2611.38852",
+        "2611.38957",
+        "2611.39000",
+        "2611.39099",
+        "2611.39113",
+        "2611.39164",
+        "2605.06235",
+        "2605.30314",
+        "2608.12345",
+        "2609.00296",
+        "2611.39203",
+        "2611.39209",
+        "2611.39536",
+        "2611.39717",
+        "2611.39723",
+        "2611.39805",
+        "2611.39889",
+        "2611.39988",
+        "2611.40090",
+        "2409.18142",
+        "2508.17472"
       ],
-      "calls": 4,
-      "cost_usd": 0.2897
+      "calls": 5,
+      "cost_usd": 0.3562
     }
   },
   "reaudits": [
