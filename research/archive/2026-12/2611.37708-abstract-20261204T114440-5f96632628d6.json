@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2611.37708",
+  "paper_title": "ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks",
+  "abstract": "Deciding how to deploy an LLM means predicting its throughput and latency under varying load. Benchmarking every candidate model on every GPU is expensive, and prediction is complicated by continuous batching and by request contexts that evolve. We introduce ServeCast, a performance model that follows requests with variable prompt and output lengths through admission, prefill, and decode under limited GPU memory. Its explicit parameters describe the LLM architecture and the clock and memory bandwidth of the GPU, and three timing coefficients are calibrated with microbenchmarks. To predict how a different LLM is served on the same GPU, ServeCast may transfer the performance model. The transfer updates the explicit parameters and keeps the timing coefficients fitted on a different LLM, so no re-profiling is needed. Our extensive numerical evaluation spans three GPUs, six LLMs, and three trace-derived workloads, comparing ServeCast with Vidur, a widely used simulator. When both are calibrated on the target, the aggregate mean absolute percentage error (MAPE) of ServeCast is 6.4% for mean request throughput, 11.9% for time to first token (TTFT), and 7.5% for time per output token (TPOT), against 8.9%, 25.0%, and 8.6% for Vidur, respectively. Under cross-model transfer, throughput and TPOT errors are comparable to those of Vidur, which requires calibration for each model/GPU pair, while ServeCast's aggregate TTFT predictions are still more accurate.",
+  "paper_updated": "2026-11-30T00:00:00Z",
+  "created_at": "2026-12-04T02:44:40Z",
+  "input_sha256": "c2c1be7a6ba450802827ae0e3f7c5309bbe0af88e4854ff9c8d202857cb94cfb",
+  "version": "claude-v1",
+  "policy": "claude_only",
+  "status": "excluded",
+  "votes": [
+    {
+      "model": "claude-sonnet-5-5",
+      "decision": "irrelevant",
+      "reason": "서빙 성능 예측 모델로 평가 벤치마크 아님"
+    }
+  ]
+}

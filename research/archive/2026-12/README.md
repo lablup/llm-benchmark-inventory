@@ -1,0 +1,27 @@
+# 2026-12 미반영 논문 조사 기록
+
+조사 시각의 한국 시간 기준으로 보관합니다. 재조사 결과는 새 파일에 쌓이며 기존 기록은 유지합니다.
+
+- [2612.02900 · Layer duplication and redundancy in Bielik models on Polish benchmarks: 4.5B, 7B and 11B](2612.02900-abstract-20261204T114613-ef0d0ba4f176.md)
+- [2612.01856 · DEBISS-eval: Expert-Annotated Assessment of Brazilian Portuguese Debate Data for LLM Evaluation](2612.01856-abstract-20261204T114548-8c54a40dd99f.md)
+- [2612.01807 · UzBLiMP: A Benchmark of Linguistic Minimal Pairs for Uzbek in Three Alphabets](2612.01807-abstract-20261204T114548-af3f553a6bf2.md)
+- [2612.00540 · Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation](2612.00540-abstract-20261204T114523-165727e6f84a.md)
+- [2611.41884 · QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers](2611.41884-abstract-20261204T114523-bc99c5ecebbf.md)
+- [2611.40474 · Automatic Generation of Multi-Objective Optimization Benchmark Problems via Evolutionary Algorithms and Large Language Models](2611.40474-abstract-20261204T114511-8ceaf147340d.md)
+- [2611.39536 · WasteBench: A Cross-Domain Benchmark for Waste Detection Across Conveyor, Litter, Aerial and Water Domains](2611.39536-abstract-20261204T114452-ea56a823e560.md)
+- [2611.37966 · Stop using Conventional Metrics to Evaluate Membership Inference Attacks on LLMs: A Call for Holistic Benchmarks](2611.37966-abstract-20261204T114352-20a80b03df15.md)
+- [2611.37708 · ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks](2611.37708-abstract-20261204T114440-5f96632628d6.md)
+- [2611.37509 · How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents](2611.37509-abstract-20261204T114440-01a923d76c1a.md)
+- [2611.37176 · Lost in Translation, Found in Other Benchmarks: Cross-Task Transfer for Natural Language Inference](2611.37176-abstract-20261204T114440-9b5efe86b4a0.md)
+- [2611.35819 · The LLM Proposes, the Benchmark Disposes: Centre Bias in LLM-Driven Automated Algorithm Design](2611.35819-abstract-20261204T114535-ab679f7cb4e9.md)
+- [2611.35201 · Evaluating Prior Art Search with Large Language Models: Linguistic Complexity and Benchmark Challenges](2611.35201-abstract-20261204T114352-f3170e6617c5.md)
+- [2611.05556 · AGORA: Sample-Efficient Aggregation of LLM Judges with Heterogeneous Reliability](2611.05556-abstract-20261204T114535-f169f5718e83.md)
+- [2609.27395 · PRISM-VLM: A Multi-Axis Discriminative Benchmark for Compact Vision-Language Models](2609.27395-20261204T123331-94f88ddb9b2a.md)
+- [2609.13288 · Hallucination Risk Evaluation Framework for Question-Answering in Video-Language Models](2609.13288-abstract-20261204T114410-4d5c4d482711.md)
+- [2608.17979 · When Writing Style Drifts: Benchmarking Authorship Verification under Distribution Shifts in Genre, Time and the AI-Era](2608.17979-abstract-20261204T114535-cc3ff2a0bd6d.md)
+- [2608.03884 · BanglaWild: An In-the-Wild Bengali Scene Text Recognition Benchmark for OCR and Vision-Language Models](2608.03884-abstract-20261204T114440-2be42f3bfa70.md)
+- [2608.03535 · CodeAssay: A Multi-Metric Benchmark with Audited Ground Truth for LLM Code Generation](2608.03535-20261204T121431-546036ea6391.md)
+- [2603.14111 · OasisSimp: An Open-source Asian-English Sentence Simplification Dataset](2603.14111-abstract-20261204T114352-cb4a3eb3e63a.md)
+- [2603.02097 · ClinConsensus: A Physician-Calibrated Benchmark for Evaluating Clinical Rubric Coverage in Chinese Medical LLMs](2603.02097-abstract-20261204T114422-16c434378046.md)
+- [2602.13377 · A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era](2602.13377-abstract-20261204T114523-e8f5089f1ab9.md)
+- [2402.17377 · KoDialogBench: Evaluating Conversational Understanding of Language Models with Korean Dialogue Benchmark](2402.17377-20261204T115013-0faa11b19b4c.md)
