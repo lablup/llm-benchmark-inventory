@@ -126041,6 +126041,366 @@
           "reason": "인간 중심 공간추론 멀티모달 벤치마크 HiSpace"
         }
       ]
+    },
+    "2612.00963": {
+      "arxiv_id": "2612.00963",
+      "paper_title": "SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations",
+      "abstract": "Industrial LLM agents are increasingly evaluated as tool-using systems, but current benchmarks underrepresent maintenance workflows where decisions require coordinated reasoning across diverse operational interfaces. We present SmartGridBench, an AssetOpsBench extension for smart-grid power transformer operations. SmartGridBench pairs a license-clean synthetic transformer fleet with 36 validated transformer-maintenance scenarios and four tool domains: IoT telemetry, fault and maintenance standards, time-series forecasting, and work orders, exposed through both direct-call and Model Context Protocol (MCP) tool surfaces. The benchmark separates two often-confounded factors in industrial-agent evaluation: protocol transport overhead and orchestration strategy. In controlled A100 runs with Llama-3.1-8B-Instruct, we evaluate direct Agent-as-Tool, MCP Agent-as-Tool, optimized MCP transport, Plan-Execute, Verified Plan-Execute, Self-Ask, optimized-serving follow-ons, and mitigation ablations over repeated judged trials. The current evidence floor contains 2,420 judged trajectories across 37 row groups, including a 31-scenario core matrix and hosted-70B top-ups. The resulting matrix shows that MCP standardization adds measurable latency without a corresponding quality gain, that PE-family orchestration raises judged quality at higher latency, and that Self-Ask and optimized transport are not uniformly positive. A mitigation ladder over evidence guard, repair, and fault-risk adjudication makes failure accounting more auditable: repair is the narrowest positive intervention, while guard and adjudication often expose quality-completion trade-offs rather than improving pass rate. SmartGridBench contributes a reusable industrial benchmark resource and an auditable systems study of protocol and orchestration choices in tool-using agents.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MCP 기반 산업 에이전트 벤치마크 신규 제안, 재사용 자원 제공"
+        }
+      ]
+    },
+    "2612.00974": {
+      "arxiv_id": "2612.00974",
+      "paper_title": "NNbench: Benchmarking White-Box Interpretability Systems",
+      "abstract": "White-box interpretability methods inspect and modify the internal activations of large language models (LLMs) to localize computations, monitor safety, and steer generation. Driven by strong community demand, several systems now bring such interpretability to production inference engines. However, our survey of 156 interpretability works (2017-2026) and 12 existing interpretability systems reveals a gap between today's system capabilities and workload requirements. To characterize this gap, we present NNbench, the first white-box interpretability benchmark to systematically capture the workloads identified in our survey through four primitive operations (readout, edit, gradient, and record) and four arrival patterns. We evaluate six interpretability systems using NNbench on models ranging from 4B to 72B parameters. Our evaluation yields three findings. (1) No evaluated serving system supports all workloads: engine optimizations discard backward gradients and attention matrices, restrictive interfaces limit access to model components and generation steps, and distributed sharding and engine state conventions can break or silently corrupt interventions. (2) Standard PyTorch is up to 3.7x faster than pre-registered serving (37x vs. per-request wrappers) on single-GPU offline batch jobs, whereas serving engines are 71-154x faster under concurrent online generation and 2.7-7.2x faster on single-request multi-GPU models (14B-72B). (3) Naive hooks slow serving by disrupting compiled GPU execution, reconstructing vocabulary logits on the CPU, and copying large outputs over IPC; registering hooks in advance and projecting or reducing hidden states on the GPU reduces latency by 1.6-3.3x in native APIs (and 19x when eliminating host logit reconstruction), approaching unmodified serving speed.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "LLM 해석가능성 시스템 성능 벤치마크, 언어모델 평가 여부 불명확"
+        }
+      ]
+    },
+    "2612.01019": {
+      "arxiv_id": "2612.01019",
+      "paper_title": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution",
+      "abstract": "Large language models (LLMs) are used in code review to write review comments and to revise code accordingly. However, existing benchmarks cover only one of these tasks and do not manually trace each reference comment to its resolution commit. We present FineCR, a fine-grained benchmark that evaluates LLMs on both tasks using the same review comments. FineCR contains 500 actionable review comments from 240 real pull requests in 10 Python repositories of SWE-bench, grouped into 349 instances. Each comment is manually verified, labeled with one of 14 fine-grained criteria from industry review guidelines and traced to its resolution commit. We evaluate review comment generation with an issue-level LLM-as-a-Judge and review comment resolution with the Review-Requirement Satisfaction Judge (RRSJ). Our evaluation of GPT-5.6 Luna, Qwen3-Coder-30B-A3B and Qwen3.5-9B shows that all three models perform much worse in raising the reviewer's issues than in resolving them. The models raise every reviewer issue in 45.8%, 25.8% and 26.4% of the instances, whereas their candidate patches are judged correct in 86.0%, 57.3% and 46.4%, respectively. Across the fine-grained criteria, the models raise requests for tests most often but rarely notice that existing tests do not verify the intended behavior.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코드 리뷰 생성·해결 평가용 FineCR 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.01020": {
+      "arxiv_id": "2612.01020",
+      "paper_title": "DiagRare-Bench: Separating Disease Priors from Patient Evidence in Language Models for Clinical Diagnosis",
+      "abstract": "A differential diagnosis depends on both the findings of an individual patient and the prevalence of competing diseases. We introduce DiagRare-Bench to quantify how large language models (LLMs) weigh these two sources of information. We fit a Plackett--Luce model to ranked diagnoses, with disease prevalence and case-specific evidence as covariates. Its evidence coefficient, $γ_{\\mathrm{evidence}}$, measures the change in fitted pairwise log odds per unit evidence contrast at a fixed prevalence contrast. The estimator requires only generated rankings, enabling black-box evaluation. We evaluate 25 open-weight LLMs on 984 cases spanning 82 diseases and nine organ systems. Evidence responsiveness estimated from static rankings correlates with responses to independently varied evidence strength ($r=0.689$) and diagnostic recovery after new findings arrive ($r=0.860$). The coefficient also correlates with top-1 accuracy ($r=0.843$). Across 3,562 CUPCase reports and 22,901 RareArena cases, evidence coefficients correlate with those from the primary benchmark ($r=0.662$ and $r=0.790$, respectively). Changing the referral context shifts 7--50\\% of top-ranked diagnoses across six LLMs, while aggregate accuracy changes by less than 3.3 percentage points per model. These findings show how ranked differentials and controlled interventions can complement diagnostic accuracy in evaluating LLM behavior. Code, data, and an expanded leaderboard of 32 LLMs are publicly available at https://github.com/rdharini2001/DiagRare",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "임상 진단 LLM 평가용 DiagRare-Bench와 공개 데이터 제공"
+        }
+      ]
+    },
+    "2612.01110": {
+      "arxiv_id": "2612.01110",
+      "paper_title": "Codit-Bench - Can Large Language Models Find Bugs in Code Auditing?",
+      "abstract": "Large language models (LLMs) are increasingly used in code auditing, yet their ability to find unknown bugs remains insufficiently evaluated. Existing benchmarks emphasize fixing known bugs, reviewing code changes, or exposing bugs through execution and repair. We introduce Codit-Bench to evaluate models' ability to find bugs in code auditing. An automated pipeline converts real GitHub issues and linked pull requests into tasks with bounded call graphs, behavioral specifications, and hidden ground truth. Models inspect the repository through read-only tools without execution feedback. Evaluation checks predicted faulty functions and uses LLM judges to match root-cause explanations against ground truth. Codit-Bench contains 516 tasks from 39 repositories. Evaluating 11 LLMs yields pass rates of 12.02--48.06%. In a paired comparison, bug-fixing pass rates exceed bug-finding pass rates by 48--50 percentage points, indicating that finding unknown bugs is more difficult than fixing known ones. Further analyses reveal where models struggle from code inspection to bug reporting, how stronger models outperform weaker ones, and why models fail on difficult tasks. These results highlight the need to directly evaluate LLMs' ability to find bugs in code auditing.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코드 감사 버그 탐색 평가용 Codit-Bench 제안"
+        }
+      ]
+    },
+    "2612.01122": {
+      "arxiv_id": "2612.01122",
+      "paper_title": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
+      "abstract": "Large language models are increasingly deployed as general-purpose assistants to fulfill everyday user requests across applications and services. As their performance on individual tasks improves, a central question is whether agents can reliably complete entire everyday projects without further human intervention. We introduce HandsOffBench, a benchmark comprising 32 everyday projects in a dynamic simulated world featuring 70 web applications, 194 stateful services, and code execution environments. Collected from individuals with diverse backgrounds, these projects require coordinating multiple subtasks across applications and services. Each project is adapted into an executable task with carefully designed subtask dependencies grounded in its practical requirements. These dependencies link later stages to earlier decisions, computed values, and generated artifacts, creating extended workflows whose execution can span thousands of steps. State checkers and rubric-based verifiers jointly assess subtask outcomes from the final environment state and generated artifacts, using an average of 195 scoring criteria per project. We evaluate a diverse set of frontier models covering different families, using both a minimal scaffold and widely used agent harnesses. The strongest evaluated model fully completes only 31.5% of subtasks with the minimal scaffold and 38.5% with harness support, and no configuration completes an entire project. To isolate the effect of execution horizon, we evaluate a subset of subtasks under identical scoring criteria and find substantially worse performance within complete projects than in isolation. These findings highlight the gap between subtask competence and reliable end-to-end completion of everyday projects, positioning HandsOffBench as a testbed for advancing model capabilities and agent harness design.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "일상 프로젝트 완수 에이전트 벤치마크 HandsOffBench 제안"
+        }
+      ]
+    },
+    "2612.01126": {
+      "arxiv_id": "2612.01126",
+      "paper_title": "Benchmarking LLM Trading Agents on Multimodal Financial Data",
+      "abstract": "We replay month-end trades for seven U.S. stocks from 2021 to 2025. Does the same type of report help a single analyst and a team? We compare adding a report to an analyst's price and volume history with retaining the specialist's inputs in a team that reads several reports. Across eight models and ten report types, the two protocols agree on the direction of the change in annualized portfolio return for 37 of 80 pairs (46.25\\%). Independently pairing the signs at their observed frequencies would give 45.31\\% agreement. For Claude, adding an earnings transcript report changes 106 of 413 actions. Of these switches, 42 improve the five-day return on the position. In a separate comparison with identical reports, the team earns a higher annualized return than the single agent for all ten models. On the same holding schedule, 20-day momentum outperforms all 11 trading configurations before costs. Three validators recover the team's hidden action by majority vote in 69.78\\% of decisions.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "트레이딩 에이전트 벤치마킹이나 재사용 자원 제공 여부 불명확"
+        }
+      ]
+    },
+    "2612.01173": {
+      "arxiv_id": "2612.01173",
+      "paper_title": "RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video",
+      "abstract": "We introduce RePin, a benchmark for interaction-grounded object memory in egocentric video. Its three connected tasks (Instance Identification, Place Tracking, and Direction Estimation) link a past use event to a specific instance among similar objects, its latest resting place, and that place's direction from the current view. The target object is out of view for place and direction queries. Matched questions about the same object support controlled reference and evidence comparisons, measure joint correctness across tasks, and test whether answers update after the object moves. Built on HD-EPIC, RePin contains 5,669 questions and 20,653 question-reference combinations with human-reviewed components. We evaluate seven open-weight and two proprietary vision-language models. On shared questions with identical visual inputs, humans score 89-91%, exceeding the best proprietary scores by up to 31.7 percentage points. After an object moves, Place Tracking accuracy drops by 13-34 points for eight of the nine models, and six of the seven open-weight models choose the old place more often than the new one. Even with instance images for Place Tracking and correct place images for Direction Estimation, all three answers are correct for at most 38.9% of matched objects with proprietary models and 3.1% with open-weight models. These results show that current models do not reliably update an object's place and direction as it moves and the wearer's viewpoint changes. Project page: https://vjwq.github.io/RePin",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "egocentric 영상 객체 기억 멀티모달 벤치마크 RePin 제안"
+        }
+      ]
+    },
+    "2612.01254": {
+      "arxiv_id": "2612.01254",
+      "paper_title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+      "abstract": "Rampant cyber-enabled fraud has escalated into a severe global public-safety crisis, causing massive economic losses and grave threats to social stability. Existing public datasets primarily focus on narrow forms of online fraud, such as phishing or brand impersonation, and typically provide coarse labels, which hinders comprehensive understanding of cybercrime in the real world. We present ScamWeb, a high-quality multimodal and multilingual benchmark for cyber-enabled fraud webpages. It contains over 10,000 curated webpages covering 25 cyber-enabled fraud subtypes, each including full-page screenshots and audited MHTML evidence. In particular, 3,416 fraudulent webpages are annotated with bounding boxes with human-written rationales for explainable analysis. We further propose ScamDet, a unified framework designed for joint tasks of fraud detection, multiclass classification, evidence grounding, and rationale generation. It is a training-free LLM-VLM baseline that integrates URL, textual, visual, and structural webpage information through staged multimodal reasoning. Experimental results show that, although binary fraud detection has become increasingly achievable, fine-grained subtype recognition and grounded evidence localization remain challenging. These results demonstrate the notable gap between current capabilities and the requirements of practical cybercrime understanding. By providing fine-grained annotations, unified evaluation tasks, and baselines, ScamWeb lays a reproducible foundation for developing transparent anti-scam tools for online platforms and public-safety practitioners. The dataset and code will be made publicly available upon acceptance.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "다국어 사기 웹페이지 벤치마크, 대상 언어 불명확"
+        }
+      ]
+    },
+    "2612.01275": {
+      "arxiv_id": "2612.01275",
+      "paper_title": "MobSys1-Bench: Benchmarking Decision Models for Next-Location Prediction",
+      "abstract": "Next-location prediction is usually addressed by sequence models trained for one city or by large language models (LLMs) that generate the answer token by token. System One decision models offer a third route. Given a state and a finite set of keyed options, they return a probability for every option in a single forward pass, which suits the choice step of a predictor that first retrieves candidate places and then picks one. No benchmark yet measures how well they make this choice. We introduce MobSys1-Bench, 54,177 decisions built from Foursquare check-ins in New York and Tokyo (MobSys1-Semantic) and YJMob100K grid trajectories (MobSys1-Geo). Each decision offers K places retrieved from four sources estimated on training data only, plus a ''new or unseen place'' option that is correct whenever retrieval misses the true destination. We evaluate 17 decision models zero-shot against seven untrained heuristics. With K = 20, the best models rank the true place first in 42.9% (MobSys1-Semantic) and 63.1% (MobSys1-Geo) of the decisions where it is an option, ahead of every heuristic, especially on moves that do not follow from the current place. They rarely abstain, picking the unseen option in at most 16.7% of MobSys1-Semantic decisions although it is correct in 39.4%, yet their probability for it separates these decisions (AUROC 0.61-0.72). A threshold fitted in New York and applied unchanged to Tokyo raises top-1 accuracy by 9.0-24.4 percentage points. Decision models are thus effective rankers, and the open problems are retrieval recall and calibrated abstention. We release the benchmark and the evaluation code.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "위치 예측 의사결정 모델 벤치마크, LLM 평가 범위 불명확"
+        }
+      ]
+    },
+    "2612.01461": {
+      "arxiv_id": "2612.01461",
+      "paper_title": "EgoSOS: Benchmarking Streaming Off-Screen Sound Understanding for Proactive Egocentric Assistants",
+      "abstract": "Omni-modal LLMs perceive streaming video and audio, making them natural candidates for proactive egocentric assistants that speak up without being asked. In egocentric streams, the sounds of objects outside the wearer's view often change, such as a microwave beeping once heating is done, and a wearer busy with another task may miss these changes. To alert the wearer to such changes, an assistant must perceive off-screen sounds and use this perception to decide when to speak up, staying silent for changes the wearer likely already knows about, such as those in view or made by the wearer. However, existing benchmarks mainly target on-screen sounds and test perception and the decision on different sources, so they cannot tell which one causes a wrong alert. We therefore introduce EgoSOS, a streaming benchmark that evaluates off-screen sound understanding and proactive alerting on the same sound sources, with 2,249 human-verified questions from 380 Ego4D and EPIC-KITCHENS clips. All 14 models we evaluate fall well below humans, failing in perception by attributing off-screen sounds to visible objects and reporting changes for continuing sounds, and in the decision by speaking up for the wrong changes and at the wrong times. To isolate the decision from perception, we give models each sound source's annotated identity, state, and visibility, with which they largely solve perception questions but still struggle with decision questions about the same changes. EgoSOS thus separates perception and decision as two bottlenecks, which our training-free baselines narrow but do not close. We will release the EgoSOS benchmark soon.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "오디오-비디오 omni 모델 평가용 EgoSOS 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.01503": {
+      "arxiv_id": "2612.01503",
+      "paper_title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?",
+      "abstract": "LLM agents performing multi-step tasks often need earlier observations or action outcomes that are no longer available in the current observation. We call this information decision-critical when changing its value changes the correct next action while the task and current observation remain fixed. Existing memory benchmarks evaluate information recovery or task execution, but do not systematically check whether changing the earlier information being tested changes the correct next action. We introduce the Decision-Critical Memory Benchmark (DC-Bench), containing 800 trajectory pairs across eight domains spanning web, desktop, mobile, and tool use. Each pair differs locally in earlier information but shares the same task and current observation, while requiring different next actions. We evaluate information recoverability (L1) through a fixed reader and decision use (L2) through a fixed policy, testing whether the same memory supports recovery of decision-critical information and correct action selection. Paired accuracy requires correct responses for both trajectories, so a default response that succeeds in only one receives no credit. We evaluate 12 existing methods covering rule-based history retention, in-context memory, and external memory. Their best paired accuracies are 57.5% at L1 and 27.9% at L2. We also introduce DC-Ledger, a training-free in-context memory method that selects ledger fields by reasoning about how different values would change the correct action. It achieves 64.6% at L1 and 37.5% at L2, outperforming the evaluated existing methods at both levels.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 메모리 평가용 DC-Bench 제안"
+        }
+      ]
+    },
+    "2612.01508": {
+      "arxiv_id": "2612.01508",
+      "paper_title": "SemanticStress: A Dose-Controlled Benchmark for Visual-Semantic Grounding",
+      "abstract": "Binary image--caption benchmarks reduce each item to one hard-negative decision. We introduce \\textbf{SemanticStress} to measure how model decisions change as semantic contradiction accumulates. Its 446 noise-reduced ladders each fix one image and six grounded atomic facts, then construct four captions that contradict exactly 0, 2, 4, or 6 facts while keeping that inventory fixed. Dose therefore specifies the controlled amount of semantic contradiction, not an equal-interval human-difficulty scale. The ladders span object identity, attribute binding, relations, and compositional binding, and were retained from 465 candidates through full-coverage joint consensus review by a five-person panel. We exhaustively evaluate 5,352 counterbalanced ordered caption comparisons per model, separately measuring adjacent-dose sensitivity, endpoint detection, reversal consistency, and strict-chain recovery. Across six generative vision--language models, endpoint accuracy substantially overstates graded sensitivity: the strongest model reaches 95.9\\% preserve--high accuracy, compared with 77.5\\% item-weighted and 76.6\\% factor-macro adjacent accuracy. Under separate label-preserving donor-image controls, Qwen's aligned-minus-control contrast grows from 20.2 points at dose gap 2 to 28.0 points at gap 6; CLIP and SigLIP2 show no supported advantage, while BLIP exhibits factor-specific gains under its score-based protocol. SemanticStress exposes graded semantic dose--response across models and factors beyond single positive--negative comparisons. Benchmark metadata, evaluation code, and a reproducibility manual are available on \\href{https://github.com/HaoranZhao2000/SemanticStress}{https://github.com/HaoranZhao2000/SemanticStress} without redistributing upstream image bytes.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "시각-의미 grounding 평가용 SemanticStress 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.01807": {
+      "arxiv_id": "2612.01807",
+      "paper_title": "UzBLiMP: A Benchmark of Linguistic Minimal Pairs for Uzbek in Three Alphabets",
+      "abstract": "We are introducing UzBLiMP, a benchmark of 2,400 minimal pairs for Uzbek. A minimal pair is two sentences that are the same except for one small change that makes one of them grammatically incorrect. There are 16 grammar topics (phenomena) with 150 pairs each. Twelve follow the categories of TurBLiMP, a similar benchmark for Turkish, and four are designed by us. We took sentences from real Uzbek text (books, Wikipedia and legal codes), changed exactly one thing to make each ungrammatical, and had them checked by a native speaker. Five more native speakers judged a sample of 320 pairs and picked the correct sentence 99.2% of the time. Uzbek is written in Latin and Cyrillic, and a 2026 law introduced four changes in its Latin alphabet, so every pair appears in current Latin, Cyrillic and reformed Latin. We tested 43 open language models of up to 36 billion parameters for their knowledge of Uzbek grammar, including Uzbek-only models trained on four different amounts of data in their own alphabet, and we also asked 10 chat models such as GPT, Claude and Gemini directly. When a model's Uzbek training text is in only one alphabet, it loses 5.0 to 47.8 points on the same sentences in the other alphabet, but large multilingual models reach up to 97.3% in Latin and 98.1% in Cyrillic. Larger open models lose 6.8 to 18.0 points on the reformed alphabet, except one that was already near 50% accuracy (the score of random guessing), and it hurts far more in pairs where only the correct sentence contains a new letter. When a model does not know the grammar, its choices follow the number of tokens and familiar spellings, sometimes below chance, so a minimal pair can end up measuring spelling familiarity and length instead of grammar. When we ask frontier chat models to choose, they score at or near 100% in all three alphabets, including the reformed one.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "모든 과제가 우즈벡어로 한정, 한국어/영어 아님"
+        }
+      ]
+    },
+    "2612.01856": {
+      "arxiv_id": "2612.01856",
+      "paper_title": "DEBISS-eval: Expert-Annotated Assessment of Brazilian Portuguese Debate Data for LLM Evaluation",
+      "abstract": "This study addresses the automated assessment of debater performance in Brazilian Portuguese semi-structured academic debates. We introduce DEBISS-eval, an expert-annotated benchmark built upon the DEBISS corpus of 16 classroom debates, addressing the scarcity of evaluation resources for spoken debate data and for languages other than English. Five independent expert judges with backgrounds in Linguistics evaluated each debater across nine criteria, including argumentation, coherence, persuasion, engagement, and adaptability, achieving moderate to good inter-annotator agreement (ICC(2,k) = 0.806, ICC(3,k) = 0.915). Using this benchmark, we evaluate three commercial LLMs (GPT-4o, Gemini 2.5 Flash, and Claude Opus 4) across four instruction configurations ranging from unconstrained to rubric-based, with each condition repeated three times (576 API calls). The best configurations achieve Winners Accuracy of 0.69 and rank correlations up to $ρ= 0.74$ against expert consensus rankings, with LLM assessments aligning more closely with participant self-evaluations than with expert judgments. Instruction design showed a more pronounced effect on assessment quality than model selection, with the contrast between event-based and rubric-based approaches yielding the only statistically significant differences. Intra-run consistency analysis further revealed that commercial LLM APIs do not produce fully deterministic outputs even at zero temperature (mean intra-run $τ= 0.83$). These findings underscore the potential of LLMs as auxiliary tools for debate assessment while highlighting the importance of instruction design and the need for evaluation resources beyond English.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "브라질 포르투갈어 토론 데이터로 과제 언어 한정"
+        }
+      ]
+    },
+    "2612.01873": {
+      "arxiv_id": "2612.01873",
+      "paper_title": "HouseBench: Would You Live in a Generated Floor Plan?",
+      "abstract": "Floor-plan generators have progressed from GANs to diffusion and language models, yet whether the generated plans are genuinely rational and usable remains unsettled. Two limitations hinder this: conventional metrics rely on ground-truth (GT) similarity and miss fatal rationality defects such as unreachable rooms, while inconsistent inputs and test sets preclude fair comparison. We therefore introduce HouseBench, a benchmark for generative residential floor plans. Its dataset extracts 300 dwellings unit by unit from award-winning projects not publicly available online and unifies their vector annotations into task books with hidden reference plans to prevent contamination. Its evaluation system combines deterministic geometric-topological metrics with defect-level review by a multimodal large language model (MLLM) to score plans across five dimensions: requirement satisfaction, room rationality, functional organization, circulation, and daylight and ventilation. Pairwise human experiments show 87.2% majority agreement, far exceeding GT similarity (67.7%). Aligning leaderboards with mainstream input conditions, we benchmark 32 models. On out-of-distribution tasks, the 26 specialized generators show no clear rationality trend over time, with only 16% connecting the entrance to every room. On high-complexity tasks, their mean score drops from 3.28 to 2.57, whereas general-purpose models are barely affected. Thus, the bottleneck lies not in changing generative architectures, but in shifting from layout-distribution fitting to rationality-oriented spatial-topological reasoning.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "생성형 평면도 평가용 HouseBench 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.01881": {
+      "arxiv_id": "2612.01881",
+      "paper_title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+      "abstract": "Most AI agent benchmarks test agents in single-actor settings. If an agent calls tools and closes a ticket, it passes. Production enterprise systems behave differently. An agent can satisfy a user's request while breaking the database, such as duplicating a refund after a network timeout, overwriting a concurrent security patch, or acting on a frozen account. To solve this problem, we introduce EnterpriseSim, an open-source, PostgreSQL-based gym of 83 tasks (30 single-incident, 53 with 2+ hazards) across six connected departments. It injects ambiguous timeouts, runs four live background worker bots over shared records, evaluates SQL state directly without LLM judges, and replays every run deterministically. We run 3,619 episodes in total and find four main results. First, under guided prompts on these 53 multi-hazard tasks, model pass rates span 47.2% to 98.1%, yet none of the 7 evaluated models pass a concurrent security patch race unguarded. Second, switching to vague inbox alerts, 55-tool consoles, distraction tickets, and live contention drops every model by 10pp to 30pp, lowering the top model from 95% to 65%. Third, across seven runtime safety layers, a commit gate before PostgreSQL prevents all observed single-agent unsafe writes with 0% false blocking and under 10 ms p99 latency, while parallel multi-writer budget caps still require database locks. Fourth, models frequently spot silent data bugs they fail to fix safely and get stuck in repetitive loops under long safety prompts.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 신뢰성 평가용 EnterpriseSim 짐/벤치마크 제안"
+        }
+      ]
+    },
+    "2612.01883": {
+      "arxiv_id": "2612.01883",
+      "paper_title": "Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models",
+      "abstract": "We study the novel problem of preventing identity leakage of any individual in Multimodal Large Language Models (MLLMs). To enable standardized evaluation in this new setting, we introduce TUTUS, a multimodal benchmark that assesses anonymization along three complementary desiderata: identity suppression, utility preservation, and robustness to malicious inputs. Using TUTUS, we conduct a systematic evaluation of both training-free and post-training alignment strategies for identity anonymization across six MLLMs. We find that popular training-free methods, e.g., face blurring or prompt engineering, are brittle and easily bypassed, despite appearing effective under isolated metrics. We then investigate post-training using the training split of TUTUS: a preference dataset used to align models toward identity anonymization. Extensive analyses on various alignment strategies applied to different components of the model reveal that (i) stronger instruction-following models are more vulnerable to simple prompt-driven jailbreaks; (ii) identity suppression effectiveness and robustness depend critically on where alignment is applied, with vision-encoder tuning providing the best performance trade-offs; (iii) direct preference optimization exhibits smaller average seen-unseen performance gaps than unlearning objectives in the evaluated celebrity setting. Code, artifacts, and data available at https://simonecaldarella.github.io/who-is-in-the-image.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM 신원 익명화 평가용 TUTUS 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.02100": {
+      "arxiv_id": "2612.02100",
+      "paper_title": "UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing",
+      "abstract": "Robotic truck unloading and depalletizing lack a common benchmark: perception is scored on photo datasets, and manufacturers report pick rates on private sites. We introduce UnloadBench, to our knowledge the first benchmark in which complete systems for these tasks, from perception to motion, unload mixed loads in closed loop. A system drives a replaceable robot through frozen physics scenes using sensor streams, proprioception and the shipment manifest, without ground truth. Only simulator-verified outcomes enter the score. A benchmark-side ledger counts delivered, disturbed and damaged items and checks the system's own claims. An episode is void if the robot or its load penetrates the carrier, the conveyor or the robot itself by more than 5 mm or if the robot would tip over; a carton it presses in by more than 5 mm or beyond 2.5 kN counts as damaged. The 1,000 test scenes cover containers, trailers, box trucks and pallets in four difficulty tiers. Their loads are generated from site photos and delivery records of a commercial unloader's deployments, rendered photorealistically, and compared with 1,125 of its reviewed picks and 704 picks by human workers. We evaluate a privileged oracle, a perception-only reference stack, a vision-language-model (VLM) picker, two end-to-end policies ($π_{0.5}$ and ACT) and our dual world model, which ranks candidate picks by their predicted outcomes and effects on the rest of the load. Under the same pick executor the oracle reaches an UnloadBench Score (UBS) of 68 on trucks and 89 on pallets; the perception-based systems fall far behind on trucks, where the wall hides the load (ours 39, the reference stack 3), and less on pallets seen from above (74 and 50), and the end-to-end policies deliver almost nothing. Scores of single picks compress these gaps, which the whole job reveals.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "로봇 하역 벤치마크, 언어모델 평가 관련성 불명확"
+        }
+      ]
+    },
+    "2612.02145": {
+      "arxiv_id": "2612.02145",
+      "paper_title": "Do Models Fail to Understand Images, or Do Benchmarks Fail to Understand Models? Probing Image Utility and Understanding in MNER",
+      "abstract": "Research on multimodal named entity recognition (MNER) has largely focused on methods for resolving image-text mismatch, often reporting that text-only baselines are not competitive and that multimodal models lack visual understanding. We argue that this conclusion is partly an artifact of task design. We revisit the role of the visual modality using six multimodal large language models (MLLMs), comparing text-only, image-only, and image+text inputs on three datasets. Our results show that images barely affect performance in these textually dense Twitter datasets. Across three popular multimodal benchmarks, namely Twitter15, Twitter17, and MNER-MI, we find that textual examples are usually sufficient to identify entities, and only a small fraction of examples contain images necessary for disambiguation. Replacing an image with a random one leaves model performance essentially unchanged, and image-text fine-tuning improves only marginally over text-only, indicating that models rely on image content far less than assumed. A human study on 500 samples confirms that more than ninety percent of the images are not necessary for MNER, with only a small subset adding signal.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:48Z",
+      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "기존 MNER 벤치마크 분석 중심, 신규 평가자원 여부 불명확"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -128816,10 +129176,30 @@
         "2612.00832",
         "2612.00853",
         "2612.00888",
-        "2612.00948"
+        "2612.00948",
+        "2612.00963",
+        "2612.00974",
+        "2612.01019",
+        "2612.01020",
+        "2612.01110",
+        "2612.01122",
+        "2612.01126",
+        "2612.01173",
+        "2612.01254",
+        "2612.01275",
+        "2612.01461",
+        "2612.01503",
+        "2612.01508",
+        "2612.01807",
+        "2612.01856",
+        "2612.01873",
+        "2612.01881",
+        "2612.01883",
+        "2612.02100",
+        "2612.02145"
       ],
-      "calls": 8,
-      "cost_usd": 0.5672
+      "calls": 9,
+      "cost_usd": 0.6376
     }
   },
   "reaudits": [
