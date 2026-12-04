@@ -84366,8 +84366,8 @@
       "approval_policy": "claude_only"
     },
     "2608.03535": {
-      "decision": "propose",
-      "reason": "CodeAssay는 185개 파이썬 과제를 10개 소프트웨어공학 범주로 묶고, 감사로 검증한 정답과 숨김 테스트로 채점하는 코드 생성 벤치마크입니다. 영어 프롬프트가 인용되어 en 트랙, 텍스트 입력으로 판단했습니다. 공식 저장소 카드가 MIT 라이선스를 명시하며 과제와 테스트까지 적용 범위로 밝혀 이를 인용했습니다. lm-eval 언급은 카드와 논문에 없어 '미표기'로 기록했습니다. 권고 결과는 논문 표 3의 표준 프롬프트 최종 숨김 테스트 정확도입니다.",
+      "decision": "needs_evidence",
+      "reason": "Claude가 근거 부족으로 반영을 승인하지 않았습니다: 대부분의 항목은 근거가 확인됩니다. 라이선스는 공식 카드의 MIT 전문과 'tasks and their tests as well as the code'라는 적용 범위 문구로 뒷받침되고, 상업적 이용·수정·재배포 값도 MIT와 일치합니다. HumanEval·MBPP는 스크립트가 실행 시점에 내려받는 별도 라이선스 자료라는 유의사항도 카드와 맞습니다. 벤치마크 자체는 파생 데이터셋이 아니라 직접 작성한 과제라서 파생 출처 고지는 필요하지 않습니다. 'lm-eval 지원 = 미표기'는 카드에 lm-eval 언급이 없고 pdf_mentions도 비어 있어 허용되는 값입니다. 수치 검증: 표 3의 표준 프롬프트 정확도 7개(77.3, 87.0, 98.9, 96.8, 95.1, 98.9, 91.4)가 모두 원문과 같고, 높을수록 좋은 방향, 185개 과제 전체, 수정 최대 1회, 16,384토큰, 온도 설정 조건도 일치합니다. 7개 모델 전체가 같은 실험 조건이라 상위 3개 선정이 타당합니다. 가중치 공개 여부는 null로 두어 폐쇄로 간주하지 않았습니다. 그러나 언어와 대표 예시 문구는 근거가 부족합니다. 행에서 '영어 과제 설명'을 받는다고 쓰고 언어를 en으로 지정했지만, 논문은 과제 설명(natural-language description)이 어떤 언어인지 명시하지 않습니다. 언어 근거로 제시된 인용구는 보안 시스템 프롬프트(영어)일 뿐 과제 설명의 언어를 뒷받침하지 못하고, 공식 카드에도 해당 언급이 없습니다. 따라서 '영어 과제 설명'이라는 표현과 영어 단정은 증거에서 직접 도출되지 않은 주장입니다. 영어로 확인되는 대상(시스템 프롬프트)으로 표현을 바꾸거나 과제 설명의 언어를 입증할 증거를 추가한 뒤 다시 제출해야 합니다.",
       "changes": [
         {
           "track": "en",
@@ -84589,7 +84589,7 @@
           }
         ]
       },
-      "status": "awaiting_claude",
+      "status": "needs_evidence",
       "created_at": "2026-12-04T03:14:31Z",
       "extraction_model": "claude-sonnet-5-5",
       "issue_url": null,
@@ -84611,12 +84611,58 @@
           }
         ]
       },
-      "claude_pending": {
-        "source_run": "47252870308",
-        "context_sha256": "1ff5011203fcb63c540e87bdadf8936acd6fa826adbda4fc489ec7fb76d89750"
-      },
       "proposal_sha256": "f44c9e29f0e10a76bc14251e568312ec9cce2ed508af70e67c725861e9259128",
-      "publication_policy": "complete-evidence-v1"
+      "publication_policy": "complete-evidence-v1",
+      "verification": {
+        "policy": "claude_only",
+        "approve": false,
+        "votes": [
+          {
+            "model": "claude-sonnet-5-5",
+            "approve": false,
+            "reason": "대부분의 항목은 근거가 확인됩니다. 라이선스는 공식 카드의 MIT 전문과 'tasks and their tests as well as the code'라는 적용 범위 문구로 뒷받침되고, 상업적 이용·수정·재배포 값도 MIT와 일치합니다. HumanEval·MBPP는 스크립트가 실행 시점에 내려받는 별도 라이선스 자료라는 유의사항도 카드와 맞습니다. 벤치마크 자체는 파생 데이터셋이 아니라 직접 작성한 과제라서 파생 출처 고지는 필요하지 않습니다. 'lm-eval 지원 = 미표기'는 카드에 lm-eval 언급이 없고 pdf_mentions도 비어 있어 허용되는 값입니다. 수치 검증: 표 3의 표준 프롬프트 정확도 7개(77.3, 87.0, 98.9, 96.8, 95.1, 98.9, 91.4)가 모두 원문과 같고, 높을수록 좋은 방향, 185개 과제 전체, 수정 최대 1회, 16,384토큰, 온도 설정 조건도 일치합니다. 7개 모델 전체가 같은 실험 조건이라 상위 3개 선정이 타당합니다. 가중치 공개 여부는 null로 두어 폐쇄로 간주하지 않았습니다. 그러나 언어와 대표 예시 문구는 근거가 부족합니다. 행에서 '영어 과제 설명'을 받는다고 쓰고 언어를 en으로 지정했지만, 논문은 과제 설명(natural-language description)이 어떤 언어인지 명시하지 않습니다. 언어 근거로 제시된 인용구는 보안 시스템 프롬프트(영어)일 뿐 과제 설명의 언어를 뒷받침하지 못하고, 공식 카드에도 해당 언급이 없습니다. 따라서 '영어 과제 설명'이라는 표현과 영어 단정은 증거에서 직접 도출되지 않은 주장입니다. 영어로 확인되는 대상(시스템 프롬프트)으로 표현을 바꾸거나 과제 설명의 언어를 입증할 증거를 추가한 뒤 다시 제출해야 합니다.",
+            "num_turns": 1,
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 170770,
+              "cache_read_input_tokens": 649,
+              "output_tokens": 2427,
+              "output_tokens_details": {
+                "thinking_tokens": 1603
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 170770,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 2427,
+                  "cache_read_input_tokens": 649,
+                  "cache_creation_input_tokens": 170770,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 170770
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "cost_usd": 0.7074189000000001,
+            "auth_method": "oauth_token"
+          }
+        ],
+        "reviewed_sha256": "f44c9e29f0e10a76bc14251e568312ec9cce2ed508af70e67c725861e9259128",
+        "publication_policy": "complete-evidence-v1"
+      }
     }
   },
   "processed_comments": [],
@@ -130181,8 +130227,8 @@
         "2612.04019",
         "2612.04093"
       ],
-      "calls": 17,
-      "cost_usd": 5.454
+      "calls": 18,
+      "cost_usd": 6.1614
     }
   },
   "reaudits": [
