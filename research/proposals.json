@@ -89184,22 +89184,18 @@
     "2609.06080": {
       "arxiv_id": "2609.06080",
       "paper_title": "PhenoBench: Mapping What a Deeply Phenotyped Human Cohort Can Tell Us",
-      "abstract": "Deeply phenotyped cohorts combine clinical, imaging, molecular, and wearable observations across timescales from seconds to years, but heterogeneous analyses are not directly comparable. We present PhenoBench, an executable benchmark that turns deep-phenotyping measurements into explicit questions and controlled comparisons of information sources and predictive models. It is built around the Human Phenotype Project, with more than 13,000 participants at the initial visit. Each question fixes the target, population, timing, and allowed information; its evaluation contract specifies the split, metric, baseline, and claim boundary. PhenoBench defines 90 clinically grounded tasks across 15 domains and 26 input modalities. Across 160 matched regression comparisons spanning 52 tasks, six pretrained tabular models ranked above the evaluated task-specific baselines, including XGBoost and CatBoost, under a fixed single-estimator protocol with bounded tuning. Giving each task equal weight, their mean advantage over ridge was 0.0103 $R^2$ (95% task-bootstrap interval, 0.0071-0.0136). We also evaluated 14 language models, collectively covering 40 tasks spanning phenotype recovery, classification, follow-up forecasting, and participant ordering. Without cohort-specific fitting, language models made informative predictions on some tasks but showed task-specific capability gaps, shared failures of scale, and rarely surpassed task-specific ridge or logistic regression models fitted on the same input fields. PhenoBench provides a versioned, auditable evaluation system where new questions, measurements, and models can be added without redefining existing comparisons.",
-      "paper_updated": "2026-09-24T00:00:00Z",
-      "created_at": "2026-10-19T13:44:46Z",
-      "input_sha256": "dc3612ec9a17bafbbb1912afbd517086fae83cdafdd4b6435834570a8d137523",
-      "version": 4,
+      "abstract": "Deeply phenotyped cohorts combine clinical, imaging, molecular, and wearable observations across timescales from seconds to years, but heterogeneous analyses are not directly comparable. We present PhenoBench, an executable benchmark that turns deep-phenotyping measurements into explicit questions and controlled comparisons of information sources and predictive models. It is built around the Human Phenotype Project, with more than 13,000 participants at the initial visit. Each task fixes the target, eligibility, and timing. An evaluation Track specifies the allowed inputs, scored split, and metric. PhenoBench defines 90 clinically grounded tasks across 15 domains and 26 input modalities. Across 160 matched test-set regression comparisons spanning 52 tasks, six pretrained tabular models ranked above the evaluated task-specific baselines, including XGBoost and CatBoost, under a fixed single-estimator protocol with bounded tuning. Giving each task equal weight, their mean advantage over ridge was 0.0103 $R^2$ (95% interval from resampling tasks with fitted results held fixed, 0.0071-0.0136). We also evaluated 14 language models on the validation split, collectively covering 40 task formulations spanning phenotype recovery, classification, follow-up forecasting, and participant ordering. Without cohort-specific fitting, language models made informative predictions on some tasks but showed task-specific capability gaps, shared failures of scale, and rarely surpassed task-specific ridge or logistic regression models fitted on the same input fields. PhenoBench provides a versioned, auditable evaluation system where new questions, measurements, and models can be added without redefining existing comparisons.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "심층 표현형 코호트 예측 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "딥표현형 코호트 실행형 벤치마크 PhenoBench 제안"
+          "reason": "LLM 포함 모델 평가용 실행형 표현형 벤치마크"
         }
       ]
     },
@@ -102231,10 +102227,10 @@
     "2610.16067": {
       "arxiv_id": "2610.16067",
       "paper_title": "When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent Benchmark",
-      "abstract": "Agent evaluation harnesses are software: they run a test suite, drive a test input generator, and decide outcomes with a test oracle. We audit them for defects a score table cannot show. First, a systematic oracle-integrity auditing approach - five state-integrity invariants and three known-answer controls - is measured by injecting seven oracle defect classes across two task domains and a synthetic domain. Every class is detected, and on the 57 separable variant-target combinations it detects 54; the repaired oracle yields no false positive. On a widely used agent benchmark, it exposes a reward function that resets the database to build a ground-truth hash and never restores it, so a harness scoring afterwards reads the reference solution's state: recorded labels report 4,194 database passes over 4,320 episodes, replay gives 2,883, and success falls from 94.3% to 65.5%. The correction is not a uniform offset; it removes 24 to 34 points from each agent and changes which agent this matrix measures as strongest. Second, more weakly, localising the apparatus is a property of the measurement: a 3,240-episode ablation associates the three documents with lower collapse in the tested configuration, without ordering them, and a second task domain reverses the language effect. Third, the method did not transfer to a second, independently implemented benchmark; we name the contract required. A replication package recomputes every analysis offline with no model calls.",
-      "paper_updated": "2026-10-22T00:00:00Z",
-      "created_at": "2026-10-23T02:51:40Z",
-      "input_sha256": "2d2dcbf8988c19826b86f44c74b2955c5d4f869811be98d5f49d314cb1a0ec3f",
+      "abstract": "Agent evaluation harnesses are software that run tests, generate inputs and decide outcomes with a test oracle. We audit defects a score table cannot show. First, a systematic oracle-integrity auditing approach - five state-integrity invariants and three controls - injects seven defect classes across three targets. It detects 54/57 separable target-variant combinations and 56/63 overall; the sole cross-target miss is G5b_exception_swallow, and the un-injected implementation raises no alarm. Against a basic-check suite built from its own components, the full suite adds 20 detections (exception restoration, order dependence, format tolerance) at 1.7-1.8x the check cost; no check detects over-lenient numeric matching. Upstream reports (tau-bench PR #89, issue #92) identify reward-induced state contamination; we quantify its consequence when a harness scores after the session. A reward-time reset leaves the reference state in place: database passes fall from 4,194 to 2,883 over 4,320 episodes, and success from 94.3% to 65.5%. The non-uniform correction removes 24 to 34 points per agent and changes the highest point estimate. Second, a 3,240-episode ablation links localisation of three documents to lower collapse in the tested configuration, without ordering them; a second domain reverses the language effect. Third, the method did not transfer to an independent benchmark; we name the required contract. A replication package recomputes every reported statistic offline except the AppWorld probes, with no model calls.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -102242,7 +102238,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "uncertain",
-          "reason": "에이전트 벤치마크 오라클 감사 방법론, 재사용 자원 불명확"
+          "reason": "에이전트 벤치마크 평가기 감사 연구, 재사용 자료 여부 불명확"
         }
       ]
     },
@@ -122865,18 +122861,18 @@
     "2611.32152": {
       "arxiv_id": "2611.32152",
       "paper_title": "RoboProbe: Benchmarking Physical Plausibility of Robot World Models",
-      "abstract": "Evaluating the physical plausibility of generated videos is critical for reliable robotic planning with world models. These videos inform action proposal and assessment before real-world execution, so undetected physical violations can lead to erroneous assessments of action feasibility and safety. Yet current video generators often produce physically implausible interactions. Detecting such violations directly with vision-language models (VLMs) remains challenging as physical verification requires evidence-grounded spatiotemporal reasoning beyond high-level semantic understanding. We develop five law-specific metrics for evaluating physical plausibility by combining spatiotemporal evidence from segmentation, tracking, 3D geometry, or appearance comparisons with targeted VLM reasoning: Contact fidelity, Object persistence, Solidity, Robot deformation, and Object deformation. Building on this metric suite, we introduce RoboProbe, an agentic evaluation framework that coordinates metric execution and selectively refines evaluations through constrained actions. To evaluate the physical plausibility of robot world models, we further introduce RP-Bench, with 761 human-labeled generated videos and 130 real demonstrations of 239 manipulation tasks from 12 robot datasets. On RP-Bench, all five metrics achieve AUROCs above 0.85 and outperform the evaluated learned judges, prior evaluators, and a frames-only Gemini baseline. Applying these metrics to five video generators reveals distinct patterns of physical violations across models, in both violation types and frequencies.",
-      "paper_updated": "2026-11-25T00:00:00Z",
-      "created_at": "2026-11-26T02:40:25Z",
-      "input_sha256": "1aa5763cc744c8f547dc53bab3e87ac50fdc2e9b8fe63b7e7c752e61172e0ec1",
+      "abstract": "Evaluating the physical plausibility of generated videos is critical for reliable robotic planning with world models. These videos inform action proposal and assessment before real-world execution, so undetected physical violations can lead to erroneous assessments of action feasibility and safety. Yet current video generators often produce physically implausible interactions. Detecting such violations directly with vision-language models (VLMs) remains challenging as physical verification requires evidence-grounded spatiotemporal reasoning beyond high-level semantic understanding. We develop five law-specific metrics for evaluating physical plausibility by combining spatiotemporal evidence from segmentation, tracking, 3D geometry, or appearance comparisons with targeted VLM reasoning: Contact fidelity, Object persistence, Solidity, Robot deformation, and Object deformation. Building on this metric suite, we introduce RoboProbe, an agentic evaluation framework that coordinates metric execution and selectively refines evaluations through constrained actions. To evaluate the physical plausibility of robot world models, we further introduce RP-Bench, with 761 human-labeled generated videos and 130 real demonstrations of 239 manipulation tasks from 12 robot datasets. On RP-Bench, all five metrics achieve AUROCs above 0.85 and outperform the evaluated learned judges, prior evaluators, and a frames-only Gemini baseline. Applying these metrics to five video generators reveals distinct patterns of physical violations across models, in both violation types and frequencies. https://harvard-ai-and-robotics-lab.github.io/roboprobe/",
+      "paper_updated": "2026-12-01T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "relevant",
-          "reason": "로봇 월드모델 물리 타당성 평가 RP-Bench 도입"
+          "decision": "uncertain",
+          "reason": "로봇 월드모델 영상 생성 평가 벤치마크, 언어모델 대상 여부 불분명"
         }
       ]
     },
@@ -123777,6 +123773,312 @@
           "model": "claude-sonnet-5-5",
           "decision": "irrelevant",
           "reason": "기존 벤치마크 비판 분석이며 새 평가 자원 없음"
+        }
+      ]
+    },
+    "2410.07752": {
+      "arxiv_id": "2410.07752",
+      "paper_title": "Lost in Time: A New Temporal Benchmark for VideoLLMs",
+      "abstract": "Large language models have demonstrated impressive performance when integrated with vision models even enabling video understanding. However, evaluating video models presents its own unique challenges, for which several benchmarks have been proposed. In this paper, we show that the currently most used video-language benchmarks can be solved without requiring much temporal reasoning. We identified three main issues in existing datasets: (i) static information from single frames is often sufficient to solve the tasks (ii) the text of the questions and candidate answers is overly informative, allowing models to answer correctly without relying on any visual input (iii) world knowledge alone can answer many of the questions, making the benchmarks a test of knowledge replication rather than video reasoning. In addition, we found that open-ended question-answering benchmarks for video understanding suffer from similar issues while the automatic evaluation process with LLMs is unreliable, making it an unsuitable alternative. As a solution, we propose TVBench, a novel open-source video multiple-choice question-answering benchmark, and demonstrate through extensive evaluations that it requires a high level of temporal understanding. Surprisingly, we find that most recent state-of-the-art video-language models perform similarly to random performance on TVBench, with only a few models such as Qwen2-VL, and Tarsier clearly surpassing this baseline. November 2026 update: We add 59 full evaluations across 35 models and report both task-macro and question-micro accuracy alongside published results. With thinking enabled, task-macro accuracy reaches 87.35% for Gemini 4 Carbon and 79.09% for Qwen3.8-Flash-Next.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 LLM용 시간 추론 MCQ 벤치마크 TVBench 공개 및 갱신"
+        }
+      ]
+    },
+    "2509.26076": {
+      "arxiv_id": "2509.26076",
+      "paper_title": "IMProofBench: Benchmarking AI on Research-Level Mathematical Proof Generation",
+      "abstract": "As the mathematical capabilities of large language models (LLMs) improve, it becomes increasingly important to evaluate their performance on research-level tasks at the frontier of mathematical knowledge. However, existing benchmarks are limited, as they focus solely on final-answer questions or high-school competition problems. To address this gap, we introduce IMProofBench, a private benchmark consisting of 77 peer-reviewed problems developed by expert mathematicians. Each problem requires a detailed proof and is paired with subproblems that have final answers, supporting both an evaluation by human experts and a large-scale quantitative analysis through automated grading. Furthermore, unlike prior benchmarks, the evaluation setup simulates a realistic research environment: models operate in an agentic framework with tools like web search for literature review and mathematical software such as SageMath. Our results show that current LLMs can already solve a significant percentage of research-level questions. IMProofBench will continue to evolve as a dynamic benchmark in collaboration with the mathematical community, ensuring its relevance for evaluating the next generation of LLMs.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "연구 수준 수학 증명 생성 LLM 벤치마크"
+        }
+      ]
+    },
+    "2510.04721": {
+      "arxiv_id": "2510.04721",
+      "paper_title": "BrokenMath: A Benchmark for Sycophancy in Theorem Proving with LLMs",
+      "abstract": "Large language models (LLMs) have recently shown strong performance on mathematical benchmarks. At the same time, they are prone to hallucination and sycophancy, often providing convincing but flawed proofs for incorrect mathematical statements provided by users. This significantly limits the applicability of LLMs in theorem proving, as verification of these flawed proofs must be done manually by expert mathematicians. However, existing benchmarks that measure sycophancy in mathematics are limited: they focus solely on final-answer problems, rely on very simple and often contaminated datasets, and construct benchmark samples using synthetic modifications that create ill-posed questions rather than well-posed questions that are demonstrably false. To address these issues, we introduce BrokenMath, the first benchmark for evaluating sycophantic behavior in LLMs within the context of natural language theorem proving. BrokenMath is built from advanced 2025 competition problems, which are perturbed with an LLM to produce false statements and subsequently refined through expert review. Using an LLM-as-a-judge framework, we evaluate state-of-the-art LLMs and agentic systems and find that sycophancy is widespread, with the best model, GPT-5, producing sycophantic answers 29% of the time. We further investigate several mitigation strategies, including test-time interventions and supervised fine-tuning on curated sycophantic examples. These approaches substantially reduce, but do not eliminate, sycophantic behavior.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "정리 증명에서의 아첨(sycophancy) 평가 벤치마크"
+        }
+      ]
+    },
+    "2510.18701": {
+      "arxiv_id": "2510.18701",
+      "paper_title": "UniGenBench++: A Unified Semantic Evaluation Benchmark for Text-to-Image Generation",
+      "abstract": "Recent progress in text-to-image (T2I) generation underscores the importance of reliable benchmarks in evaluating how accurately generated images reflect the semantics of their textual prompt. However, (1) existing benchmarks lack the diversity of prompt scenarios and multilingual support, both essential for real-world applicability; (2) they offer only coarse evaluations across primary dimensions, covering a narrow range of sub-dimensions, and fall short in fine-grained sub-dimension assessment. To address these limitations, we introduce UniGenBench++, a unified semantic assessment benchmark for T2I generation. Specifically, it comprises 600 prompts organized hierarchically to ensure both coverage and efficiency: (1) spans across diverse real-world scenarios, i.e., 5 main prompt themes and 20 subthemes; (2) comprehensively probes T2I models' semantic consistency over 10 primary and 27 sub evaluation criteria, with each prompt assessing multiple testpoints. To rigorously assess model robustness to variations in language and prompt length, we provide both English and Chinese versions of each prompt in short and long forms. Leveraging the general world knowledge and fine-grained image understanding capabilities of a closed-source Multi-modal Large Language Model (MLLM), i.e., Gemini-2.5-Pro, an effective pipeline is developed for reliable benchmark construction and streamlined model assessment. Moreover, to further facilitate community use, we train a robust evaluation model that enables offline assessment of T2I model outputs. Through comprehensive benchmarking of both open- and closed-sourced T2I models, we systematically reveal their strengths and weaknesses across various aspects.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "영어/중국어 프롬프트의 T2I 의미 평가 벤치마크"
+        }
+      ]
+    },
+    "2601.17258": {
+      "arxiv_id": "2601.17258",
+      "paper_title": "FineVAU: A Novel Human-Aligned Benchmark for Fine-Grained Video Anomaly Understanding",
+      "abstract": "Video Anomaly Understanding (VAU) is a novel task focused on describing unusual occurrences in videos. Despite growing interest, the evaluation of VAU remains an open challenge. Existing benchmarks rely on n-gram-based metrics (e.g., BLEU, ROUGE-L) or LLM-based evaluation. The first fails to capture the rich, free-form, and visually grounded nature of LVLM responses, while the latter focuses on assessing language quality over factual relevance, often resulting in subjective judgments that are misaligned with human perception. In this work, we address this issue by proposing FineVAU, a new benchmark for VAU that shifts the focus towards rich, fine-grained and domain-specific understanding of anomalous videos. We formulate VAU as a three-fold problem, with the goal of comprehensively understanding key descriptive elements of anomalies in video: events (What), participating entities (Who) and location (Where). Our benchmark introduces a) FVScore, a novel, human-aligned evaluation metric that assesses the presence of critical visual elements in LVLM answers, providing interpretable, fine-grained feedback; and b) FineW3, a novel, comprehensive dataset curated through a structured and fully automatic procedure that augments existing human annotations with high quality, fine-grained visual information. Human evaluation reveals that our proposed metric has a superior alignment with human perception of anomalies in comparison to current approaches. Detailed experiments on FineVAU unveil critical limitations in LVLM's ability to perceive anomalous events that require spatial and fine-grained temporal understanding, despite strong performance on coarse grain, static information, and events with strong visual cues.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LVLM 영상 이상 이해용 벤치마크와 지표, 데이터셋 제시"
+        }
+      ]
+    },
+    "2602.03253": {
+      "arxiv_id": "2602.03253",
+      "paper_title": "LaVPR: Benchmarking Language and Vision for Place Recognition",
+      "abstract": "Visual Place Recognition (VPR) often fails under extreme environmental changes and perceptual aliasing. Beyond these limitations, standard systems cannot perform 'blind' localization from verbal descriptions alone, a capability critical for applications such as emergency response. To address these challenges, we introduce LaVPR, a large-scale benchmark that extends existing VPR datasets with over 650,000 rich natural-language descriptions. Using LaVPR, we investigate two paradigms: Multi-Modal Fusion for enhanced robustness and Cross-Modal Retrieval for language-based localization. Our results show that language descriptions yield consistent gains in visually degraded conditions, with the most significant impact on smaller backbones. Notably, adding language allows compact models to rival the performance of much larger vision-only architectures. For cross-modal retrieval, we establish a baseline using Low-Rank Adaptation (LoRA) and Multi-Similarity loss, which substantially outperforms standard contrastive methods across vision-language models. Ultimately, LaVPR enables a new class of localization systems that are both resilient to real-world stochasticity and practical for resource-constrained deployment. Our dataset and code are available at https://github.com/oferidan1/LaVPR",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "언어 기반 장소 인식 벤치마크, 언어 및 LLM 평가 범위 불명확"
+        }
+      ]
+    },
+    "2605.00674": {
+      "arxiv_id": "2605.00674",
+      "paper_title": "Beyond Benchmarks: MathArena as an Evaluation Platform for Mathematics with LLMs",
+      "abstract": "Large language models (LLMs) are becoming increasingly capable mathematical collaborators, but static benchmarks are no longer sufficient for evaluating progress: they are often narrow in scope, quickly saturated, and rarely updated. This makes it hard to compare models reliably and track progress over time. Instead, we need evaluation platforms: continuously maintained systems that run, aggregate, and analyze evaluations across many benchmarks to give a comprehensive picture of model performance within a broad domain. In this work, we build on the original MathArena benchmark by substantially broadening its scope from final-answer olympiad problems to a continuously maintained evaluation platform for research mathematics with LLMs. We regularly evaluate new models, review their execution, and publish detailed analyses that inform updates to benchmarks and evaluation protocols. MathArena now includes three research benchmarks: ArXivMath for final-answer questions, BrokenArXiv for responses to false mathematical claims, and ArXivLean for formal proof generation in Lean. Currently, GPT-6.1 Sol is the best-performing model on MathArena, achieving 80.6% expected performance on the non-deprecated benchmarks.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 수학 평가 플랫폼 MathArena 확장 및 신규 벤치마크"
+        }
+      ]
+    },
+    "2605.11304": {
+      "arxiv_id": "2605.11304",
+      "paper_title": "CheXTemporal: A Dataset for Temporally-Grounded Reasoning in Chest Radiography",
+      "abstract": "Chest radiograph interpretation requires temporal reasoning over prior and current studies, yet many vision-language models are trained on static image-report pairs and lack explicit supervision for modeling longitudinal change. We introduce CheXTemporal, a dataset for temporally grounded reasoning in chest radiography consisting of paired prior-current chest X-rays (CXRs) with finding-level temporal and spatial annotations. The dataset includes a five-class progression taxonomy (new, worse, stable, improved, resolved), localized spatial supervision, explicit spatial-temporal alignment, and multi-source coverage. In addition to our gold-standard evaluation set, we construct a large-scale silver dataset with automatically derived temporal and anatomical supervision for training progression-aware representations. Using these resources, we evaluate state-of-the-art vision-language CXR models on zero-shot progression classification. We further introduce Prog-JEPA, a progression-aware joint-embedding predictive framework built on VL-JEPA and trained on CheXTemporal silver annotations, and investigate alternative formulations of temporal supervision. Prog-JEPA achieves stronger progression classification performance than a supervised baseline and pretrained vision-language models on external benchmarks, while improving progression-specific spatial grounding under controlled text prompts.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "흉부 X선 시계열 데이터셋, VLM 평가 자원이나 언어 불명확"
+        }
+      ]
+    },
+    "2606.18613": {
+      "arxiv_id": "2606.18613",
+      "paper_title": "Are LLMs Ready to Assist Physicians? PhysAssistBench for Interactive Doctor-Patient-EHR Assistance",
+      "abstract": "The most plausible near-term role of medical LLMs is to assist rather than replace physicians, yet current evaluations often test isolated capabilities: clinical knowledge, EHR system interaction, or patient communication. Physician assistance instead requires coordinating these capabilities within the same interaction, where physicians issue underspecified requests, patients describe symptoms ambiguously, and EHR systems demand precise tool use. We introduce PhysAssistBench, a benchmark for interactive doctor-patient-EHR assistance. Built from real MIMIC-IV cases, PhysAssistBench uses a scalable pipeline to construct agentic patients: interactive, record-grounded agents that turn static EHR records into multi-turn clinical scenarios while preserving clinical factuality. PhysAssistBench provides a curated bilingual evaluation set of 1,296 manually reviewed and physician-validated turns. Experiments with leading LLMs show that current models remain unreliable in this setting, which exposes a key bottleneck for clinical LLMs: reliable assistance requires coordination across knowledge, communication, and systems, not isolated gains in any of them.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "이중언어 의사-환자-EHR 상호작용 LLM 벤치마크"
+        }
+      ]
+    },
+    "2607.18673": {
+      "arxiv_id": "2607.18673",
+      "paper_title": "MissingBench-Verified: Vision-Language Models Often Report a Removed Essential Part as Visible",
+      "abstract": "Inspection often asks whether a part is absent, whereas vision-language models (VLMs) are mostly evaluated on what is present. We introduce MissingBench-Verified, a benchmark of 452 real photographs in which exactly one functionally essential part of an object has been removed, each paired with its unedited original and verified by three annotators who answer the same question as the models and are not told which images were edited (98% of their individual answers on edited images are correct). Nine widely deployed proprietary and open-weight VLMs identify the removed part as \"not visible\" on 40-70% of edited images while answering the originals correctly 94-100% of the time; five of the nine are below 50%, and 73 items are missed by all nine. A simulated detector report stating that the part is undetected raises this rate on every model, by more when it arrives after the model has answered than before the question (9 of 9), yet 44-85% of the initial errors remain. An open-ended framing that never names the part gives the same ranking of the five models tested, and independent runs move no model's rate by more than 4 points. Three open-vocabulary detectors queried with the part name separate edited from original images poorly (AUROC <= 0.64). In one open-weight model, Qwen3-VL-8B, a linear probe on the hidden state separates edited from original images at an AUROC of 0.89-0.94 from the second layer on, better than the model's own answer (0.82), although the probe cannot tell the missing part from traces of the edit.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM의 제거된 부품 인식 평가용 신규 벤치마크"
+        }
+      ]
+    },
+    "2608.09772": {
+      "arxiv_id": "2608.09772",
+      "paper_title": "PragMatch: A Benchmark for Separating Pragmatic Incongruity from Cross-Modal Mismatch in Vision Language Models",
+      "abstract": "Large Vision-Language Models (LVLMs) have demonstrated strong performance on multimodal benchmarks, yet it remains unclear whether they genuinely reason about relationships between images and text or rely on superficial correlations, known as shortcut learning. This question is particularly important for multimodal sarcasm detection, where successful prediction depends on recognizing pragmatic incongruity rather than treating sarcasm as simple image-text mismatch. We introduce PragMatch, a controlled benchmark of 3,000 image-text pairs derived from MMSD2.0, including original sarcastic examples and constructed literal and hard-negative pairs. Beyond standard accuracy, we evaluate at the relation level, requiring joint correctness across an image's matched conditions, and report AUROC. We identify influential shortcut cues through systematic masking and evaluate their impact through targeted injection experiments. Our results show that LVLM predictions are sensitive to lexical, OCR-derived and stylistic cues, with injected surface signals causing substantial changes in model predictions despite unchanged underlying image-text relationships. Our findings reveal limitations in evaluated LVLMs while PragMatch provides a systematic testbed for evaluating multimodal pragmatic reasoning beyond surface-level image-text alignment.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LVLM 멀티모달 풍자 추론 평가 벤치마크"
+        }
+      ]
+    },
+    "2609.00866": {
+      "arxiv_id": "2609.00866",
+      "paper_title": "Benchmarking Vision-Language Models for Automated Pathology Diagnosis and Report Generation",
+      "abstract": "The rapid advancement of vision-language models (VLMs) has accelerated progress in computational pathology; however, whole-slide image (WSI)-based pathology report generation remains limited by the scarcity of large-scale WSI--report datasets and the complexity of mapping spatially distributed visual patterns to structured clinical text. To address this, we introduce a clinically curated Pan-Asia WSI--report dataset of approximately 10,500 pairs from five institutions and establish the REG 2025 benchmark through a MICCAI challenge for systematic evaluation of multimodal models. We analyze submitted methods spanning pretrained VLMs, multiple-instance learning frameworks, hierarchical expert models, retrieval-augmented generation, and cross-modal Transformers. Rather than indicating that VLM use alone was sufficient for superior performance, the results suggest that top-performing methods benefited from structured report representations, hierarchical diagnostic decomposition, and effective multimodal grounding. We identify key limitations, including instability in quantitative attribute estimation (e.g., numeric hallucination) and a tendency toward diagnostic overspecification, with some errors resembling known diagnostic pitfalls in routine pathology. These findings establish REG 2025 as a benchmark for evaluating WSI-based structured report generation and vision-language understanding in computational pathology, providing insights for the design of clinically grounded multimodal pathology models.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "병리 WSI-보고서 벤치마크, 보고서 언어 불명확"
+        }
+      ]
+    },
+    "2609.10539": {
+      "arxiv_id": "2609.10539",
+      "paper_title": "IdeaAMBIG: Benchmarking Implementation-Critical Gaps in Research-Idea Specifications",
+      "abstract": "A research idea may be novel and scientifically plausible, yet its proposed method may remain insufficiently specified for faithful implementation. We study codification readiness: whether a research-method specification provides sufficient information for faithful implementation without unsupported assumptions. We introduce IdeaAMBIG, a benchmark of 660 evidence-grounded instances comprising 163 real-world gaps from reproducibility reports and GitHub issues and 497 controlled synthetic gaps injected into codification-ready references. IdeaAMBIG evaluates three capabilities: codification-readiness assessment, defect localization, and clarification action generation, separating defect discovery from clarification given the defect. Across 13 LLMs, the best model achieves 9.6% Macro Defect Recovery Rate on real-world instances. When given the annotated defect, it achieves 80.6% Macro Clarification Action Success Rate. These results identify defect discovery as a key bottleneck for research automation, with models better able to formulate clarification actions once the defect is known.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "연구 아이디어 명세 결함 탐지 LLM 벤치마크"
+        }
+      ]
+    },
+    "2609.13288": {
+      "arxiv_id": "2609.13288",
+      "paper_title": "Hallucination Risk Evaluation Framework for Question-Answering in Video-Language Models",
+      "abstract": "Video-language models (VLMs) can assign high confidence to incorrect answers, limiting the deployment of selective video question answering (VideoQA) strategies. This problem can worsen when target videos differ from the development data used to train a reliability estimator. We propose a black-box target-domain evaluation framework that improves the ranking of fixed VLM answers without updating the answering models. We encode cross-model agreement and cross-view variation in a typed response graph and derive two scores: a histogram-based gradient-boosting score trained on development data and a logistic-regression score trained on a labelled target pilot grouped by video. The pilot compares each candidate with the original selected-option probability; a candidate is deployed only when video-level resampling shows a positive, stable improvement; otherwise, the original score is retained. On a held-out 963-question HERBench split, we find that the method reduces mean model-specific area under the risk-coverage curve (AURC) by 16.64%, with a minimum gain of 11.39%. On a separate 911-question Perception Test split, the mean AURC reduction is 18.87%, and the target check retains the original score for InternVL3.5 VLM. Our framework achieves the largest mean reduction in error among seven baselines that do not retrain the answering models. It ranks the risk of existing answers rather than detecting hallucinations, and most of the ranking signal comes from other model families. These results show that target-domain checking can improve VLM answer ranking for selective VideoQA deployment without retraining the answering models.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "신뢰도 추정 방법 제안, 재사용 벤치마크 신규 기여 아님"
+        }
+      ]
+    },
+    "2611.35437": {
+      "arxiv_id": "2611.35437",
+      "paper_title": "SecRTL-Bench: Benchmarking LLMs on IP-Level RTL Vulnerability Detection, Localization, and Repair",
+      "abstract": "Large language models are increasingly applied to RTL security analysis, yet existing benchmarks often lack realistic design complexity, reproducible evidence of security violations, and unified evaluation across vulnerability detection, localization, and repair. To address these limitations, we present SecRTL-Bench, a unified RTL security benchmark constructed from real-world open-source IP-level designs through a multi-agent framework. The framework identifies security assets and protection mechanisms, generates source-grounded security contracts to guide vulnerability injection, and employs automatically calibrated verification environments and EDA simulation to validate actual security violations. Through execution feedback and independent repair, it produces reproducible vulnerability instances with functional and security verification packages, ground-truth annotations, and security violation evidence. SecRTL-Bench comprises 413 vulnerability instances spanning 31 hardware CWE weaknesses. We evaluate nine advanced LLMs using a composite scoring mechanism that jointly considers CWE identification accuracy, line-level localization accuracy, and the functional correctness and security of repair patches. The best-performing model achieves an overall score of only 59.83/100. Further analysis reveals that security verification pass rates consistently lag behind functional pass rates, highlighting the difficulty of generating reliable patches that satisfy both functional and security requirements. Our data and code are available at https://github.com/QianPeng369/SecRTL-Bench.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "RTL 보안 취약점 탐지·수정 LLM 벤치마크"
+        }
+      ]
+    },
+    "2611.35635": {
+      "arxiv_id": "2611.35635",
+      "paper_title": "GUITAR-Bench: Benchmarking GUI Agents for Oracle-Free Traversal Testing with Synthesized Defects",
+      "abstract": "As LLM-based coding agents become increasingly capable of generating visual interactive applications, the bottleneck shifts from code generation to verification. Accordingly, verification moves beyond code-level tests, as many defects surface only through GUI interactions. This underscores the need for \\emph{GUI traversal testing}, which explores applications through their GUIs and reports defective behaviors. With strong visual reasoning ability, VLM-powered GUI agents offer a promising approach to this task. However, existing GUI-agent benchmarks evaluate either navigation capability with task instructions or verification capability given specified test oracles, leaving the capabilities required for GUI traversal testing largely unmeasured. We therefore introduce GUITAR-Bench, a benchmark for evaluating GUI agents on the efficient exploration and oracle construction required by this task. We propose a novel defect synthesis pipeline designed to satisfy three requirements: realism, low cost, and reliability. The pipeline mines reusable defect patterns from 3k+ real bug fixes to improve realism, automatically synthesizes defects to reduce human effort, and validates the resulting symptom through differential replay to ensure reliability. The released benchmark contains 20 web apps and 95 verified GUI defects. Our evaluation reveals substantial variation among agents using popular models, with recall ranging from 6.3\\% to 72.6\\%. Even the strongest agent, Claude Code backed by Opus 5.5, misses 27.4\\% of the defects, showing that traversal testing with GUI agents remains far from solved.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "GUI 에이전트 순회 테스트용 벤치마크"
+        }
+      ]
+    },
+    "2611.35645": {
+      "arxiv_id": "2611.35645",
+      "paper_title": "LongBusBench: Benchmarking LLM Agents for Long-Horizon Bus Control",
+      "abstract": "Large language model (LLM) agents are increasingly capable of multi-step decision-making, yet their ability to sustain long-horizon control in real-world dynamic systems has received limited study. In public transit, control actions have delayed and interacting consequences: for example, bus holding changes vehicle headways and passenger queues, thereby altering the conditions encountered by subsequent vehicles and the future validity of past experience. We introduce LongBusBench, a data-grounded benchmark for evaluating LLM agents in long-horizon bus control under evolving operating conditions. We further propose MEMBus, a memory-augmented LLM agent that structures experience into episodic and procedural memories and selectively retrieves, consolidates, revises, and forgets information for transit control. Experiments across steady-state and shifting operating protocols compare MEMBus with memory-free LLM agents, alternative memory designs, and classical control baselines. Results show that operational memory improves public transit service, and that selective memory updating, suspension, and reactivation sustain control performance across shifting operating regimes. These results demonstrate how long-horizon public-transit control evaluates LLM agents in persistent operational systems. The benchmark will be open-sourced upon publication.",
+      "paper_updated": "2026-11-30T00:00:00Z",
+      "created_at": "2026-12-04T02:44:10Z",
+      "input_sha256": "f268b3021dde73c564f6f0668d19414a8d9b615fbbe3ec9ef2e4d424df2a7bae",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "장기 버스 제어 LLM 에이전트 벤치마크"
         }
       ]
     }
@@ -126414,10 +126716,30 @@
         "2611.31082",
         "2512.15798",
         "2606.06881",
-        "2611.35201"
+        "2611.35201",
+        "2611.32152",
+        "2410.07752",
+        "2509.26076",
+        "2510.04721",
+        "2510.18701",
+        "2601.17258",
+        "2602.03253",
+        "2605.00674",
+        "2605.11304",
+        "2606.18613",
+        "2607.18673",
+        "2608.09772",
+        "2609.00866",
+        "2609.06080",
+        "2609.10539",
+        "2609.13288",
+        "2610.16067",
+        "2611.35437",
+        "2611.35635",
+        "2611.35645"
       ],
-      "calls": 1,
-      "cost_usd": 0.0685
+      "calls": 2,
+      "cost_usd": 0.1448
     }
   },
   "reaudits": [
