@@ -92558,22 +92558,18 @@
     "2609.34455": {
       "arxiv_id": "2609.34455",
       "paper_title": "RGDT-Bench: Benchmarking LLM Reasoning for Rule-Governed Decisions and Their Justifications",
-      "abstract": "We study reasoning in Rule-Governed Decision Tasks (RGDTs), where models apply external rules to case facts and justify decisions, as required in policy, contract, and compliance settings. Beyond the deductive capability emphasized by standard mathematical and logical reasoning tasks, RGDTs require interpreting rules and their applicability, assessing conditions from evidence, combining judgments under rules and exceptions, and providing checkable justifications. These demands motivate a benchmark assessing both decisions and their stated grounds. We introduce RGDT-Bench, providing 202.1K condition-level supervision slots across four task tracks and eight supported task-probe combinations that vary access to supporting information. Label-blind extraction and deterministic checks produce labels for warrant completeness: source-referenced coverage and consistency of stated decision grounds. The benchmark attributes failures to four process layers: rule use, condition, evidence, and aggregation, and checks the final outcome. Among evaluable correct responses, warrant incompleteness averages 40.2% across six evaluated LLMs and supported task-probe combinations. Such warrant incompleteness poses potential safety risks and remains difficult to detect: the best of seventeen existing evaluators reaches only 57.69% (random: 50%) task-averaged area under the receiver operating characteristic curve (AUROC). To address this difficulty, we train a simple reward model with warrant supervision. It achieves 69.24% task-averaged AUROC among correct answers, exceeding the matched outcome-supervised baseline by 10.37 pp (percentage points) and the best existing evaluator by 11.55 pp. Beyond completeness assessment, the model outperforms both outcome-supervised baselines across nearly all response-selection comparisons, supporting RGDT-Bench's warrant supervision for RGDT reasoning.",
-      "paper_updated": "2026-09-29T00:00:00Z",
-      "created_at": "2026-10-19T13:46:24Z",
-      "input_sha256": "0b6801897aab6c3b1e15f24bff8d3909768cefaa648afac5bf145b0ffa43b912",
-      "version": 4,
+      "abstract": "We study reasoning in Rule-Governed Decision Tasks (RGDTs), where models apply external rules to case facts and justify decisions, as required in policy, contract, and compliance settings. Beyond deduction, RGDTs require interpreting rules and their applicability, assessing conditions from evidence, combining judgments under rules and exceptions, and providing checkable justifications. We introduce RGDT-Bench to evaluate both decisions and their stated grounds. It provides 202.1K condition-level supervision slots across four task tracks and eight task-probe combinations that vary access to supporting information. Label-blind extraction and deterministic checks assess warrant completeness, defined as the coverage and consistency of stated decision grounds against a case-specific reference. The benchmark attributes failures to four process layers (rule use, condition, evidence, and aggregation) and checks the final outcome. Among evaluable correct responses, warrant incompleteness averages 40.2% across six LLMs and the supported task-probe combinations. Such gaps pose potential safety risks and remain difficult to detect. Among correct answers, the best of eighteen existing evaluators achieves a task-averaged AUROC of 57.26% (random: 50%). A reward model trained with warrant supervision achieves 69.24%, exceeding the matched outcome-supervised baseline by 10.37 percentage points and the best existing evaluator by 11.98 points. The pointwise-trained score improves pairwise ranking and listwise selection on held-out RGDT tasks, with positive mean gains over the matched outcome-supervised baseline in the more demanding best-of-N transfer test. Together, these results support the value of RGDT-Bench's warrant supervision for RGDT reasoning.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "규칙 기반 의사결정 LLM 추론 평가 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "규칙 기반 추론 평가 벤치마크 RGDT-Bench 제안"
+          "reason": "규칙 기반 의사결정 추론·근거 평가 벤치마크"
         }
       ]
     },
@@ -98414,23 +98410,19 @@
     },
     "2610.08106": {
       "arxiv_id": "2610.08106",
-      "paper_title": "ChartBmkAgent: Harness-Governed Multi-Agent Construction of Chart QA Benchmarks from Sparse Error-Taxonomy Specifications",
-      "abstract": "Multimodal large language models (MLLMs) advance rapidly, while conventional benchmark development lags behind, delaying investigation of newly observed capability gaps. Such investigation requires an expressive task format and an on-demand construction process: information-rich charts make chart question answering (Chart QA) suitable for probing coupled perception and reasoning. Automated Chart QA construction is intended to shorten the benchmark-development cycle by turning identified gaps into targeted samples on demand. Current methods, however, commonly separate target guidance from scratch generation: target-guided systems often require prepared data, charts, or templates, while scratch-generation systems primarily ensure artifact validity, without explicitly controlling whether newly synthesized requirements and content remain aligned with an externally specified diagnostic target. We introduce ChartBmkAgent, which turns an identified capability gap into targeted diagnostic evidence by constructing complete Chart QA samples from sparse error-taxonomy specifications. Throughout construction, a central harness governs specialized agents, requires stage-specific evidence of alignment with the original error category, and records the basis for each acceptance decision. On 300 taxonomy-wide samples, MLLM accuracies ranged from 32.7% to 84.3% with distinct category profiles, showing that generated samples reveal capability differences. Across three source-model comparisons, targeted follow-ups scored 50.0% versus 82.2% on matched controls ($p=8.96\\times10^{-6}$); all six cross-model comparisons had the same direction, demonstrating targeted validation and diagnostic-data generation. Multiple evaluator models assessed whether each sample tested its specified error category; 86.4% met this criterion, providing empirical evidence of target preservation.",
-      "paper_updated": "2026-10-07T00:00:00Z",
-      "created_at": "2026-10-19T13:49:05Z",
-      "input_sha256": "5abfaabfab16fe4b4acc5135c281e9145f11c32cdf53ef710d4ba4bf739d9933",
-      "version": 4,
+      "paper_title": "DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications",
+      "abstract": "As multimodal models evolve, existing visual benchmarks may not adequately assess newly identified capability gaps, creating a need for new, targeted benchmarks. When these benchmarks are constructed automatically, however, the generated images and questions may fail to test the intended capability. To address this diagnostic drift, we introduce DRIC-Agent, a multi-agent framework for DRIft-Controlled visual benchmark construction from sparse specifications. Its core is an adaptive controller that diagnoses failures against the original specification to select the level and scope of correction across generated content, evaluators, and derived requirements. Requirement revisions are reviewed against the originally specified capability and difficulty. Under unchanged requirements and evaluators, data repairs are accepted only when they resolve failed checks without introducing new failures. Following a requirement or evaluator revision, the controller re-evaluates the current data to establish a new validation baseline, distinguishing content improvement from changes in assessment. The 15 evaluated MLLMs achieve accuracies ranging from 55.5% to 91.0%. Complete target fidelity is 73.7% versus 47.4% for direct construction. Human evaluation achieves 86.0% answer validity, 83.5% diagnostic target preservation, and 99.6% visual judgment necessity, supporting the effectiveness of DRIC-Agent in constructing diagnostically faithful visual benchmarks.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
-          "decision": "relevant",
-          "reason": "차트 QA 벤치마크 자동 구축, 오류 분류 기반 생성"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "차트 QA 벤치마크 자동 구성 프레임워크 제안"
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "시각 벤치마크 구성 프레임워크, 재사용 자료·언어 불명확"
         }
       ]
     },
@@ -100167,22 +100159,18 @@
     "2610.12596": {
       "arxiv_id": "2610.12596",
       "paper_title": "SpireBench: Evaluating Long-Horizon Strategic Play of Agentic Models with Slay the Spire",
-      "abstract": "Agentic large language models now tackle complex tasks, yet strategic reasoning over long horizons is under-studied: most agentic benchmarks are short and episodic, and performance on long tasks is hard to dissect into stored knowledge, reasoning and luck. We introduce SpireBench, in which models play the complete commercial deck-builder Slay the Spire (StS), where early decisions decide long-term success. Across 20 large language models (LLMs) at the game's highest difficulty, frontier models beat heuristic baselines and match the average human player but remain far behind experts. This gap widens as the run lengthens: the strongest models win the first act as often as experts, then fall behind. What separates strong models from weak is how well they play each fight; all of them misjudge risk over a run, preserving health rather than spending it to grow stronger. A comprehensive, self-consistent renaming of every game term shows that part of their performance rests on prior knowledge of the game, and models do not improve from the memories they write across runs, which are often wrong and overly cautious. Our harness is the first to give a model the complete original game, and we compare it with existing harnesses. Overall, SpireBench offers an unsaturated long-horizon benchmark with tools to locate where and why agents fail.",
-      "paper_updated": "2026-10-12T00:00:00Z",
-      "created_at": "2026-10-19T13:49:55Z",
-      "input_sha256": "71d15f1933ba6e37bfd32c00d05bbca8438949fb1690bbceadd533836fa882b1",
-      "version": 4,
+      "abstract": "Agentic large language models now tackle complex tasks, yet strategic reasoning over long horizons is under-studied: most agentic benchmarks are short and episodic, and performance on long tasks is hard to dissect into stored knowledge, reasoning, and luck. We introduce SpireBench, in which models play the complete commercial roguelike deck-builder Slay the Spire, where players build their future action space by drafting cards into a deck over the course of the game. Across 20 large language models (LLMs) at the game's highest difficulty, frontier models beat heuristic baselines, matching the average human player but far behind experts. This gap widens as the run lengthens: the strongest models win the first act as often as experts, then fall behind. What separates strong models from weak ones is their short-term decision making; all misjudge risk over the medium-term, preserving hit points rather than pursuing larger rewards that would let them grow stronger. Our puzzle suite shows the same in isolation: accuracy falls as a decision's payoff is further into the future, even when outcomes are certain. A self-consistent renaming of every game term shows that part of their performance rests on prior knowledge of the game, and models do not reliably improve from the memories they write across runs, which are often wrong and overly cautious. Our harness is the first to give a model the complete original game. Overall, SpireBench offers an unsaturated long-horizon benchmark with tools to locate where and why agents fail.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "LLM 에이전트의 장기 전략 게임 벤치마크를 제안함"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "장기 전략 플레이 벤치마크 SpireBench와 하네스 제안"
+          "reason": "Slay the Spire 기반 장기 전략 에이전트 벤치마크"
         }
       ]
     },
@@ -117254,11 +117242,11 @@
     },
     "2611.05556": {
       "arxiv_id": "2611.05556",
-      "paper_title": "AGORA: Reliability-Aware Aggregation of LLM Judges on Small Evaluation Sets",
-      "abstract": "LLM-as-a-judge is a common substitute for costly human evaluation, and aggregating several judges is the standard remedy for any single judge's bias. Judge pools mix judges of very different reliability, while the human-labeled sets that validate them hold a few hundred items or fewer. In this regime the per-item mean weights weak judges as heavily as strong ones, and confusion-table models such as Dawid-Skene must estimate a per-judge error table from too few items. We propose AGORA (Aggregation Of Reliability-weighted Assessments), an item-response-theory aggregator that places every item on one latent quality scale and describes each judge by a sensitivity parameter and ordered rating thresholds, so judge reliability is learned from all items jointly and without human labels. Across three benchmarks, AGORA matches or exceeds Dawid-Skene on large evaluation sets, and its advantage widens as the set shrinks toward a few hundred items. It remains accurate as pools grow more uneven, a label-free dispersion statistic indicates in advance when trust weighting helps, and its learned trust weights track per-judge human validity. Code is available at https://github.com/JunhyungAhn/llm-as-judge-irt.",
-      "paper_updated": "2026-11-13T00:00:00Z",
-      "created_at": "2026-11-14T02:40:10Z",
-      "input_sha256": "61b02c18b17dfcdfd0a85f7fdbc2b706ee011b4c03765aeec397e450a80dc02b",
+      "paper_title": "AGORA: Sample-Efficient Aggregation of LLM Judges with Heterogeneous Reliability",
+      "abstract": "Large language models (LLMs) are widely used as judges to evaluate generative systems, yet their reliability, defined as the ability to distinguish differences in item quality, varies substantially across judges and evaluation dimensions. Aggregating their ratings is particularly challenging when only a limited number of items are available and human labels are absent. Existing methods either ignore differences in judge reliability, as in mean aggregation, or require estimating many parameters from limited data, as in Dawid-Skene. We propose AGORA (Aggregation of Reliability-weighted Assessments), an unsupervised method that jointly estimates latent item qualities and dimension-specific judge reliabilities from observed ratings alone. Grounded in item response theory, AGORA exploits the ordinal structure of rating scales to reduce the number of parameters per judge from quadratic to linear in the number of rating categories, while leveraging correlations across evaluation dimensions. Theoretically, we show that AGORA achieves greater accuracy gains over mean aggregation with fewer items as judges vary more widely in reliability, and is more sample-efficient than Dawid-Skene even when both models are correctly specified. Across three benchmarks, AGORA achieves the highest correlation with human ratings among the evaluated score aggregators at both small and full sample sizes, while its pairwise extension matches or outperforms existing baselines.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "excluded",
@@ -117266,7 +117254,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "irrelevant",
-          "reason": "LLM 심사 집계 방법론, 새 벤치마크 아님"
+          "reason": "LLM 판정 집계 방법론 논문, 신규 벤치마크 없음"
         }
       ]
     },
@@ -117362,19 +117350,19 @@
     },
     "2608.10932": {
       "arxiv_id": "2608.10932",
-      "paper_title": "CamChoreo: Benchmarking Temporally Grounded Compositional Camera Motion Understanding for Vision Language Models",
-      "abstract": "Understanding camera motion is fundamental to video perception, with applications in spatial intelligence and controllable video generation. Existing camera motion evaluations typically assign labels to entire clips, overlooking within-shot changes and simultaneous movements. We therefore formulate camera motion understanding as temporally grounded, compositional recognition, requiring models to localize motion-consistent intervals and identify all active movements. We introduce CamChoreo, the first benchmark for this task, comprising 4,229 diverse single-shot clips with expert temporal annotations using 20 direction-aware labels. Nearly half of its segments contain compound camera motion. We also construct a separate training corpus of approximately 43K clips with the same annotation format. On CamChoreo, supervised fine-tuning (SFT) on this corpus achieves 62.1/64.1 micro F1 with 4B/8B backbones, outperforming advanced closed-source vision language models (VLMs). To complement the primarily semantic representations of VLM visual encoders with cross-frame geometry, we introduce CamInject, which injects features from a frozen 3D foundation model into the VLM. CamInject improves over SFT but requires running the costly 3D model at inference. We instead propose CamDistill, which distills the same geometric knowledge into lightweight camera tokens during training and removes the 3D model at inference. CamDistill improves micro F1 over same-data SFT by 5.4/3.7 points on 4B/8B backbones, closely approaching CamInject. CamDistill-8B also demonstrates strong zero-shot transfer on the external camera motion understanding benchmarks CameraBench and CameraMotionVQA. Together, these resources and CamDistill enable benchmarking and improving temporally grounded, compositional camera motion understanding.",
-      "paper_updated": "2026-11-13T00:00:00Z",
-      "created_at": "2026-11-14T02:40:28Z",
-      "input_sha256": "46baee714263db640bd4268031398b6b741061683634638f5a33e4dbb724b4e6",
+      "paper_title": "CamChoreo: Understanding Compositional Camera Motion over Time",
+      "abstract": "Camera motion within a continuous shot can change over time and combine multiple movements, yet existing evaluations reduce it to clip-level labels. We study temporally grounded, compositional camera motion understanding. To our knowledge, this is the first task formulation requiring models to localize variable-length motion intervals and identify the complete set of direction-aware movements active in each interval. We introduce CamChoreo, a benchmark of 4,229 diverse single-shot clips with expert temporal annotations over 20 direction-aware labels, together with a separate training corpus of approximately 43K clips. Over half of the benchmark clips contain multiple intervals, and nearly half of the intervals contain simultaneous movements. Current vision-language models (VLMs) struggle on this task, while supervised fine-tuning (SFT) on our training corpus establishes strong baselines. To further improve recognition, we propose CamDistill, which transfers cross-frame geometric knowledge from a frozen 3D foundation model into a lightweight camera-token branch. The branch predicts per-frame camera representations from intermediate frozen visual features and aligns them with the teacher's camera tokens, removing the 3D model at inference. On CamChoreo, it improves frame-level micro F1 over same-data SFT by 5.4/3.7 points with 4B/8B backbones. It closely approaches CamInject, a direct geometric feature-injection baseline, while reducing inference latency by approximately 36%. CamDistill-8B also achieves strong zero-shot transfer to CameraBench and CameraMotionVQA. We will publicly release CamChoreo, the training corpus, and all models to support future research on temporally grounded, compositional camera motion understanding. Project page: https://ddz16.github.io/cammotion.github.io/.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "relevant",
-          "reason": "VLM용 카메라 모션 이해 벤치마크와 학습 코퍼스 신규 제안"
+          "decision": "uncertain",
+          "reason": "카메라 모션 VLM 벤치마크이나 텍스트 언어 불명확"
         }
       ]
     },
@@ -125783,6 +125771,276 @@
           "reason": "영어 포함 다국어 지리공간 추론 벤치마크 제안"
         }
       ]
+    },
+    "2608.04240": {
+      "arxiv_id": "2608.04240",
+      "paper_title": "Hallucinations on the Board: Tool-Augmented Evaluation of LLM Chess Commentary",
+      "abstract": "Superhuman game engines in domains like chess have made expert-level evaluations easily accessible, yet they communicate what is true without the natural-language explanations that make such expertise educationally useful to experts and non-experts alike. Large language models could, in principle, bridge this gap, but they frequently hallucinate due to limited domain-specific knowledge, and standard reference-based or LLM-as-a-judge frameworks cannot reliably detect these errors. In this work, we present ACT-Eval, an evaluation framework that decomposes chess commentary into atomic claims and routes them to engine-supported tools and expert-annotated gold references to assess factual correctness, conceptual coverage, and move-quality judgment. We release a benchmark of 325 position-move pairs spanning pedagogical, tournament, and critical positions, including 125 positions with expert-verified gold atoms and a five-class error taxonomy. Evaluating leading proprietary and open-weight models, we find that factual hallucinations remain pervasive in chess commentary: GPT-5.4 without tools produces incorrect sub-claims 22.0% of the time, while smaller open-weight models exceed 40%. Although tool augmentation substantially improves factual correctness and move-quality assessment, coverage of expert strategic and tactical ideas remains limited across all models. Human validation shows that ACT-Eval's factual judgments fall within the observed range of inter-human agreement, while its coverage scores correlate strongly with human assessments of strategic completeness.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "체스 해설 평가 프레임워크 및 325쌍 벤치마크 공개, 영어 해설 가능성"
+        }
+      ]
+    },
+    "2608.17979": {
+      "arxiv_id": "2608.17979",
+      "paper_title": "When Writing Style Drifts: Benchmarking Authorship Verification under Distribution Shifts in Genre, Time and the AI-Era",
+      "abstract": "Authorship verification (AV) assumes that an author's writing style remains sufficiently stable to distinguish it from that of other writers. In practice, however, this assumption is challenged by distribution shifts caused by changes in genre, time, and AI-assisted writing. Existing AV benchmarks typically study these factors in isolation and focus predominantly on English, limiting our understanding of model robustness under realistic conditions. We introduce AVShift, the first German benchmark for systematically evaluating AV under multiple distribution shifts. AVShift comprises over 150,000 text pairs spanning three genres and 21 years, enabling controlled evaluation of cross-genre, temporal, and AI-era shifts within a unified framework. We benchmark representative feature-based, embedding-based, and LLM-based approaches. Our experiments show that fine-tuned LLMs generalize best across genres and benefit substantially from stylistically diverse training data. We further demonstrate that temporal drift is one of the strongest factors affecting AV, with performance degrading significantly as the time gap between documents increases. In contrast, we find no evidence of a measurable AI-era distribution shift within AVShift. Finally, our feature analysis reveals stylistic features that remain stable across genres, while their relative importance varies depending on the specific genre transition. We release our code and information about dataset access for future research on GitHub.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "독일어 전용 저자검증 벤치마크로 한국어/영어 아님"
+        }
+      ]
+    },
+    "2608.18423": {
+      "arxiv_id": "2608.18423",
+      "paper_title": "FM-Bench: A Benchmark for Long-Horizon Management with Competing Agents",
+      "abstract": "Language model agents now execute bounded tasks reliably. Whether they can sustain effective decision-making over long horizons, where actions have cumulative consequences and the environment responds to their choices, remains largely unmeasured. FM-Bench (Football Management Benchmark) measures this. An LLM agent runs a football club for 20 in-game years through 26 tools and roughly 340 to 400 decision stops. It drafts a squad on the same budget as every rival, trades players, negotiates contracts, invests in facilities and youth, sets lineups, and answers to a board that can fire it, while a deterministic engine accumulates every year into one final score with no LLM judge or human rater. The solo track plays each of 15 frontier models against a frozen scripted world, and the Arena places the same models plus a scripted anchor in one shared 20-year world; to our knowledge, the first head-to-head evaluation at this scale. We measure six behavioral capabilities behind the score. Across three seeds, all 15 models complete every horizon while the blind scripted baselines die out in most of theirs, and claude-fable-5 tops the solo board on mean score and the Arena, where the title nonetheless rotates among ten models. Neither scale, price, nor vendor predicts the order; the order settles only late in the horizon, and the best first-play human lands only at the bottom of the model board. What separates the models is managerial behavior rather than computation. Higher-scoring models reduce slow-payoff investment near the end, keep cash invested rather than idle, and open renewals well before the deadline, while token spend predicts nothing. No model learns the market's hidden prices from hundreds of rejected bids, and self-managed memory fails in two opposite modes: an archive that only grows or a plan rewritten every season. Code is available at https://github.com/Analogy-AI/fm-bench.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "장기 의사결정 LLM 에이전트 벤치마크, 코드 공개"
+        }
+      ]
+    },
+    "2611.35819": {
+      "arxiv_id": "2611.35819",
+      "paper_title": "The LLM Proposes, the Benchmark Disposes: Centre Bias in LLM-Driven Automated Algorithm Design",
+      "abstract": "Large language models (LLMs) are increasingly used to design black-box optimisation algorithms automatically (LLM-driven automated algorithm design, LLM-AAD). Selected by scores on training benchmarks, many of which place optima at or near the search-box centre, do LLM-AAD optimisers develop a centre or origin bias? Using Kůdela's shift-ratio test and the BIAS toolbox, we screen 330 published LLM-generated algorithms from six sources, flagging 1.9% (6/312) at $D=5$ and 1.8% (5/276) at $D=10$. A controlled LLaMEA experiment then varies only the training benchmark: with unshifted functions (optima near the origin), 5/20 final algorithms are flagged at $D=10$ vs. 0/20 with randomly shifted functions (exploratory; Holm-corrected $p=0.094$). On independent test instances, centre-trained algorithms lose more performance when the optimum moves (AOCC gap: median 0.024 vs. 0.005, mean 0.092 vs. 0.005; Mann-Whitney $p=0.003$, $r=0.52$), driven by four losing 0.30-0.36. Across all 497 best-so-far algorithms, biased code reaches the top under both regimes (6/20 vs. 3/20 runs) but persists to the end more often under unshifted training (5/6 vs. 0/3). A single code edit removes the flag for all ten examined biased algorithms, uncovering unreported LLM-optimiser mechanisms including a velocity clamp equal to box half-width (landing particles on the centre) and origin-trapping bugs. For four of five centre-trained algorithms this edit causes no detectable loss on shifted instances, unlike CMA-ES initialised at the box centre. Randomly shifting training functions offers a simple safeguard.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "알고리즘 설계 편향 분석 연구, 재사용 벤치마크 아님"
+        }
+      ]
+    },
+    "2611.36927": {
+      "arxiv_id": "2611.36927",
+      "paper_title": "CodingVBench: Rethinking Video Quality Evaluation Beyond Generative Models",
+      "abstract": "Video generation benchmarks such as VBench assess visual quality and prompt adherence using metrics validated against human judgments on pixel-generated clips. Coding agents now answer the same prompts through executable scene programs. Yet action scores can reverse visible completion: a code-rendered baby wakes and stretches but scores zero, while a pixel-generated baby stays asleep but scores one. Recognition-based semantic scores can accept familiar content without verifying the requested event. We introduce CodingVBench, a benchmark for testing video evaluators across both production routes. It contains 360 matched code-rendered and MiniMax-H3 videos labeled by three annotators for task completion and visual preference, and 60 controlled pairs in which an edit to a verified scene program either removes a required behavior or only shifts the hue. Native modules often give an edited video the same score as its original, accept videos that lack the requested event, and rank aesthetics against human preference. Two eight-frame VLM judges outperform them in agreement with human completion, reaching 92.7% and 93.9% against 71.6%, and the primary judge ranks every behavioral violation below its original. Cross-route comparison therefore needs task completion, visual quality, and scoring coverage reported separately, and we will release the videos, labels, controlled pairs, and evaluation code.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 평가자 검증용 벤치마크, 영상·라벨 공개 예정"
+        }
+      ]
+    },
+    "2611.37262": {
+      "arxiv_id": "2611.37262",
+      "paper_title": "CAD-from-Code: A Programmatic Data Engine for CAD Synthesis and Deterministic Evaluation",
+      "abstract": "High-quality data for 3D computer-aided design (CAD) are difficult to scale because geometry, engineering drawings, annotations, and assembly semantics are often created separately. We introduce CAD-from-Code, a programmatic data engine that compiles shared executable recipes and random seeds into validated boundary-representation (B-Rep) parts, dimensioned drawings, structured annotations, and multi-part assemblies. This shared generative specification defines ground truth, controls geometric complexity and diversity, and enables deterministic replay and provenance tracing. Stage-wise validation checks verify geometric validity, task consistency, and assembly constraints. The framework rapidly generates feature-rich cases with higher average geometric complexity than the expert reference sample, without per-case expert design or LLM-generated reference answers. We construct benchmark covering 3D CAD reconstruction, annotation recovery, and assembly, with a deterministic offline evaluator requiring no LLM judges. Six LLM-based agents achieve overall scores of 0.293-0.727, revealing differences in model capabilities. On reconstruction tasks, synthetic and expert-designed cases yield similar overall mean scores and model performance trends. These results support low-cost, reproducible generation of CAD evaluation tasks with verifiable ground truth.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "CAD 합성 데이터 엔진 및 결정론적 평가 벤치마크"
+        }
+      ]
+    },
+    "2611.38648": {
+      "arxiv_id": "2611.38648",
+      "paper_title": "EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents",
+      "abstract": "Recent advances in LLM-based agents have enabled code-driven 3D modeling. Existing benchmarks evaluate diverse modeling tasks using geometric, structural, and visual metrics. However, they primarily focus on individual task outcomes, leaving skill acquisition from feedback, cross-task transfer, and multi-skill composition largely unexplored. We introduce \\textbf{EvoSkill3D}, a unified benchmark and recursive self-improvement framework for studying skill evolution in 3D coding agents. EvoSkill3D-Bench comprises 1,000 reconstruction tasks organized around five foundational modeling skills, including challenging multi-skill scenarios. By integrating skill-oriented task organization with ground-truth-based evaluation, it provides fine-grained geometric feedback to diagnose modeling deficiencies and guide skill refinement. Building on this design, we develop EvoSkill3D-RSI, an Actor--Evaluator--Evolver framework that enables agents to learn from experience and accumulate reusable skills across tasks. These skills are maintained in a hierarchical Library--Tree--Graph structure to support skill organization, reuse, and cross-skill interaction. To assess these capabilities, EvoSkill3D-Bench further establishes evaluation protocols for skill acquisition, cross-task transfer, and multi-skill composition. Together, EvoSkill3D provides a unified testbed for evaluating and advancing self-improving 3D coding agents.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "3D 코딩 에이전트 스킬 진화 벤치마크 1,000개 과제"
+        }
+      ]
+    },
+    "2612.00604": {
+      "arxiv_id": "2612.00604",
+      "paper_title": "Benchmarking Continual Learning in Orchestration Agents",
+      "abstract": "Enterprise LLM agents complete requests by orchestrating across services that different teams own. Many of those requests repeat a similar workflow with different inputs, so an agent that continually learns from its past requests can complete tasks faster and more reliably. Meanwhile, service owners independently change the organizational rules governing these workflows, so agents must recognize when what they learned from earlier requests no longer applies and adapt. Recent benchmarks study continual learning in LLM agents or adaptation to evolving tools, but not a distinct, practically important challenge: learning to orchestrate repeated cross-service workflows while detecting changes in the organizational policies that govern them. To study this challenge, we introduce Continual Orchestration Bench, a benchmark that tests whether an agent can learn from repeated similar requests while adapting when service policies change. Built on AutomationBench, it covers eight enterprise workflow families with 128 validated requests. We compare a memoryless agent with memory methods based on in-context learning over past requests and on external memory, alongside a privileged control that retrieves the most relevant prior success. Across models, the memory methods we evaluate close at most 30% of the gap between the memoryless agent and maximum reward. The privileged control closes more than half of that gap, showing that current models can use relevant past experience when it is supplied; what is missing is a way to select and preserve that experience from the agent's own history. Yet even the privileged control's reward falls sharply when the policies change and does not regain its pre-change level within the evaluated requests, so reusing past experience is not enough. These results motivate continual-learning methods that can retain relevant past experience while adapting to policy changes.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "오케스트레이션 에이전트 지속학습 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.00768": {
+      "arxiv_id": "2612.00768",
+      "paper_title": "DACE-Bench: Evaluating Vision-Language Models in Dentistry from Atomic Capabilities to Composite Clinical Tasks",
+      "abstract": "Vision-language models (VLMs) are increasingly applied to dental image interpretation and clinical decision-making. However, evaluating isolated capabilities does not reveal whether models can integrate them in clinical cases, while case-level evaluation alone cannot identify capability-specific weaknesses. To bridge this gap, we present DACE-Bench, a dental benchmark with two complementary tiers. The atomic tier comprises 903 cases from 12 public datasets, covering seven capability domains and 21 atomic tasks. The composite tier contains 200 cases from 158 patients across ten clinical scenarios, assessing the integration of multiple capabilities in clinical decision-making. All benchmark cases are constructed by dentists, who also provide expert responses for the human baseline. We further introduce a within-case paired protocol using clinician-annotated intermediate facts to examine how models utilize intermediate evidence. Across 17 VLMs, performance remains substantially below the human expert baseline. Atomic scores closely track corresponding composite outputs, while clinician-provided intermediate facts yield output-specific gains. Further experiments reveal persistent limitations of current VLMs in anatomical assignment and response relevance.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "치과 VLM 벤치마크, 전문 도메인도 제외 안 함"
+        }
+      ]
+    },
+    "2612.00785": {
+      "arxiv_id": "2612.00785",
+      "paper_title": "SQL2SQLBench: A Benchmark for Database Dialect Translation",
+      "abstract": "SQL dialect translation refers to converting a SQL query from one dialect to its equivalent in another dialect. Automating this process is crucial for streamlining database migrations and ensuring cross-system compatibility. Although there are many rule-based and LLM-based dialect translators, the field lacks comprehensive benchmarks to evaluate their effectiveness across diverse real-world scenarios. To address this problem, we propose SQL2SQLBench, a comprehensive benchmark for database dialect translation. First, we generate a comprehensive dataset with broad coverage in schemas, data values, and diverse dialects, grounded in real-world sources. Second, we propose Translation Point Definition Language (TPDL) to break down translation behaviors into a sequence of translation points (i.e., atomic translation of individual SQL syntactic segments across dialects). Using TPDL, we generate a comprehensive set of SQL translation pairs with fine-grained coverage of translation points, mimicking real-world queries. Third, to evaluate whether SQL dialect translators can correctly translate a source query from one dialect to a target query in another dialect, we design a progressive translation equivalence verification pipeline that combines execution-based verification with dialect-adapted formal verification. Finally, we evaluate state-of-the-art dialect translators using our open-sourced testbed and provide detailed insights.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "SQL 방언 번역 벤치마크, 코딩 평가 및 테스트베드 공개"
+        }
+      ]
+    },
+    "2612.00798": {
+      "arxiv_id": "2612.00798",
+      "paper_title": "J2KMigBench: Evaluating LLMs on Java-to-Kotlin Migration in Real-World Repositories",
+      "abstract": "Migrating Java to Kotlin requires preserving behavior and interfaces within a working repository. Existing callers, build configurations, and tests constrain translation. Java/Kotlin interoperability also allows partial and incomplete migrations to keep passing tests. A migration is incomplete if it does not replace every requested Java file with its Kotlin counterpart. We present J2KMigBench, a benchmark drawn from real migration pull requests. Each task combines the original Java, a specification grounded in the source and pull request, and an offline build environment with the developer's Kotlin withheld from the agent. From 383 candidate pull requests, environment and task checks yield 31 evaluable tasks across six repositories and 167 target files. We evaluate Gemini 3.8 Flash and GPT-6.1 Terra using OpenHands under identical task budgets. Resolution requires compilation, preservation of stable baseline tests, and conversion of every requested file. Gemini resolves 25 tasks (80.6%) and Terra 26 (83.9%), at mean model costs of USD 1.25 and USD 0.15. Six patches compile and preserve the tests while converting at most one target file. Gemini converts more files overall and is closer to the developer's Kotlin on shared targets, with mean token edit similarity of 0.57 against Terra's 0.53. Analysis of selected Kotlin constructs reveals different null-handling and accessor choices without establishing a ranking of idiomaticity. The benchmark exposes incomplete conversions and caller incompatibilities that build success or reference similarity alone would miss.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "Java-Kotlin 마이그레이션 코딩 벤치마크"
+        }
+      ]
+    },
+    "2612.00832": {
+      "arxiv_id": "2612.00832",
+      "paper_title": "From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography",
+      "abstract": "Portrait photography is ubiquitous and has become an integral part of everyday life for recording moments and expressing emotions. Professional photographers can easily determine where to stand and how to pose by analyzing the shooting subject and environment, which is difficult for ordinary people. Recent advances in Multimodal Large Language Models (MLLMs) have demonstrated their potential for photography guidance. However, the extent to which advanced MLLMs lag behind professional photographers in portrait photography remains underexplored. To address the above challenges, we first contribute PortraitBench, a comprehensive benchmark for evaluating the capabilities of MLLMs in portrait photography Understanding and Recommendation. Specifically, PortraitBench-U assesses the capability of photographer-oriented visual understanding using question answering, including pose, orientation, lateral displacement, and depth. PortraitBench-R measures the capability of shooting recommendation through hierarchical comparisons with photographer-captured portraits across different levels of shooting difficulty. Based on PortraitBench, we further propose PortraitGuide, a unified understand-then-recommend framework that delivers both concrete textual suggestions and intuitive visual reference for portrait photography. A conditional tokenization mechanism is designed to identify aesthetic issues by considering subject physique and scene geometry, based on which a multi-objective generation scheme is proposed to derive posing and positioning recommendations. PortraitBench reveals the limitations of state-of-the-art MLLMs in portrait photography. Extensive experiments and comparisons also demonstrate the superiority of the proposed PortraitGuide.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "인물사진 MLLM 이해·추천 벤치마크 PortraitBench"
+        }
+      ]
+    },
+    "2612.00853": {
+      "arxiv_id": "2612.00853",
+      "paper_title": "GROW: A Diagnostic Egocentric VideoQA Benchmark for Orchard Decision Reasoning",
+      "abstract": "Agricultural decision making requires workers to combine fine-grained visual observations with specialized cultivation knowledge. Understanding the reasoning behind such decisions is essential for developing intelligent agricultural systems, yet remains largely unexplored in real-world agricultural operations. In this work, we introduce GROW (Grounded Reasoning in Orchard Work), a diagnostic egocentric VideoQA benchmark for understanding agricultural decisions in real-world orchard operations and, to our knowledge, the first agricultural video QA dataset. Our dataset comprises three question types: Reasoning QA, Visual Evidence QA, and Agricultural Knowledge QA, enabling us to identify which aspects of agricultural decision understanding VLMs struggle with. To construct this benchmark, we collect approximately 10 hours of egocentric video covering 8 crops and 17 agricultural operations, totaling 30 crop-operation combinations together with complementary external viewpoints and expert explanations of the decisions made during fieldwork. Experiments with diverse VLMs reveal substantial gaps between agricultural knowledge and decision-level reasoning. Our diagnostic analyses further suggest that visual understanding remains an important bottleneck, highlighting the need to improve the perception of fine-grained visual evidence in real-world agricultural environments. We hope this benchmark will facilitate future research on egocentric understanding and intelligent assistance for agricultural work. The project page is available at: https://dahlian00.github.io/GROWPage/",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "과수원 egocentric VideoQA 벤치마크 GROW"
+        }
+      ]
+    },
+    "2612.00888": {
+      "arxiv_id": "2612.00888",
+      "paper_title": "ArkBench: Can Agents Discover Synergy in Combinatorial Decision Spaces?",
+      "abstract": "When LLM agents cooperate, they may overlook dependencies, make incompatible choices, or fail to maintain a shared plan. To better identify these problems and advance agent collaboration, we introduce ArkBench, which quantifies agents' synergy awareness by evaluating whether they can leverage the gains that arise from combining cards. We build a parallelizable simulator based on Arknights with a visual decoupled agent interface and use it to evaluate eight models across 112 valid episodes at difficulty 12. ArkBench evaluates advantage and spatial composition, which capture agents' synergy awareness to select and position units. We compile 446 last-battle records representing 325 hours of expert gameplay. We use a fixed subset of 403 records to estimate alliance-pair weights for the advantage composition score. Our analysis identifies the observed failure mode.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "조합적 시너지 인식 에이전트 벤치마크 ArkBench"
+        }
+      ]
+    },
+    "2612.00948": {
+      "arxiv_id": "2612.00948",
+      "paper_title": "Humans in Space: Benchmarking Dynamic Human-Grounded Spatial Reasoning",
+      "abstract": "People continually reshape the spatial meaning of a scene: walking and turning change what lies ahead, carrying changes where objects are, and a glance can single out an object to be found later. Understanding real-world scenes therefore requires dynamic human-grounded spatial reasoning: tracking how such behavior reorganizes spatial relations over time and constrains future outcomes. We introduce HiSpace (Humans in Space), a benchmark of 6,000 questions over 23.3 hours of exocentric video from eleven datasets. Its 16 tasks span person-relative relations, object manipulation, paths, gaze, and future and counterfactual outcomes, with every answer computed from 3D human and scene annotations. Across 33 model configurations, the strongest scores 60.0 on a chance-normalized scale but only 26.4 when it must locate an object singled out by an earlier relation. Controlled diagnostics locate the bottleneck in recovering human states from video rather than in reasoning over them: given annotated states as a text trace instead of the video, open models score 65 to 74 without thinking, against at most 41 from video even with thinking. They recognize which way a person faces but not how the person turns, and asking for the same object displacement in the person's frame rather than the camera's consistently lowers accuracy. Supervising these states in fine-tuning outperforms answer-only training and strengthens reliance on the video. HiSpace makes dynamic human-grounded spatial reasoning a measurable target for multimodal large language models.",
+      "paper_updated": "2026-12-02T00:00:00Z",
+      "created_at": "2026-12-04T02:45:35Z",
+      "input_sha256": "319078d2555169faa1c3509aeeecd012df67cf4201f47417f0af910b491c5c8a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "인간 중심 공간추론 멀티모달 벤치마크 HiSpace"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -128538,10 +128796,30 @@
         "2606.11105",
         "2606.15643",
         "2607.04729",
-        "2608.03882"
+        "2608.03882",
+        "2608.04240",
+        "2608.10932",
+        "2608.17979",
+        "2608.18423",
+        "2609.34455",
+        "2610.08106",
+        "2610.12596",
+        "2611.05556",
+        "2611.35819",
+        "2611.36927",
+        "2611.37262",
+        "2611.38648",
+        "2612.00604",
+        "2612.00768",
+        "2612.00785",
+        "2612.00798",
+        "2612.00832",
+        "2612.00853",
+        "2612.00888",
+        "2612.00948"
       ],
-      "calls": 7,
-      "cost_usd": 0.4994
+      "calls": 8,
+      "cost_usd": 0.5672
     }
   },
   "reaudits": [
