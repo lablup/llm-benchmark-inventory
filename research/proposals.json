@@ -84665,8 +84665,8 @@
       }
     },
     "2609.27395": {
-      "decision": "propose",
-      "reason": "소형 VLM을 위한 7축 변별형 벤치마크 PRISM-VLM을 새로 제안하는 논문. 영어 이미지·텍스트 문항 6,238개로 구성되어 en 트랙의 vision 항목으로 추가. 공식 저장소 README에 코드 Apache-2.0, 프롬프트 CC BY 4.0, 원천 벤치마크 각자 약관, 일부 원천 비상업 제한이 명시되어 있어 문서화된 값으로 기록. lm-eval은 공식 카드에 언급이 없어 미표기로 기록.",
+      "decision": "needs_evidence",
+      "reason": "Claude가 근거 부족으로 반영을 승인하지 않았습니다: 반려합니다. 첫째, recommendations.setting에 '모든 모델을 temperature 0으로 평가했다'고 적혀 있는데, 이 서술이 공식 저장소 README와 충돌합니다. 논문은 모든 호출을 temperature 0으로 실행했다고 쓰고 judge도 temperature 0이라고 하지만, README는 GPT-5·o 계열 모델과 기본 judge인 gpt-5, 그리고 모든 Anthropic 모델이 해당 모델의 기본 temperature로 실행된다고 명시합니다. 그러므로 Claude Haiku 3·4.5, GPT-5 mini·nano 등이 다른 모델과 정확히 같은 조건에서 비교되었다고 단정할 수 없습니다. 이 충돌을 설정에 반영하지 않았고, 논문이 밝힌 모델별 미응답 항목 잔여분(최대 3.7%, 모델마다 분모가 약간 다름)도 빠졌습니다. 이 점수는 논문 보고치일 뿐 동일 조건의 라이브 순위가 아니라는 단서가 필요합니다. 점수 자체는 Table 14와 Table 2가 일치하고 42개 모델이 모두 포함되어 있으며, 방향도 높을수록 좋은 것으로 맞습니다. 상위 2~4위는 순위 신뢰구간이 겹치지만 이것만으로 반려하지는 않습니다. 둘째, 권리 필드가 완전히 해소되지 않았습니다. 상업적 이용 칸은 원천 일부가 비상업 제한이라고만 쓰고, 코드·프롬프트의 상업적 이용 가능 여부는 밝히지 않습니다. README는 ScienceQA, MMStar 일부, GQA, OK-VQA, RefCOCOg, RefCOCO+가 상업적 이용을 허용하지 않으며 이 소스들에 대한 결과도 상업 목적으로 쓰지 말라고 하는데, 칸에는 일부만 예시로 들고 '등'으로 뭉뚱그렸습니다. 수정·파생과 재배포 칸은 코드와 프롬프트에 대한 허용을 벤치마크 데이터 권리처럼 읽히게 적었습니다. 그러나 README는 원천 벤치마크를 재배포하지 않고 실행 시점에 내려받게 하며, 문항별 판정·응답·리더보드도 이 저장소에서 배포하지 않는다고 합니다. 논문도 문항별 주석은 내부 검토 후 공개 예정이라고 합니다. 따라서 코드 라이선스와 데이터셋 권리가 구분되지 않았고, 배포되지 않는 항목에 대한 허용을 만들어 낸 셈입니다. 셋째, 이용 시 유의사항에 NLVR2는 저자에게 직접 이미지를 받아 직접 설정해야 하고, 설정하지 않으면 14개 벤치마크만 쓰게 되어 논문 점수와 비교할 수 없다는 제한이 빠졌습니다. 위 문제를 수정하면 다시 검토할 수 있습니다.",
       "changes": [
         {
           "track": "en",
@@ -85214,7 +85214,7 @@
           }
         ]
       },
-      "status": "awaiting_claude",
+      "status": "needs_evidence",
       "created_at": "2026-12-04T03:33:31Z",
       "extraction_model": "claude-sonnet-5-5",
       "issue_url": null,
@@ -85240,12 +85240,58 @@
           }
         ]
       },
-      "claude_pending": {
-        "source_run": "47252870308",
-        "context_sha256": "cd0e9ad28f60e4ee3c6d0c8c69f5677bd0d35091555fc19c00bc578a1923ddff"
-      },
       "proposal_sha256": "9ea9655eeb21a1a5b6951ad46d339cf8f6b6ae1952e854ec738657642311f54a",
-      "publication_policy": "complete-evidence-v1"
+      "publication_policy": "complete-evidence-v1",
+      "verification": {
+        "policy": "claude_only",
+        "approve": false,
+        "votes": [
+          {
+            "model": "claude-sonnet-5-5",
+            "approve": false,
+            "reason": "반려합니다. 첫째, recommendations.setting에 '모든 모델을 temperature 0으로 평가했다'고 적혀 있는데, 이 서술이 공식 저장소 README와 충돌합니다. 논문은 모든 호출을 temperature 0으로 실행했다고 쓰고 judge도 temperature 0이라고 하지만, README는 GPT-5·o 계열 모델과 기본 judge인 gpt-5, 그리고 모든 Anthropic 모델이 해당 모델의 기본 temperature로 실행된다고 명시합니다. 그러므로 Claude Haiku 3·4.5, GPT-5 mini·nano 등이 다른 모델과 정확히 같은 조건에서 비교되었다고 단정할 수 없습니다. 이 충돌을 설정에 반영하지 않았고, 논문이 밝힌 모델별 미응답 항목 잔여분(최대 3.7%, 모델마다 분모가 약간 다름)도 빠졌습니다. 이 점수는 논문 보고치일 뿐 동일 조건의 라이브 순위가 아니라는 단서가 필요합니다. 점수 자체는 Table 14와 Table 2가 일치하고 42개 모델이 모두 포함되어 있으며, 방향도 높을수록 좋은 것으로 맞습니다. 상위 2~4위는 순위 신뢰구간이 겹치지만 이것만으로 반려하지는 않습니다. 둘째, 권리 필드가 완전히 해소되지 않았습니다. 상업적 이용 칸은 원천 일부가 비상업 제한이라고만 쓰고, 코드·프롬프트의 상업적 이용 가능 여부는 밝히지 않습니다. README는 ScienceQA, MMStar 일부, GQA, OK-VQA, RefCOCOg, RefCOCO+가 상업적 이용을 허용하지 않으며 이 소스들에 대한 결과도 상업 목적으로 쓰지 말라고 하는데, 칸에는 일부만 예시로 들고 '등'으로 뭉뚱그렸습니다. 수정·파생과 재배포 칸은 코드와 프롬프트에 대한 허용을 벤치마크 데이터 권리처럼 읽히게 적었습니다. 그러나 README는 원천 벤치마크를 재배포하지 않고 실행 시점에 내려받게 하며, 문항별 판정·응답·리더보드도 이 저장소에서 배포하지 않는다고 합니다. 논문도 문항별 주석은 내부 검토 후 공개 예정이라고 합니다. 따라서 코드 라이선스와 데이터셋 권리가 구분되지 않았고, 배포되지 않는 항목에 대한 허용을 만들어 낸 셈입니다. 셋째, 이용 시 유의사항에 NLVR2는 저자에게 직접 이미지를 받아 직접 설정해야 하고, 설정하지 않으면 14개 벤치마크만 쓰게 되어 논문 점수와 비교할 수 없다는 제한이 빠졌습니다. 위 문제를 수정하면 다시 검토할 수 있습니다.",
+            "num_turns": 1,
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 226289,
+              "cache_read_input_tokens": 649,
+              "output_tokens": 3955,
+              "output_tokens_details": {
+                "thinking_tokens": 2819
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 226289,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 3955,
+                  "cache_read_input_tokens": 649,
+                  "cache_creation_input_tokens": 226289,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 226289
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "cost_usd": 0.9447749,
+            "auth_method": "oauth_token"
+          }
+        ],
+        "reviewed_sha256": "9ea9655eeb21a1a5b6951ad46d339cf8f6b6ae1952e854ec738657642311f54a",
+        "publication_policy": "complete-evidence-v1"
+      }
     }
   },
   "processed_comments": [],
@@ -130815,8 +130861,8 @@
         "2612.04019",
         "2612.04093"
       ],
-      "calls": 24,
-      "cost_usd": 11.0071
+      "calls": 25,
+      "cost_usd": 11.9519
     }
   },
   "reaudits": [
