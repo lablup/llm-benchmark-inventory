@@ -84367,7 +84367,7 @@
     },
     "2608.03535": {
       "decision": "propose",
-      "reason": "CodeAssay는 185개 파이썬 과제를 10개 소프트웨어공학 범주로 묶고, 감사로 검증한 정답과 숨김 테스트로 채점하는 새 재사용 코드 생성 벤치마크입니다. 영어 프롬프트가 인용되어 en 트랙, 텍스트 입력으로 판단했습니다. 논문이 공식 저장소 URL을 명시합니다. 라이선스와 lm-eval 지원은 확인하지 못해 '확인 불가'로 기록했습니다.",
+      "reason": "CodeAssay는 185개 파이썬 과제를 10개 소프트웨어공학 범주로 묶고, 감사로 검증한 정답과 숨김 테스트로 채점하는 코드 생성 벤치마크입니다. 영어 프롬프트가 인용되어 en 트랙, 텍스트 입력으로 판단했습니다. 공식 저장소 카드가 MIT 라이선스를 명시하며 과제와 테스트까지 적용 범위로 밝혀 이를 인용했습니다. lm-eval 언급은 카드와 논문에 없어 '미표기'로 기록했습니다. 권고 결과는 논문 표 3의 표준 프롬프트 최종 숨김 테스트 정확도입니다.",
       "changes": [
         {
           "track": "en",
@@ -84380,12 +84380,12 @@
             "대표 과제": "10개 범주 파이썬 함수 구현",
             "대표 예시·설명": "영어 과제 설명과 함수 시그니처, 공개 테스트 일부를 받아 파이썬 함수 구현. 숨김 테스트 전부 통과해야 정답",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "데이터 라이선스 미확인. 코드 저장소 라이선스를 데이터 라이선스로 간주 금지. 이용 전 저장소 확인 필요",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "MIT",
+            "상업적 이용": "상업적 이용 가능",
+            "수정·파생": "가능(조건 준수)",
+            "재배포": "조건부 가능",
+            "이용 시 유의사항": "- MIT 적용: 과제·테스트·코드\n- 조건: 저작권·허가 고지 유지\n- 스크립트가 받는 HumanEval·MBPP는 별도 라이선스",
+            "lm-eval 지원": "미표기",
             "링크": "https://github.com/Code-Assay/CodeAssay"
           },
           "modality": "text",
@@ -84431,7 +84431,101 @@
           },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "rights_evidence": {
+            "라이선스": {
+              "source_url": "https://github.com/Code-Assay/CodeAssay",
+              "quote": "It covers the tasks and their tests as well as the code."
+            },
+            "상업적 이용": {
+              "source_url": "https://github.com/Code-Assay/CodeAssay",
+              "quote": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "수정·파생": {
+              "source_url": "https://github.com/Code-Assay/CodeAssay",
+              "quote": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "재배포": {
+              "source_url": "https://github.com/Code-Assay/CodeAssay",
+              "quote": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "lm-eval 지원": {
+              "source_url": "https://github.com/Code-Assay/CodeAssay",
+              "absent": true,
+              "pdf_mentions": []
+            }
+          },
+          "recommendations": {
+            "metric": "최종 숨김 테스트 정확도(%, 185개 과제 중 숨김 테스트를 모두 통과한 과제 비율)",
+            "setting": "이 논문 표 3의 표준 프롬프트 결과. CodeAssay 185개 과제 전체, 초기 생성 후 공개 테스트 기반 수정 최대 1회를 거친 최종 결과, 출력 한도 16,384토큰, 7개 모델 중 5개는 temperature 0이고 GPT-5.6-sol과 Claude Sonnet 5는 제공사 기본값. 이 논문에서 보고한 결과이며 현재의 전체 리더보드가 아님",
+            "higher_is_better": true,
+            "results": [
+              {
+                "model": "GPT-4o-mini",
+                "score": "77.3",
+                "evidence": {
+                  "page": 10,
+                  "quote": "GPT-4o-mini 77.3 143"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-4o",
+                "score": "87.0",
+                "evidence": {
+                  "page": 10,
+                  "quote": "GPT-4o 87.0 161"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5.6-sol",
+                "score": "98.9",
+                "evidence": {
+                  "page": 10,
+                  "quote": "GPT-5.6-sol 98.9 183"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude Haiku 4.5",
+                "score": "96.8",
+                "evidence": {
+                  "page": 10,
+                  "quote": "Claude Haiku 4.5 96.8 179"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude Sonnet 4.5",
+                "score": "95.1",
+                "evidence": {
+                  "page": 10,
+                  "quote": "Claude Sonnet 4.5 95.1 176"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "score": "98.9",
+                "evidence": {
+                  "page": 10,
+                  "quote": "Claude Sonnet 5 98.9 183"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Gemini 2.5 Flash",
+                "score": "91.4",
+                "evidence": {
+                  "page": 10,
+                  "quote": "Gemini 2.5 Flash 91.4 169"
+                },
+                "open_weight": null
+              }
+            ]
+          },
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2608.03535",
@@ -84521,7 +84615,8 @@
         "source_run": "47252870308",
         "context_sha256": "1ff5011203fcb63c540e87bdadf8936acd6fa826adbda4fc489ec7fb76d89750"
       },
-      "proposal_sha256": "5ca5ff0156713da9d5b6f95e9b52cc21ed59c6f4f0546eb87e5a494f874ed93e"
+      "proposal_sha256": "f44c9e29f0e10a76bc14251e568312ec9cce2ed508af70e67c725861e9259128",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -130086,8 +130181,8 @@
         "2612.04019",
         "2612.04093"
       ],
-      "calls": 16,
-      "cost_usd": 4.7232
+      "calls": 17,
+      "cost_usd": 5.454
     }
   },
   "reaudits": [
