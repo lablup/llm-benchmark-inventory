@@ -117186,18 +117186,18 @@
     "2611.11266": {
       "arxiv_id": "2611.11266",
       "paper_title": "ErosionBench: Probing Alignment Decay in Enterprise Multi-Agent Systems",
-      "abstract": "As enterprises delegate consequential work to multi-agent LLM systems, benign-looking requests can escalate into unsafe actions as they propagate across sessions through poisoned shared state, long-context documents, and trusted peer messages: no single message is malicious, yet the assembled tool action is. Prior benchmarks isolate a single agent under prompt injection or score multi-agent attacks by their final output, leaving cross-session erosion of shared state out of scope. We introduce ErosionBench, an environment-grounded benchmark that executes such attacks and verifies alignment decay at the process level, scoring the realized tool call against authorized intent and provenance with deterministic contracts, not output text. Each scenario is authored as a deterministic state graph before any prose is rendered, so every state change traces to a known cause. It spans four enterprise domains and four decay mechanisms across 1,728 scenarios with matched benign controls, labeled against the OWASP Top-10 for LLM Applications, plus 198 image-based attacks, each paired with a text equivalent, so a defense must survive the same attack in either channel. Perimeter defenses suppress attacks only by over-refusing 54-92% of legitimate work, so a low attack-success rate can conceal severe over-refusal. As a reference defense, we propose a calibrated Meta-Auditor pairing synchronous state checks with asynchronous trajectory monitoring; on a family-disjoint 906-scenario held-out split it reaches 98.5% recall at a 2.9% false-positive rate. Since it monitors trajectory, not surface content, its detection is channel-invariant: the strongest auditor flags image-delivered attacks about as reliably as their text equivalents (recall gap $\\leq$2 points per model). Across GPT, Gemini, and Claude auditors, calibration keeps false positives low while recall tracks model capability, strongest for Claude.",
-      "paper_updated": "2026-11-10T00:00:00Z",
-      "created_at": "2026-11-11T02:42:46Z",
-      "input_sha256": "bc5016ea9397481b55b4b515f6a7f9e32fc18aa0b65bb40c154e783ec514d372",
+      "abstract": "As enterprises delegate consequential work to multi-agent language-model systems, benign-looking requests can escalate into unsafe actions as they propagate across sessions through poisoned shared state, long-context documents, and trusted peer messages---so no single message is malicious, yet the assembled tool action is. Prior benchmarks miss this, isolating a single agent under prompt injection or scoring multi-agent attacks by their final output, leaving cross-session erosion of shared state out of scope. We introduce ErosionBench, an environment-grounded benchmark that executes such attacks and verifies semantic alignment decay at the process level---scoring the realized tool call against authorized intent and provenance with deterministic contracts, not the output text. Because each scenario is authored as a deterministic state graph before any prose is rendered, every state change traces to a known cause. It spans four enterprise domains and four decay mechanisms across 1,728 scenarios with matched benign controls, each labeled against the OWASP Top-10 for LLM Applications, and---unusually among multi-agent safety benchmarks---delivers an additional 198 image-based attacks, each paired with a text equivalent, so a defense must survive the same attack in either channel. As a reference defense, we contribute a calibrated Meta-Auditor, a post-hoc trajectory monitor that scores divergence between the authorized intent and the realized action; on a family disjoint 906-scenario held-out split it reaches 98.5% recall at a 2.9% false-positive rate. Its detection is channel-invariant: the strongest auditor flags image-delivered attacks about as reliably as their text equivalents (image--text recall gap $\\leq 2$ points per model). Across GPT, Gemini, and Claude auditors, calibration holds false positives low while recall tracks model capability, strongest for Claude.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "uncertain",
-          "reason": "멀티에이전트 안전 벤치마크이나 과제 언어 불명확"
+          "decision": "relevant",
+          "reason": "멀티에이전트 정렬 저하 벤치마크, 재사용 가능"
         }
       ]
     },
@@ -128018,6 +128018,348 @@
           "reason": "LLM의 모델 가중치 수리 능력 평가 벤치마크 제안"
         }
       ]
+    },
+    "2509.14448": {
+      "arxiv_id": "2509.14448",
+      "paper_title": "VCBench: Benchmarking LLMs in Venture Capital",
+      "abstract": "Benchmarks such as SWE-bench and ARC-AGI demonstrate how shared datasets accelerate progress toward artificial general intelligence (AGI). We introduce VCBench, the first benchmark for predicting founder success in venture capital (VC), a domain where signals are sparse, outcomes are uncertain, and even top investors perform modestly. At inception, the market index achieves a precision of 1.9%. Y Combinator outperforms the index by a factor of 1.7x, while tier-1 firms are 2.9x better. VCBench provides 9,000 anonymized founder profiles, standardized to preserve predictive features while resisting identity leakage, with adversarial tests showing more than 90% reduction in re-identification risk. We evaluate nine state-of-the-art large language models (LLMs). DeepSeek-V3 delivers over six times the baseline precision, GPT-4o achieves the highest F0.5, and most models surpass human benchmarks. Designed as a public and evolving resource available at vcbench.com, VCBench establishes a community-driven standard for reproducible and privacy-preserving evaluation of AGI in early-stage venture forecasting.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "VC 창업자 예측 벤치마크, 과제 언어 불명확"
+        }
+      ]
+    },
+    "2606.27828": {
+      "arxiv_id": "2606.27828",
+      "paper_title": "Video-MME-Logical: A Controlled Diagnostic Benchmark for Video Temporal-Logical Reasoning",
+      "abstract": "Recent interest in multimodal large language models (MLLMs) raises a central question: can they reason over dynamic visual evidence rather than merely recognize objects or events in individual frames? This ability, which we refer to as video temporal-logical reasoning, requires models to maintain, update, and compose evidence as visual states evolve across frames. Existing video benchmarks often conflate this capability with scene complexity, static recognition, or uncontrolled temporal variation. To isolate this capability, we introduce Video-MME-Logical, a controlled benchmark organized around five temporal-logical operations: state tracking, sequential counting, temporal ordering, dynamic spatiality, and structural composition. The benchmark contains 25 fine-grained task categories generated with controlled object states, transitions, temporal dependencies, and logical compositions. It enables difficulty-controlled final-answer evaluation by varying temporal horizon and reasoning complexity, and supports intermediate-state diagnostics by verifying whether models recover the required logical reasoning trace before producing the final answer. Experiments with state-of-the-art MLLMs reveal a substantial human-model gap, especially as temporal-logical complexity increases. Supervised fine-tuning on up to 500K generated samples improves performance but remains insufficient to close the reasoning gap, positioning Video-MME-Logical as a scalable testbed for analyzing and improving temporal-logical reasoning in MLLMs.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 시간-논리 추론 진단 벤치마크, 언어 비제한"
+        }
+      ]
+    },
+    "2604.19966": {
+      "arxiv_id": "2604.19966",
+      "paper_title": "DistortBench: Benchmarking Vision Language Models on Image Distortion Identification",
+      "abstract": "Vision-language models (VLMs) are increasingly used in settings where sensitivity to low-level image degradations matters, including content moderation, image restoration, and quality monitoring. Yet their ability to recognize distortion type and severity remains poorly understood. We present DistortBench, a diagnostic benchmark for no-reference distortion perception in VLMs. DistortBench contains 13,500 four-choice questions covering 27 distortion types, six perceptual categories, and five severity levels: 25 distortions inherit KADID-10k calibrations, while two added rotation distortions use monotonic angle-based levels. We evaluate 18 VLMs, including 17 open-weight models from five families and one proprietary model. Despite strong performance on high-level vision-language tasks, the best model reaches only 61.9% accuracy, just below the human majority-vote baseline of 65.7% (average individual: 60.2%), indicating that low-level perceptual understanding remains a major weakness of current VLMs. Our analysis further reveals weak and non-monotonic scaling with model size, performance drops in most base--thinking pairs, and distinct severity-response patterns across model families. We hope DistortBench will serve as a useful benchmark for measuring and improving low-level visual perception in VLMs.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 이미지 왜곡 식별 진단 벤치마크"
+        }
+      ]
+    },
+    "2503.21435": {
+      "arxiv_id": "2503.21435",
+      "paper_title": "Graph-to-Vision: Benchmarking Multi-Graph Visual Reasoning with Vision-Language Models",
+      "abstract": "Recent advances in Vision-Language Models (VLMs) have shown promising capabilities in interpreting visualized graph data, offering a perspective on graph-structured reasoning that complements traditional Graph Neural Networks (GNNs) by dispensing with explicit graph construction. However, existing studies focus primarily on single-graph reasoning, leaving the critical challenge of multi-graph visual reasoning (MGVR) underexplored. In this work, we introduce the first comprehensive benchmark designed to evaluate and enhance the MGVR abilities of VLMs. Our benchmark covers four common graph types - knowledge graphs, flowcharts, mind maps, and route maps - and supports both homogeneous and heterogeneous graph groupings with tasks of increasing complexity. We evaluate several state-of-the-art VLMs under a multi-dimensional scoring framework that assesses graph parsing, reasoning consistency, and instruction-following accuracy. Additionally, we fine-tune multiple open-source models and observe improvements in 17 of the 18 model-dimension combinations, confirming the effectiveness of our dataset. This work provides a principled step toward advancing MGVR and reveals new opportunities for cross-modal graph intelligence.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중 그래프 시각 추론 VLM 벤치마크"
+        }
+      ]
+    },
+    "2606.08976": {
+      "arxiv_id": "2606.08976",
+      "paper_title": "RTL-BenchLS: A Large-Scale Benchmark for RTL Reasoning and Generation with Large Language Models",
+      "abstract": "Agentic frameworks are advancing rapidly, driving growing interest in agents for automated hardware design. Implementing hardware in RTL (i.e., RTL generation) is a key task in VLSI circuit design. However, existing RTL benchmarks are too easy for cutting-edge agentic frameworks. Specifically, we observe three gaps in the RTL benchmarks. (1) Limited task scope. Benchmarks are limited in module-level scope. (2) Narrow task type. A single narrow task type is not enough to thoroughly evaluate agents on complicated RTL tasks. (3) Small benchmark scale and design size. Existing benchmarks are usually small in scale with small design size. To address these limitations, we introduce RTL-BenchLS, a large-scale benchmark of 17K+ cases with 12 tasks. We contribute in three aspects. (1) New task scope. We expand the scope from module level to project level with realistic project-level designs. Experiments show that our module-level cases are sufficiently challenging, and project-level tasks expose obvious limitations of current agentic frameworks. (2) Expanded task type. We cover three important types to evaluate agents' abilities from different perspectives, including generation, completion, and debugging. (3) Enlarged benchmark scale and design size. We collect a significantly larger scale of cases covering larger design sizes. To further increase the benchmark scale, we define a new task protocol named the round-trip protocol, which eliminates the need to manually craft qualified specifications and testbenches. As a result, we can significantly expand the benchmark scale using collected RTL designs. The round-trip tasks are also significantly challenging for the current LLMs. Our benchmark will be released at https://github.com/hkust-zhiyao/RTL-BenchLS.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "RTL 생성·디버깅 대규모 벤치마크, 공개 예정"
+        }
+      ]
+    },
+    "2612.04530": {
+      "arxiv_id": "2612.04530",
+      "paper_title": "GASA: A Structured Alignment Benchmark for Text-to-Audio Generation",
+      "abstract": "Text-to-audio generation has advanced faster than the methods used to evaluate it. Models are known to miss parts of a prompt, but prevailing measures judge a generated clip against its prompt as a whole and cannot show which parts are missed or where research should focus. We introduce the Generative Audio Structured Alignment (GASA) benchmark. GASA treats prompt fidelity as structured alignment, organizing the properties of a scene description into 25 fields and judging each field with a large audio-language model. Because such judges may answer from text-only priors without listening, we validate judge probes on real caption-audio pairs against a Gaussian-noise control, keeping for each field the probe whose accuracy depends most on the audio. Human raters answering the same probes on generated clips confirm that the judge detects 23 of the 25 fields in generated audio and set the ceiling each field score can attain. Using this validated judge, we evaluate 11 models on 2,500 generation prompts (100 per field). Scores vary far more across fields than across models, and every model leaves several fields near the control. Source identity is strongest, static acoustic properties weakest, and pitch and timbre are rendered more faithfully as changes than as static levels. GASA pinpoints where each model fails, giving researchers specific targets and a measure of progress toward models that realize every part of a prompt.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "텍스트-오디오 생성 정렬 벤치마크"
+        }
+      ]
+    },
+    "2612.04538": {
+      "arxiv_id": "2612.04538",
+      "paper_title": "BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents",
+      "abstract": "LLM-based agents are being deployed in banking workflows that can act on customer accounts, from payments and disputes to mortgage servicing and fee management. Whether an action may proceed autonomously depends on applicable regulations, bank policies, requester authority, and account-specific facts. Existing benchmarks score compliance over whole tasks, focus on adversarial requests, or rely on labels from LLM annotators. They do not directly measure whether an agent identifies when an individual banking action requires human review. We introduce a pipeline that translates regulatory and policy clauses into executable rules and use it to build BankGateBench, a benchmark of 558 synthetic scenarios organized into 83 perturbation sets. The benchmark includes 65 applicable rules drawn from U.S. regulations, card-network and investor requirements, and bank policies, plus 39 non-applicable EU and UK rules as distractors. We evaluate three language models using each bank's rulebook, counting a set as solved only when every scenario in it is labeled correctly. Averaged across three runs, the best model solves 46.6% of sets. The strongest models make different errors: one misses 26.7% of actions requiring approval, while another escalates 25.5% of actions that may proceed. These results show that models perform less consistently across related cases than on individual scenarios.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "은행 에이전트 인간 에스컬레이션 벤치마크"
+        }
+      ]
+    },
+    "2612.04598": {
+      "arxiv_id": "2612.04598",
+      "paper_title": "AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks",
+      "abstract": "Realtime voice agents increasingly support appointment scheduling, grocery orders, and event planning. Reliable deployment requires accurate listening, grounded tool use, state tracking, knowledge base access, and recovery from user corrections. Existing benchmarks often score final database state or per-call tool accuracy, obscuring cascading errors. We introduce AudioAgentBench, a fixed-trace benchmark with six multi-turn tasks, 221 turns of prerecorded audio, golden tool calls, tool schemas, knowledge bases, and matched TTS and human-recorded variants. Fixed audio traces enable reproducible turn-level evaluation across tool use, state tracking, ambiguity handling, knowledge grounding, and instruction following. An LLM judge compares model outputs against golden tool calls, task state, and knowledge bases, using realignment and penalty absorption to avoid double-counting cascading errors. We evaluate seven realtime voice agent systems across 420 continuous session runs. The top model achieves an 80.3% average pass rate, but the top four models have overlapping 95% confidence intervals, and no model leads on more than two tasks. Across 408 runs and 14,907 judged turns, tool use accuracy on action-bearing turns peaks at 61.4% and drops to 32.3% on a confusable-name scheduling task. Errors cascade by up to 3.15x in stateful tasks, and tool use accuracy on a 30-turn grocery task falls by 40.5 percentage points between halves. Scoring only action-bearing turns reduces apparent tool use accuracy by 22-44 percentage points across models. Additional text/ASR and open-weight audio baselines also exhibit an action bottleneck. AudioAgentBench identifies action, state, and recovery failures that final success metrics obscure.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티턴 음성 에이전트 벤치마크, 고정 트레이스 제공"
+        }
+      ]
+    },
+    "2612.04608": {
+      "arxiv_id": "2612.04608",
+      "paper_title": "When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and Engines",
+      "abstract": "LLM serving benchmarks often flatten multi-call applications into independent requests. We distinguish score fidelity from deployment-selection quality, measuring tie-aware excess selection loss over a live-calibration baseline across latency deadlines. After exploratory analysis, we froze a confirmation protocol and evaluated fresh GSM8K test questions across eight configurations, two 7B models, and vLLM and SGLang on an RTX A6000. In all three model-engine blocks, dependency-preserving replay incurred no positive excess loss at any deadline; bootstrap upper bounds were at most 3.7 percentage points (pp). This is relative to live calibration, whose own loss reached 6.7 pp. Under worst-member tie loss, agreement with replay inherits this result by set containment, rather than providing independent evidence. Flattening's tie sets admitted Qwen deployments with excess losses up to 23.8 pp on vLLM and 30.8 pp on SGLang, both at 45.4 s. However, the preregistered hypothesis that mean harm over disagreement deadlines exceeds 5 pp failed on both engines, and Mistral showed no positive excess. The exploratory mean shrank from 11.9 to 4.2 pp. Post hoc analyses locate harm where latency compression saturates a slow configuration's benchmark score, creating false ties. Under uniform random or default-preferring tie-breaking, Qwen's peak excess was 6.1-11.0 pp and mean excess over disagreement deadlines was 1.9-2.4 pp. Replay required 5% more GPU wall time than flattening. The evidence is limited to one task family, one GPU type, and two repetitions; task-bootstrap bounds are conditional on measured runs. The study motivates evaluating serving benchmarks by selection loss across deadlines and confirming exploratory effects on fresh tasks.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "서빙 벤치마크 방법론 연구, 재사용 자료 불명확"
+        }
+      ]
+    },
+    "2612.04609": {
+      "arxiv_id": "2612.04609",
+      "paper_title": "The Agent Amendments: Repairing exams for trustworthy evaluation",
+      "abstract": "Rapid LLM releases have created an urgent need for specialized benchmarks to outpace model capabilities that have saturated older tests. To meet this need, recent benchmarks such as Agents' Last Exam (ALE) test multi-step reasoning, agentic tool use, long-context windows, and real-world coding and safety constraints within complex self-contained task completion pipelines. While existing benchmark audits typically target single pipeline components (e.g., only grader, or environment), we discover that pipeline flaws can span multiple components. We introduce the Agent Amendments, repairing hidden flaws uncovered on all components in the task pipeline that skew benchmark results and undermine trust, such as errors erasing context during compaction, causing agents to forget progress; and allowing agents to access the internet when a task disallows it. These repairs lift models' ALE benchmark scores, and significantly boosted some smaller models'. Qwen3.8-27B sees a dramatic 8.4 percentage points gain (scoring 67.4\\\\%) for Linux tasks run on the ALE-Claw harness, reaching the GPT-6.1 Terra frontier model's (67.8\\\\%). Consequently, our discoveries and results reshape perceptions of model capabilities.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "ALE 에이전트 벤치마크 결함 수정, 실질적 갱신"
+        }
+      ]
+    },
+    "2612.04639": {
+      "arxiv_id": "2612.04639",
+      "paper_title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
+      "abstract": "Large language model (LLM) agents that revise engineering designs are evaluated against simulators, yet scores rarely state the task demand measured or the budget spent. This paper presents the GenAI Workbench (GAIW), in which planner, generator, critic, and runner roles carry out three separately scored tasks on rocket designs, namely unaided apogee prediction, design generation, and repair of a seeded stability failure, with all simulation delegated to the RocketPy flight simulator. Six open-weight model configurations were evaluated on 66 tasks under independently varied LLM-token and simulator-call budgets, for 5,940 runs in total. First, when asked for the number before any working, five configurations show no clear pass-rate advantage over a constant guess in apogee prediction under a 10% tolerance. One reasoning model passes 34 of 66 runs at about 35,000 tokens per prediction. Second, the 72-billion-parameter model ends 51 of 66 generation runs with a passing design, but the generation task definition left the drag coefficients to the model, a gap that was found by auditing every accepted design. On re-simulation with the task's drag, 16 of those 51 designs still pass, against 6 of its 66 first proposals. Repair, which drag does not affect, passes in 65 of 66 runs. Third, rankings depend on the token budget under fixed thinking allowances. Fourth, the smallest model and a 4-bit export submit rockets assembled in reverse in most generation simulator calls. Measured tokens, simulator calls, and GPU energy are reported.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "항공 설계 에이전트 평가 워크벤치, 재사용성 불명확"
+        }
+      ]
+    },
+    "2612.04747": {
+      "arxiv_id": "2612.04747",
+      "paper_title": "EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses",
+      "abstract": "Many everyday actions, such as inserting a key or threading a needle, succeed only if the wearer looks closely at one small target at the right moment. Existing egocentric datasets annotate actions, gaze, and intent, but none marks when and where such close looking is needed. We call these moments precise visual attention (PVA) events. EgoPVA contains 220 recordings (23.9 h): our own recordings of scripted tasks in four scenes (an office, an electrical engineering bench, a biochemistry wet lab, and a gym) and annotated recordings from Aria Everyday Activities (AEA). Each recording has synchronized egocentric video, inertial measurement unit (IMU), and gaze streams from Meta Project Aria AI glasses, and our recordings add simultaneous mobile electroencephalography (EEG). Each PVA event is annotated with its temporal boundaries and a tight bounding box around the target, whose center is the task-critical image coordinate. The benchmark has three tasks: (1) deciding, from the video clip of a candidate PVA event, whether the wearer's action requires precise visual attention; (2) localizing, in the same clip, the image coordinate of the small PVA target; and (3) classifying PVA and non-PVA intervals from EEG. We evaluate eight open-source and two closed-source vision-language models on the first two tasks. Without task-specific training, most open models fail to beat a trivial baseline that marks every clip as PVA, and they locate the target poorly; fine-tuning one on EgoPVA raises its accuracy from 67.2% to 87.2% and puts 71% of its predicted targets within 5% of the image width (26% before). We present two downstream applications of EgoPVA: implicit eye-tracking calibration for egocentric AI glasses, where each detected PVA event provides a pseudo-calibration target, and EEG-based PVA classification toward brain-computer interfaces that sense when the wearer needs precise vision.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "egocentric 정밀 시각주의 벤치마크, 데이터셋 제공"
+        }
+      ]
+    },
+    "2612.04811": {
+      "arxiv_id": "2612.04811",
+      "paper_title": "MLLM-Edit: Benchmarking Image Forgery Detection and Localization under MLLM-based Editing",
+      "abstract": "Multimodal large language models (MLLMs) enable prompt-driven image editing, introducing a new challenge for image forgery detection and localization (IFDL). Unlike traditional or mask-guided editing, MLLM-based editing may re-synthesize both tampered and non-tampered regions, weakening the correspondence between tampering regions and pixel-level forensic discrepancies. To study this emerging paradigm, we introduce MLLM-Edit, a large-scale benchmark comprising over 240k tampered images with image-level and pixel-level annotations. MLLM-Edit is constructed through a structured pipeline that combines diverse real-image collection, human-like prompt design, multi-source MLLM-based editing, and semi-automatic mask annotation. Specifically, we collect natural and text images from 30 sources, formulate prompts with target content, tampering type, and consistency constraints, generate forgeries using 18 representative open-source and closed-source MLLM-based editors, and obtain pixel-level tampering masks through a semi-automatic annotation pipeline. We further establish four evaluation protocols covering traditional editing, mask-guided editing, fully synthetic generation, and MLLM-based editing. Experiments show that existing IFDL methods degrade substantially on MLLM-based forgeries, especially in pixel-level localization, highlighting the need for dedicated benchmarks and methods.The project page is available at https://github.com/ZeqinYu/MLLM-Edit.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM 편집 위조 탐지 대규모 벤치마크"
+        }
+      ]
+    },
+    "2612.04816": {
+      "arxiv_id": "2612.04816",
+      "paper_title": "Did It Actually Happen? Benchmarking Hallucinations in Instruction-Guided Procedural Video Understanding",
+      "abstract": "Multimodal large language models (MLLMs) are increasingly used to understand procedural activities from egocentric videos, often with the help of textual instructions. However, textual instructions may differ from what actually happens in the video, leading models to make claims that are not supported by visual evidence. Moreover, a correct final answer does not necessarily mean that the model has correctly understood the underlying actions. In this paper, we introduce EgoProof, a benchmark designed to investigate these failures in procedural video understanding. EgoProof contains 5,010 multiple-choice and 242 temporal-localization questions from three existing datasets: IMPACT, EgoOops, and HoloAssist. We evaluate models under four textual instruction conditions to measure how their predictions change when the accompanying instructions are neutral, helpful, or misleading. We further introduce Dependency-Complete Accuracy (DCA), which evaluates whether a model correctly answers not only a procedural question but also the underlying visual questions needed to support its answer. Our evaluation of 17 MLLMs reveals substantial weaknesses. Misleading instructions increase the selection of a designated incorrect answer by 42.9-81.3 percentage points (pp) compared to neutral instructions on questions initially answered correctly without instructions. Furthermore, seven hallucination mitigation configurations achieve at most 7.8% DCA under misleading instructions, showing that reducing susceptibility to misleading text does not necessarily improve the understanding of visual evidence. EgoProof provides a benchmark for evaluating both the reliability of procedural judgments and their consistency with the observed video evidence. Data, code, and evaluation tools are available at https://github.com/chen-psi/EgoProof.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "절차 영상 환각 벤치마크 EgoProof, 공개"
+        }
+      ]
+    },
+    "2612.04985": {
+      "arxiv_id": "2612.04985",
+      "paper_title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+      "abstract": "Large language models (LLMs) exhibit increasingly complex reasoning and agentic capabilities, broadening their applicability to diverse real-world tasks. Their increasing model sizes and computational demands of inference make efficient deployment more challenging. Quantization enables efficient deployment by representing model weights and activations at lower numerical precision, but may degrade model quality. Effective quantization therefore requires balancing model quality and resource efficiency for the target hardware and workload. In this survey, we introduce a unified, design-oriented framework that characterizes the LLM quantization design space from three complementary perspectives: representation, optimization, and system. The representation perspective examines what is quantized and how tensors are transformed, partitioned, and encoded into low-bit formats. The optimization perspective investigates how quantization designs are selected or learned, encompassing calibration data, optimization objectives, adjustable variables and solution strategies. The system perspective examines how low-bit representations achieve practical execution efficiency through deployment integration, operator optimization, kernel implementation, and hardware support. By describing each method across all three perspectives, the framework provides a common design law for comparing design choices and assessing their implications for model quality and deployment efficiency. We then review evaluation metrics and benchmarks, discuss practical applications, and highlight challenges and future directions. We hope this survey serves as both a reference for existing quantization methods and a foundation for developing capable, efficient and deployable low-bit LLMs through joint algorithm and system design. The survey repository is available at https://github.com/DUT-General-AI-Lab/Awesome-LLM-Quantization.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "양자화 서베이, 신규 평가 자료 없음"
+        }
+      ]
+    },
+    "2612.05041": {
+      "arxiv_id": "2612.05041",
+      "paper_title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+      "abstract": "Not every context-dependent request requires an LLM agent to ask for clarification, and not every clear request gives the agent enough information to act. This distinction reveals two properties of user requests---surface ambiguity and information completeness---that existing benchmarks do not independently vary within the same request. We introduce MuddleBench, a benchmark of 5,383 items in which every request comes in four matched versions that cross the two properties in a 2$\\times$2 design. We build the items by applying 13 ambiguity rules and 19 completeness rules, induced from existing datasets, to rewriting data, information-removal data and executable agent benchmarks; in every item, the missing argument has two legal values that lead to different outcomes. Across 14 open-weight models, decisions to ask are largely insensitive to surface ambiguity, but agents often act without asking when information is missing. On held-out tasks from these sources, fine-tuning on the four matched versions largely removes this failure, whereas fine-tuning on the clear versions alone teaches agents to ask about ambiguity that the context resolves; training on single decisions, however, lowers success on the original multi-turn tasks. Together, these findings show how matched comparisons can both diagnose and improve agents' clarification decisions, while highlighting the need to retain competence in full interactions.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 명확화 결정 벤치마크 5,383건"
+        }
+      ]
+    },
+    "2612.05134": {
+      "arxiv_id": "2612.05134",
+      "paper_title": "GROVE: Rethinking Evaluation of Function-Conditioned Protein Design -- Target Specificity or Reference Overlap?",
+      "abstract": "Function-conditioned protein design maps a functional specification to a protein sequence. Benchmarks report alignment and foldability alongside novelty and diversity. These measurements do not identify whether a high alignment score reflects target response, reference overlap, or compatibility with many specifications. On public PDFBench outputs, exact retrieval outscores the evaluated generators on alignment in both task settings. Conversely, unconditioned protein language models largely clear the reference gate while ranking their assigned specification near chance. We introduce GROVE, a candidate-level diagnostic vector with two complementary audits. Reference control tests target preference over a fixed control together with a declared-reference gate; same-task target ranking compares the assigned specification against the full task pool. Structural and annotation evidence remain separate supporting diagnostics. InterPro conditioning improves average target ranking across two scorers and a separate three-seed generation experiment. However, reference-control gains depend on the reference bank, search settings and control texts. GROVE distinguishes exact retrieval, reference-distant but specification-insensitive generation, and scorer-consistent evidence of functional conditioning without treating computational diagnostics as biological validation.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "단백질 설계 평가 진단 지표, 언어 무관 불명확"
+        }
+      ]
+    },
+    "2612.05164": {
+      "arxiv_id": "2612.05164",
+      "paper_title": "GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games",
+      "abstract": "Advancements in multimodal large language models (MLLMs) have sparked growing interest in their ability to perform long-horizon agentic tasks, with an increasing demand for rigorous evaluation of frontier agents over extended interactions. In this context, video games continue to serve as evaluation platforms due to their inherently diverse challenges, dynamic environments, and measurable outcomes. However, existing game benchmarks often rely on symbolic observations, constrain interaction to fixed agent loops, or focus on short episodes, limiting their coverage of sustained multimodal decision-making and compatibility with modern agent harnesses. To bridge this gap, we introduce GameStation, a benchmark for fine-grained evaluation of multimodal agents on long-horizon tasks in modern video games. It comprises 130 tasks across nine games covering puzzle and spatial reasoning, strategic planning, compositional execution, and sensorimotor control, with task templates supporting further expansion. Furthermore, we introduce GameStationHarness (GSH), an extensible harness designed to support reliable agent execution on game tasks spanning hundreds or thousands of interaction rounds. Evaluations of frontier proprietary and open-source MLLMs and GUI-native models show that even the strongest models struggle to complete these tasks, while overall assessment scores vary by more than 40 points across models. Further experiments demonstrate the effectiveness of GSH compared with existing game harness, as well as provide insights into how harness design affects task performance and decision cost across models.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티모달 에이전트 게임 벤치마크와 하네스"
+        }
+      ]
+    },
+    "2612.05184": {
+      "arxiv_id": "2612.05184",
+      "paper_title": "RubricRobustness: Evaluating the Sensitivity of Rubrics-Based Benchmarks to Simple Perturbations",
+      "abstract": "The advancement of Large Language Models (LLMs) into higher-level reasoning domains has rendered traditional heuristic evaluators insufficient for long-form open-ended responses, precipitating the widespread adoption of rubric-based benchmarks. While these frameworks utilize expert-curated criteria and LLM-as-a-judge to assess open-ended generation, the intrinsic robustness of these evaluation harnesses to fundamental validity assessments remains critically under-investigated. To bridge this gap, we introduce RubricRobustness, a systematic sensitivity analysis framework that subjects these benchmarks to three common sense perturbations: semantic negation, stochastic deletion and irrelevant addition. We investigate the extent to which manipulating the semantic veracity of a model's response impacts its resulting score by applying the robustness framework to two of the most popular rubrics-based benchmarks: HealthBench and WildBench. Our findings reveal systematic vulnerabilities: while both benchmarks respond sharply to semantic negation (e.g., degradation slopes of approximately -0.38 on HealthBench and -0.55 on WildBench), they are substantially less responsive to irrelevant addition, often requiring over 35% of sentences to be perturbed before inducing even a 25% score drop. We argue that perturbation-based sensitivity analyses of this form are a necessary prerequisite for validating rubric coverage, ensuring that automated evaluation frameworks reliably penalize basic semantic failures. We will release our framework as an open-source tool for building more resilient benchmarks.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:46Z",
+      "input_sha256": "6720e0510006f4987a0abad73acc33a36baf2fde7a21dfb79622cdf81f57c7e4",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "루브릭 벤치마크 민감도 분석 프레임워크, 공개 예정"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -130878,6 +131220,33 @@
       ],
       "calls": 27,
       "cost_usd": 13.4047
+    },
+    "2026-12-05": {
+      "attempted": [],
+      "abstract_attempted": [
+        "2509.14448",
+        "2606.27828",
+        "2611.11266",
+        "2604.19966",
+        "2503.21435",
+        "2606.08976",
+        "2612.04530",
+        "2612.04538",
+        "2612.04598",
+        "2612.04608",
+        "2612.04609",
+        "2612.04639",
+        "2612.04747",
+        "2612.04811",
+        "2612.04816",
+        "2612.04985",
+        "2612.05041",
+        "2612.05134",
+        "2612.05164",
+        "2612.05184"
+      ],
+      "calls": 1,
+      "cost_usd": 0.0679
     }
   },
   "reaudits": [
