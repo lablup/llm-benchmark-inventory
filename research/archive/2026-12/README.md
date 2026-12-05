@@ -2,6 +2,8 @@
 
 조사 시각의 한국 시간 기준으로 보관합니다. 재조사 결과는 새 파일에 쌓이며 기존 기록은 유지합니다.
 
+- [2612.05711 · Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs](2612.05711-abstract-20261205T113854-103ee825b5e2.md)
+- [2612.04985 · A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier](2612.04985-abstract-20261205T113846-78607dc9a1b0.md)
 - [2612.02900 · Layer duplication and redundancy in Bielik models on Polish benchmarks: 4.5B, 7B and 11B](2612.02900-abstract-20261204T114613-ef0d0ba4f176.md)
 - [2612.01856 · DEBISS-eval: Expert-Annotated Assessment of Brazilian Portuguese Debate Data for LLM Evaluation](2612.01856-abstract-20261204T114548-8c54a40dd99f.md)
 - [2612.01807 · UzBLiMP: A Benchmark of Linguistic Minimal Pairs for Uzbek in Three Alphabets](2612.01807-abstract-20261204T114548-af3f553a6bf2.md)
