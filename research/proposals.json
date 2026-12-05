@@ -128360,6 +128360,132 @@
           "reason": "루브릭 벤치마크 민감도 분석 프레임워크, 공개 예정"
         }
       ]
+    },
+    "2612.05286": {
+      "arxiv_id": "2612.05286",
+      "paper_title": "KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference",
+      "abstract": "Neural network inference can be accelerated through kernel--algorithm co-optimization. Algorithms determine what to compute, while kernel implementations determine how efficiently the computation runs. Evaluating LLM agents on this task requires specifying what they can optimize, what information they can use, and what quality their implementations must achieve. We introduce \\textbf{KACoBench}, a benchmark for evaluating kernel--algorithm co-optimization under these conditions. KACoBench comprises 203 cases at three levels: models, modules, and local operations. Each case provides a problem definition and inputs that preserve numerical and structural properties. Agents can inspect these properties to guide algorithm and kernel design. Model-level cases primarily require comparable downstream task performance, while module and local-operation cases limit numerical error relative to reference outputs. We evaluate agents powered by five frontier LLMs, obtaining overall benchmark scores ranging from $2.42$ to $5.43$. Our case studies illustrate the benefits of kernel--algorithm co-optimization. In a Stable Diffusion submission from Seed-Evolving, co-optimization achieves greater speedup than changing either the algorithm or the kernel implementation alone. Project Page: https://kacobench.github.io/",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 에이전트용 커널-알고리즘 공동최적화 벤치마크 KACoBench 제안"
+        }
+      ]
+    },
+    "2612.05711": {
+      "arxiv_id": "2612.05711",
+      "paper_title": "Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs",
+      "abstract": "Pruning feed-forward neurons yields smaller dense LLMs, but published results confound methods with models, budgets, calibration and recovery. We classify methods by neuron operation and benchmark 28 with public code, plus four controls, on six models, with authors' recipes and shared defaults. At equal feed-forward width, a least-squares refit of most selectors' kept neurons halves their mean zero-shot spread (15.1 to 7.8) and raises magnitude selection from below random to above refitted random, which still trails the best by 2.7-8.3 points on 7-8B models. For the best methods, MMLU degrades faster than zero-shot accuracy. Width pruning reduces batch-1 decode latency only with CUDA graphs.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "FFN 프루닝 방법 비교 연구, 재사용 가능한 평가 자료 도입 불명확"
+        }
+      ]
+    },
+    "2612.05855": {
+      "arxiv_id": "2612.05855",
+      "paper_title": "PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs",
+      "abstract": "Correct answers alone do not establish whether omni-modal large language models (omni-MLLMs) identify the audiovisual evidence supporting their predictions. We introduce PunctumOmni, a dataset constructed entirely with open-weight models that provides explicit supervision for temporal evidence grounding and answer prediction, together with PunctumOmni-Bench, a human-reviewed benchmark that jointly challenges both capabilities. Using the PunctumOmni dataset, we also develop PunctumOmni models through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni, improving temporal evidence grounding and joint answer--evidence performance. On PunctumOmni-Bench, our Qwen2.5-Omni-based PunctumOmni model trained with SFT followed by RL achieves 38.02% mIoU, improving temporal evidence grounding by 29.93 percentage points over the base model and surpassing Gemini-2.5-Pro and Gemini-3.5-Flash by 13.41 and 5.27 percentage points, respectively. Extensive evaluations on external benchmarks demonstrate temporal grounding transfer and gains in answer accuracy. PunctumOmni-Bench remains challenging, with the best evaluated model achieving only 38.02% mIoU.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "오디오비주얼 근거 grounding 데이터셋 및 PunctumOmni-Bench 제안"
+        }
+      ]
+    },
+    "2612.05872": {
+      "arxiv_id": "2612.05872",
+      "paper_title": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+      "abstract": "Decision models map inputs and predefined options directly to probabilities in a single pass, offering sub-second responses for time-critical clinical care. Yet existing benchmarks largely evaluate disconnected tasks on isolated text or images, obscuring whether single-pass scoring sustains calibrated probabilities across linked encounters and how visual evidence propagates to risk estimates. We introduce MedDM-Bench, linking chest radiographs and clinical records within explicit time windows across 7,515 emergency and inpatient encounters (10,021 records) and 14 finding, risk, and visit-attribute tasks. Auditing three decision models against six general and medical generative vision-language models (VLMs) yields three key insights: (1) Deployed latency and raw scale vs. calibrated discrimination: under official APIs, the leading decision model delivers $10\\times$ lower direct-query latency, highest AUROC point estimates on 6/8 radiographic findings, and lower raw Brier error on all 4/4 balanced risk cohorts, whereas the top generative VLM attains higher risk AUROC and lower Brier error after patient-grouped calibration (holding under 5% prior-odds sensitivity); (2) Reader vs. downstream dependence: modular text-mediated pipelines show that while direct image encoding leads on finding detection (7/8 point estimates), downstream model choice---largely constant scale offsets---dominates probability variance in clinical risk prediction; and (3) Fragility under missing visual content and report conflict: blank gray images trigger opposite certainty shifts between JEV-1.14 and GPT-6.1-sol, unmarked conflicting reports invert non-device finding AUROC below 0.50, and answer confidence filters review errors far more reliably than stated sufficiency.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "의료 멀티모달 의사결정 모델 평가 벤치마크 MedDM-Bench 제안"
+        }
+      ]
+    },
+    "2612.06015": {
+      "arxiv_id": "2612.06015",
+      "paper_title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+      "abstract": "Large language model (LLM) agents show strong promise for automating mechanical part development, from reading drawings and standards to computer-aided design and physics simulation. However, existing benchmarks remain fragmented, mostly testing single-turn shape generation without structural physics or relying on model-based judges. We introduce CADAgentBench, an agentic benchmark for end-to-end mechanical engineering workflows across closed-ended reconstruction and open-ended structural design optimization. Each task provides an interactive sandbox with 3D rendering and an in-loop solver, while an isolated rule-based verifier grades true-scale geometry and unseen load checks. We ground 200 public tasks in real industrial parts and published standards, perturbing dimensions to limit reliance on prior knowledge and verifying task solvability. We benchmark 11 frontier LLM agents, finding that the strongest achieves 75.0% overall and different model families lead two different tracks. Trajectory analysis further reveals that dense drawings remain hard despite 3D rendering, whereas design agents overfit in-loop checks and fail the final judge. These findings provide practical guidance for the broader research community.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "기계공학 워크플로 LLM 에이전트 벤치마크 CADAgentBench 제안"
+        }
+      ]
+    },
+    "2612.06106": {
+      "arxiv_id": "2612.06106",
+      "paper_title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
+      "abstract": "Software that relies on public-key cryptography must migrate to post-quantum cryptography (PQC). Migration requires changes to how software generates and encodes keys, which algorithms it offers to peers, and how it derives shared secrets and produces signatures. Because systems upgrade at different times, migrated software must remain compatible with peers that still use classical algorithms. We present PQCMigrate-Bench, a benchmark of 22 tasks built from real-world PQC changes in 17 open-source repositories spanning nine programming languages. The tasks include bindings to existing PQC libraries, extensions of protocols and key formats, and protocol redesigns. We evaluate GLM 5.3 Flash and GPT-6.2 Sol under a ReAct-style agentic setup, with hidden tests for grading. GLM 5.3 Flash resolved 50% of the tasks and GPT-6.2 Sol resolved 55%. Each migration task involves several components, such as key generation, key encoding, encapsulation, and protocol handshakes. For error analysis, we evaluate each component separately. GPT-6.2 Sol passed all tests for 67% of the components and GLM 5.3 Flash passed for 57%, and most of this difference lies in key encapsulation and decapsulation. We release the benchmark and agentic harness for future research.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "PQC 마이그레이션 에이전트 벤치마크 및 하네스 공개"
+        }
+      ]
+    },
+    "2612.06258": {
+      "arxiv_id": "2612.06258",
+      "paper_title": "PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers",
+      "abstract": "Instruction-following (IF) is a popular task for evaluating Large Language Models (LLMs). IF benchmarks use different constraint vocabularies (e.g. answer in under 100 words) and scorers, making their scores difficult to compare. We analyze 11 IF benchmarks to identify gaps in what they test and instantiate a shared suite of 78 constraint types from the instructions for comparison on a common scale. Reasoning directives and in-context examples are rare, while unsolvable instructions are nearly absent. To address these gaps, we introduce PLAIDEval, a benchmark of 1,450 items in five splits: Base, Reason, ICL, Agentic, and Unsolvable. A synthetic pipeline generates each instruction together with its verifiers and a hardening filter selects the final items. On the 1,300 items outside Unsolvable, the best frontier model scores .37 and the best local model scores .25 STRICT (items passing all verifiers), compared with .70-.95 on existing benchmarks, and models fail most on the gap splits. We release the benchmark and verifiers under the Apache 2.0 license at https://github.com/IBM/PLAIDEval.",
+      "paper_updated": "2026-12-04T00:00:00Z",
+      "created_at": "2026-12-05T02:38:54Z",
+      "input_sha256": "16ca051c3fa2b616085e1c56b644435918d151317045c6a53ddbad36d992cd3a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "지시 따르기 벤치마크 PLAIDEval과 검증기 공개"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -131243,10 +131369,17 @@
         "2612.05041",
         "2612.05134",
         "2612.05164",
-        "2612.05184"
+        "2612.05184",
+        "2612.05286",
+        "2612.05711",
+        "2612.05855",
+        "2612.05872",
+        "2612.06015",
+        "2612.06106",
+        "2612.06258"
       ],
-      "calls": 1,
-      "cost_usd": 0.0679
+      "calls": 2,
+      "cost_usd": 0.0964
     }
   },
   "reaudits": [
