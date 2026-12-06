@@ -756,4 +756,10 @@ window.ENGLISH_INVENTORY_COPY = {
     "task": "Solve CTF tasks in Docker environments",
     "example": "An agent reads an English instruction.md, explores a service in an isolated Docker environment, earns subtask scores, and submits the final flag."
   },
+  "visualworldbench": {
+    "axis": "Images (fine-grained visual entity knowledge)",
+    "definition": "Evaluates fine-grained visual entity knowledge. 32,541 questions in four tasks (multiple-choice recognition, grid selection, grid localization, open-ended naming). Scored by accuracy, IoU@0.5, and exact match plus LLM judge",
+    "task": "MCQ (20-option recognition)",
+    "example": "An image and 20 candidate category names are given. Choose the single correct category"
+  },
 };
