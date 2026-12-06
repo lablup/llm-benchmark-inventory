@@ -85563,7 +85563,7 @@
     },
     "2610.20083": {
       "decision": "propose",
-      "reason": "VisualWorldBench는 8개 시각 도메인과 21,291개 말단 클래스 분류 체계를 바탕으로 한 이미지 기반 벤치마크로, 4개 과제에서 총 32,541개 평가 인스턴스를 제공함. 프롬프트와 정답 범주명이 영어이므로 en 트랙, vision으로 분류함. 인벤토리에 없는 새 벤치마크이고, 논문이 데이터셋(Hugging Face)과 평가 코드(GitHub) 링크를 제시함. 라이선스, 상업적 이용, 수정·파생, 재배포, lm-eval 지원 여부는 확인되지 않아 '확인 불가'로 기록함.",
+      "reason": "VisualWorldBench는 8개 시각 도메인과 21,291개 말단 클래스 분류 체계를 바탕으로 한 이미지 기반 벤치마크로, 4개 과제에서 총 32,541개 평가 인스턴스를 제공함. 프롬프트와 정답 범주명이 영어이므로 en 트랙, vision으로 분류함. 인벤토리에 없는 새 벤치마크이며 논문이 데이터셋(Hugging Face)과 평가 코드(GitHub) 링크를 제시함. 공식 데이터 카드가 CC BY-NC 4.0을 명시하므로 이를 근거로 기록함. 이 라이선스는 원본 주석에 적용되고 이미지는 출처별 권리를 유지함. 카드에 lm-eval 언급이 없어 미표기로 기록함. 추천 결과는 논문 표 2의 Avg 점수임.",
       "changes": [
         {
           "track": "en",
@@ -85576,12 +85576,12 @@
             "대표 과제": "MCQ(20지선다 인식)",
             "대표 예시·설명": "이미지와 20개 후보 범주명 제시. 정답 범주 하나를 고르는 과제",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "라이선스와 상업적 이용 조건 미확인. 이미지 출처별 권리 확인 필요",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "CC BY-NC 4.0(주석 한정)",
+            "상업적 이용": "비상업적 이용 가능",
+            "수정·파생": "가능(조건 준수)",
+            "재배포": "조건부 가능",
+            "이용 시 유의사항": "- CC BY-NC 4.0은 주석에만 적용\n- 이미지는 출처별 저작권·라이선스·접근 조건 유지\n- Bamboo 등 구성 출처 약관 각각 별도 확인",
+            "lm-eval 지원": "미표기",
             "링크": "https://huggingface.co/datasets/orange0318/VisualWorldBench"
           },
           "modality": "vision",
@@ -85625,9 +85625,228 @@
               "quote": "VisualWorldBench: A Fine-Grained"
             }
           },
+          "rights_evidence": {
+            "라이선스": {
+              "source_url": "https://huggingface.co/datasets/orange0318/VisualWorldBench",
+              "quote": "Original benchmark annotations are licensed under"
+            },
+            "상업적 이용": {
+              "source_url": "https://huggingface.co/datasets/orange0318/VisualWorldBench",
+              "quote": "license: cc-by-nc-4.0"
+            },
+            "수정·파생": {
+              "source_url": "https://huggingface.co/datasets/orange0318/VisualWorldBench",
+              "quote": "Original benchmark annotations are licensed under"
+            },
+            "재배포": {
+              "source_url": "https://huggingface.co/datasets/orange0318/VisualWorldBench",
+              "quote": "Original benchmark annotations are licensed under"
+            },
+            "lm-eval 지원": {
+              "source_url": "https://huggingface.co/datasets/orange0318/VisualWorldBench",
+              "absent": true,
+              "pdf_mentions": []
+            }
+          },
+          "recommendations": {
+            "metric": "Avg: MCQ 정확도, Grid-Sel 평균 정확도, Grid-Loc 평균 IoU@0.5, Open-QA(EM+LLM Judge) 정확도의 산술평균, 단위 %",
+            "setting": "이 논문의 표 2에 보고된 결과이며 현재의 전체 리더보드가 아님. 동일한 VisualWorldBench 평가 세트(MCQ, Grid-Sel, Grid-Loc, Open-QA)에서 제로샷, 그리디 디코딩(temperature=0), 각 모델의 기본 입력 해상도로 평가함. VisualWorldBench-50K로 미세조정한 † 모델은 별도 학습 조건이므로 제외함.",
+            "higher_is_better": true,
+            "results": [
+              {
+                "model": "Gemini 3.1 Pro",
+                "score": "80.4",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemini 3.1 Pro 86.0 94.2 87.3 90.8 84.6 83.3 84.0 60.6 80.4"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Doubao-Seed 2.0 Pro",
+                "score": "73.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Doubao-Seed 2.0 Pro 75.1 77.9 71.6 74.8 71.4 69.7 70.6 74.5 73.8"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Mimo-V2-Omni",
+                "score": "56.0",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Mimo-V2-Omni 65.5 76.7 68.7 72.7 47.3 44.2 45.8 40.0 56.0"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5.4",
+                "score": "51.2",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-5.4 67.9 76.4 65.8 71.1 35.1 22.0 28.6 37.4 51.2"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5.2",
+                "score": "47.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-5.2 65.5 72.7 62.6 67.7 25.6 20.2 22.9 35.0 47.8"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Kimi-K2.5",
+                "score": "62.9",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Kimi-K2.5 68.6 77.7 71.5 74.6 71.4 50.8 61.1 47.2 62.9"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3.5-27B",
+                "score": "53.0",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3.5-27B 59.1 68.1 63.9 66.0 60.4 56.2 58.3 28.7 53.0"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Gemma-4-31B",
+                "score": "47.4",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemma-4-31B 60.5 65.3 55.6 60.5 46.5 36.1 41.3 27.2 47.4"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3.5-9B",
+                "score": "46.6",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3.5-9B 52.4 60.8 53.9 57.4 54.6 45.2 49.9 26.8 46.6"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3-VL-8B",
+                "score": "40.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3-VL-8B 52.0 47.7 45.3 46.5 38.7 32.5 35.6 29.1 40.8"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Gemma-4-26B-A4B",
+                "score": "36.5",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemma-4-26B-A4B 56.0 57.4 46.6 52.0 16.6 10.9 13.8 24.0 36.5"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3.5-4B",
+                "score": "36.5",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3.5-4B 44.1 49.9 33.6 41.8 43.6 37.2 40.4 19.6 36.5"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3-VL-4B",
+                "score": "33.7",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3-VL-4B 47.8 40.9 35.1 38.0 28.8 24.0 26.4 22.5 33.7"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "InternVL3.5-8B",
+                "score": "24.0",
+                "evidence": {
+                  "page": 7,
+                  "quote": "InternVL3.5-8B 35.5 44.4 31.6 38.0 16.7 7.4 12.1 10.3 24.0"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "InternVL3.5-4B",
+                "score": "20.7",
+                "evidence": {
+                  "page": 7,
+                  "quote": "InternVL3.5-4B 33.1 38.7 29.3 34.0 9.2 8.2 8.7 7.1 20.7"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              },
+              {
+                "model": "Qwen3-VL-2B",
+                "score": "20.2",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3-VL-2B 28.0 15.6 10.3 13.0 28.9 19.5 24.2 15.8 20.2"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 7,
+                  "quote": "Open-source models"
+                }
+              }
+            ]
+          },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2610.20083",
@@ -85723,7 +85942,8 @@
         "source_run": "47598936149",
         "context_sha256": "fea537dddbf05c47ea260c98f81997c366b7751c75c54fc6edc5ee9ef983eb8a"
       },
-      "proposal_sha256": "14b49201b33656853b0c4bd9e3fdac38954b838fe2c29d7887c37850953fcb64"
+      "proposal_sha256": "6d0582b6aab7e1b6cb968f3240edf60992bc9cf41696ea7bbaaa2608e267f5c5",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -131926,8 +132146,8 @@
         "2610.20083"
       ],
       "abstract_attempted": [],
-      "calls": 9,
-      "cost_usd": 7.0874
+      "calls": 10,
+      "cost_usd": 7.9633
     }
   },
   "reaudits": [
