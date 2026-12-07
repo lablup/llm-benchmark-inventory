@@ -86606,7 +86606,7 @@
     },
     "2512.20159": {
       "decision": "propose",
-      "reason": "AXIOMBench는 LLM 기반 코드 평가자(LLM-as-a-judge)를 검증하려고 새로 만든 재사용 가능한 코드 평가 벤치마크다. 1,962문항이며 사람이 보정한 0~5점 정답을 쓰고, 공식 코드 저장소 링크가 논문 각주에 있다. 과제 지시문과 평가 기준이 영어이고 텍스트 입력만 쓰므로 en 트랙 text로 분류한다. 라이선스와 하니스 지원은 확인하지 않았다.",
+      "reason": "AXIOMBench는 LLM 기반 코드 평가자(LLM-as-a-judge)를 검증하려고 새로 만든 재사용 가능한 코드 평가 벤치마크다. 1,962문항이며 사람이 보정한 0~5점 정답을 쓰고, 공식 코드 저장소 링크가 논문 각주에 있다. 과제 지시문과 평가 기준이 영어이고 텍스트 입력만 쓰므로 en 트랙 text로 분류한다. 공식 저장소 README와 논문 PDF 어디에도 라이선스 표기와 lm-eval 언급이 없어 미표기로 기록한다.",
       "changes": [
         {
           "track": "en",
@@ -86619,12 +86619,12 @@
             "대표 과제": "코드 점수 0~5 예측",
             "대표 예시·설명": "요구사항과 프로그램을 주고 수정 노력 기준 0~5점 부여. 5점은 배포 가능, 0점은 재작성 필요",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "라이선스 미확인(저장소·논문 확인 필요). 원천 BigCodeBench, LiveCodeBench, APPS, Aider-Polyglot 약관 별도 확인",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "미표기(논문·공식 저장소 확인)",
+            "상업적 이용": "라이선스 표기 없음",
+            "수정·파생": "라이선스 표기 없음",
+            "재배포": "라이선스 표기 없음",
+            "이용 시 유의사항": "라이선스 미표기(논문·공식 저장소 README 확인). 이용 전 저자 확인 필요. 원천 BigCodeBench·LiveCodeBench·APPS·Aider-Polyglot 약관 각각 별도 확인",
+            "lm-eval 지원": "미표기",
             "링크": "https://github.com/BackOnTruck/axiom-llm-judge"
           },
           "modality": "text",
@@ -86668,9 +86668,98 @@
               "quote": "AXIOMBENCH, a large-scale"
             }
           },
+          "rights_evidence": {
+            "라이선스": {
+              "source_url": "https://github.com/BackOnTruck/axiom-llm-judge",
+              "absent": true,
+              "pdf_mentions": []
+            },
+            "상업적 이용": {
+              "source_url": "https://github.com/BackOnTruck/axiom-llm-judge",
+              "absent": true,
+              "pdf_mentions": []
+            },
+            "수정·파생": {
+              "source_url": "https://github.com/BackOnTruck/axiom-llm-judge",
+              "absent": true,
+              "pdf_mentions": []
+            },
+            "재배포": {
+              "source_url": "https://github.com/BackOnTruck/axiom-llm-judge",
+              "absent": true,
+              "pdf_mentions": []
+            },
+            "lm-eval 지원": {
+              "source_url": "https://github.com/BackOnTruck/axiom-llm-judge",
+              "absent": true,
+              "pdf_mentions": []
+            }
+          },
+          "recommendations": {
+            "metric": "Spearman's ρ ×100 (rank correlation between judge scores and ground-truth 1–5 scores; dimensionless coefficient multiplied by 100)",
+            "setting": "Results reported in this paper (RQ1, Table III Part II), not a current global leaderboard. Dataset: AXIOMBENCH-Rectifiable (1,632 programs, ground-truth scores 1–5, 0-point programs excluded), full set without a separate split. Each LLM-as-a-judge metric (ICE-Score, CodeJudge, CodeVisionary) uses its original prompt templates and hyper-parameters with the paper's refinement-effort criteria substituted, run with DeepSeek-V3.1 or Gemini-2.5-Flash. CodeVisionary tool invocations are capped at 20. Only LLM-as-a-judge configurations are listed; rule-based metrics are excluded.",
+            "higher_is_better": true,
+            "results": [
+              {
+                "model": "ICE-Score (DeepSeek-V3.1)",
+                "score": "40.06",
+                "evidence": {
+                  "page": 7,
+                  "quote": "ICE-Score 40.06 33.93"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "CodeJudge (DeepSeek-V3.1)",
+                "score": "33.74",
+                "evidence": {
+                  "page": 7,
+                  "quote": "CodeJudge 33.74 29.06"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "CodeVisionary (DeepSeek-V3.1)",
+                "score": "49.17",
+                "evidence": {
+                  "page": 7,
+                  "quote": "CodeVisionary 49.17 40.24"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "ICE-Score (Gemini-2.5-Flash)",
+                "score": "40.91",
+                "evidence": {
+                  "page": 7,
+                  "quote": "ICE-Score 40.91 33.44"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "CodeJudge (Gemini-2.5-Flash)",
+                "score": "33.19",
+                "evidence": {
+                  "page": 7,
+                  "quote": "CodeJudge 33.19 28.08"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "CodeVisionary (Gemini-2.5-Flash)",
+                "score": "40.05",
+                "evidence": {
+                  "page": 7,
+                  "quote": "CodeVisionary 40.05 33.17"
+                },
+                "open_weight": null
+              }
+            ]
+          },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2512.20159",
@@ -86753,7 +86842,8 @@
         "source_run": "47736672083",
         "context_sha256": "07d90ea3f74d0c579bbeda25df93a12080d09ab20088f135fa6446fe2fd14899"
       },
-      "proposal_sha256": "f86ecffea893f6439399da48d94d0513067351e2dc09bedadc7248294e710ed1"
+      "proposal_sha256": "2f1c3ae1ea6621a61e6711e1f7d5bdf26ad895a39f7e98ca4ccbdc2436f3022a",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -132990,8 +133080,8 @@
         "2512.20159"
       ],
       "abstract_attempted": [],
-      "calls": 8,
-      "cost_usd": 6.3278
+      "calls": 9,
+      "cost_usd": 7.0986
     }
   },
   "reaudits": [
