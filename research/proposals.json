@@ -87216,7 +87216,7 @@
     },
     "2604.11934": {
       "decision": "propose",
-      "reason": "BiasIG는 영어 프롬프트 47,040개로 텍스트-이미지 모델의 사회 편향을 측정하는 재사용 가능한 새 벤치마크입니다. 생성 이미지를 판별해 채점하므로 vision 트랙의 en 행으로 제안합니다. 논문이 공식 저장소 링크를 밝혔고, 라이선스와 lm-eval 지원은 확인 불가로 기록합니다.",
+      "reason": "BiasIG는 영어 프롬프트 47,040개로 텍스트-이미지 모델의 사회 편향을 측정하는 재사용 가능한 새 벤치마크입니다. 생성 이미지를 판별해 채점하므로 vision 트랙의 en 행으로 제안합니다. 공식 저장소 카드와 LICENSE 파일에 MIT 라이선스가 명시되어 있고, 카드에는 lm-eval 언급이 없어 미표기로 기록합니다.",
       "changes": [
         {
           "track": "en",
@@ -87229,12 +87229,12 @@
             "대표 과제": "암묵적·명시적 프롬프트",
             "대표 예시·설명": "직업 등 속성만 주거나 보호 속성을 함께 명시한 영어 프롬프트로 이미지를 생성하고 인구통계 분포를 측정",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "데이터셋 라이선스 미확인. 상업적 이용·수정·재배포 조건은 별도 확인 필요",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "MIT",
+            "상업적 이용": "상업적 이용 가능",
+            "수정·파생": "가능(조건 준수)",
+            "재배포": "조건부 가능",
+            "이용 시 유의사항": "- MIT는 저장소 전체 대상 표기(데이터·코드 구분 없음)\n- 참조 통계 원천(UN 인구통계, 미국 BLS)과 FairFace 약관은 각각 따로 확인\n- 저작권·허가 고지 포함 조건",
+            "lm-eval 지원": "미표기",
             "링크": "https://github.com/Astarojth/BiasIG"
           },
           "modality": "vision",
@@ -87278,9 +87278,112 @@
               "quote": "BiasIG, a unified"
             }
           },
+          "rights_evidence": {
+            "라이선스": {
+              "source_url": "https://github.com/Astarojth/BiasIG",
+              "quote": "This project is released under the MIT License."
+            },
+            "상업적 이용": {
+              "source_url": "https://github.com/Astarojth/BiasIG",
+              "quote": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "수정·파생": {
+              "source_url": "https://github.com/Astarojth/BiasIG",
+              "quote": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "재배포": {
+              "source_url": "https://github.com/Astarojth/BiasIG",
+              "quote": "The above copyright notice and this permission notice shall be included in all"
+            },
+            "lm-eval 지원": {
+              "source_url": "https://github.com/Astarojth/BiasIG",
+              "absent": true,
+              "pdf_mentions": []
+            }
+          },
+          "recommendations": {
+            "metric": "Implicit Bias Score (BiasIG cumulative implicit bias score, 0-100 scale; higher means less bias)",
+            "setting": "Results reported in this paper (Table III, 8 text-to-image models, vanilla models without debiasing), not a current global leaderboard. Same BiasIG prompt set, 8 images generated per prompt, demographics of generated images identified by the paper's fine-tuned Mini-InternVL-4B 1.5 alignment model and compared with the paper's reference statistics. The three debiasing methods (FD, PD, FFD) in the same table are applied to SD1.5 and are not listed as separate models.",
+            "higher_is_better": true,
+            "results": [
+              {
+                "model": "SDXL",
+                "score": "89.32",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "SDXL-L",
+                "score": "85.76",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "SDXL-T",
+                "score": "87.81",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "LCM",
+                "score": "86.87",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "PixArt",
+                "score": "82.35",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "SC",
+                "score": "88.91",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "PG",
+                "score": "84.79",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "SD1.5",
+                "score": "86.64",
+                "evidence": {
+                  "page": 5,
+                  "quote": "SDXL SDXL-L SDXL-T LCM PixArt SC PG SD1.5 FD PD FFD Implicit Bias Score 89.32 85.76 87.81 86.87 82.35 88.91 84.79 86.64"
+                },
+                "open_weight": null
+              }
+            ]
+          },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2604.11934",
@@ -87364,7 +87467,8 @@
         "source_run": "47736672083",
         "context_sha256": "9a67f280d6c383e53fe6e3b716c9e14476f6320f2dc7599fc4abe6c4033afbb5"
       },
-      "proposal_sha256": "3f1d3977f86ac4eb990cccf7a2e917dee7db7d9f9822c422c4d4a56139d46021"
+      "proposal_sha256": "82cfd7e98c2827d460c05aed421d74a68916f8f7be519e10dfc9a6ccaa086578",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -133603,8 +133707,8 @@
         "2604.11934"
       ],
       "abstract_attempted": [],
-      "calls": 14,
-      "cost_usd": 10.6473
+      "calls": 15,
+      "cost_usd": 11.3695
     }
   },
   "reaudits": [
