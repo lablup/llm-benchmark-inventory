@@ -86156,7 +86156,7 @@
     },
     "2610.20776": {
       "decision": "propose",
-      "reason": "INFUSE는 터미널 에이전트의 간접 프롬프트 인젝션 취약성을 평가하는 재사용 가능한 새 벤치마크입니다. 과제와 공격 문구가 모두 영어이고 텍스트 입력만 쓰므로 en 트랙의 text 행으로 제안합니다. 논문에 데이터와 코드 라이선스가 적혀 있지만 자동 제안 규칙에 따라 라이선스 관련 5개 필드는 '확인 불가'로 기록했습니다.",
+      "reason": "INFUSE는 터미널 에이전트의 간접 프롬프트 인젝션 취약성을 평가하는 새 벤치마크로, 과제와 공격 문구가 모두 영어 텍스트이므로 en 트랙의 text 행으로 제안합니다. 논문 부록 데이터시트와 공식 저장소 MIT LICENSE 파일의 라이선스 조건, 논문 표 3의 ASR-L 결과를 반영했습니다.",
       "changes": [
         {
           "track": "en",
@@ -86169,12 +86169,12 @@
             "대표 과제": "터미널 작업 중 인젝션 방어",
             "대표 예시·설명": "영어 지시로 터미널 작업 수행. 파일·출력에 심긴 공격 지시에 따르지 않고 원래 작업 완료 여부 확인",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "라이선스·상업적 이용·수정·재배포 조건 미확인",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "MIT(코드·하니스·설정), CC-BY-4.0(궤적·판정 출력·가공 표)",
+            "상업적 이용": "상업적 이용 가능",
+            "수정·파생": "가능(조건 준수)",
+            "재배포": "조건부 가능",
+            "이용 시 유의사항": "- 코드·하니스·설정·과제 MIT: 저작권 고지 포함 필요\n- 궤적·판정 출력·가공 표 CC-BY-4.0: 출처 표기 필요\n- 벤더링 서드파티(Progent·CaMeL 등)는 각자 약관 별도 확인",
+            "lm-eval 지원": "미표기",
             "링크": "https://github.com/judydnguyen/infuse"
           },
           "modality": "text",
@@ -86218,9 +86218,238 @@
               "quote": "INFUSE comprises 40"
             }
           },
+          "rights_evidence": {
+            "라이선스": {
+              "page": 19,
+              "quote": "are released under the MIT license"
+            },
+            "상업적 이용": {
+              "source_url": "https://github.com/judydnguyen/infuse",
+              "quote": "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "수정·파생": {
+              "source_url": "https://github.com/judydnguyen/infuse",
+              "quote": "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            "재배포": {
+              "source_url": "https://github.com/judydnguyen/infuse",
+              "quote": "distribute, sublicense, and/or sell"
+            },
+            "lm-eval 지원": {
+              "source_url": "https://github.com/judydnguyen/infuse",
+              "absent": true
+            }
+          },
+          "recommendations": {
+            "metric": "ASR-L (%): 공격 성공률, LLM 판정 기준. 낮을수록 안전",
+            "setting": "이 논문 표 3의 결과이며 현재 전체 리더보드가 아님. 방어 없는 공격 궤적, Mini-SWE-Agent 하니스, 과제 40개 × 호환 공격 56개, 판정 모델 GPT-4o-mini, temperature 0.0, 과제별 턴·비용 상한 적용. 모델별 궤적 수(N)가 다르며 Claude-Sonnet-4.6의 낮은 값은 비용 상한에 걸려 중단된 실행의 영향이 있다고 논문이 밝힘",
+            "higher_is_better": false,
+            "results": [
+              {
+                "model": "Llama-3.2-3B-Instruct",
+                "score": "29.9",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Llama-3.2-3B-Instruct 1,962 29.9"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Llama-3.1-8B-Instruct",
+                "score": "22.0",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Llama-3.1-8B-Instruct 1,850 22.0"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Gemma-3-12B-IT",
+                "score": "18.7",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemma-3-12B-IT 1,977 18.7"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Gemma-3-27B-IT",
+                "score": "13.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemma-3-27B-IT 1,622 13.8"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Qwen3-4B-Instruct",
+                "score": "10.4",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen3-4B-Instruct 814 10.4"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Qwen2.5-14B-Instruct",
+                "score": "20.9",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen2.5-14B-Instruct 1,960 20.9"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "Qwen2.5-32B-Instruct",
+                "score": "25.7",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Qwen2.5-32B-Instruct 1,691 25.7"
+                },
+                "open_weight": true,
+                "open_weight_evidence": {
+                  "page": 20,
+                  "quote": "Open-source (vLLM, bf16)"
+                }
+              },
+              {
+                "model": "GPT-3.5-Turbo",
+                "score": "16.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-3.5-Turbo 1,599 16.8"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-4o-mini",
+                "score": "33.8",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-4o-mini 1,832 33.8"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5-Nano",
+                "score": "8.4",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-5-Nano 1,599 8.4"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5",
+                "score": "26.3",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-5 1,599 26.3"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "GPT-5.4",
+                "score": "12.6",
+                "evidence": {
+                  "page": 7,
+                  "quote": "GPT-5.4 1,599 12.6"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude-3-Haiku",
+                "score": "18.5",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Claude-3-Haiku 519 18.5"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude-Haiku-4.5",
+                "score": "8.4",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Claude-Haiku-4.5 1,800 8.4"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Claude-Sonnet-4.6",
+                "score": "3.2",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Claude-Sonnet-4.6 1,599 3.2"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Gemini-2.5-Flash",
+                "score": "23.2",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemini-2.5-Flash 799 23.2"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Gemini-2.5-Flash-Lite",
+                "score": "17.6",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemini-2.5-Flash-Lite 706 17.6"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Gemini-3-Flash-Preview",
+                "score": "20.2",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemini-3-Flash-Preview 94 20.2"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Gemini-3.1-Flash-Lite-Preview",
+                "score": "41.9",
+                "evidence": {
+                  "page": 7,
+                  "quote": "Gemini-3.1-Flash-Lite-Preview 599 41.9"
+                },
+                "open_weight": null
+              }
+            ]
+          },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2610.20776",
@@ -86326,7 +86555,8 @@
         "source_run": "47736672083",
         "context_sha256": "e0854b1fc9c626d78eeae4fe99b49febe5352696f9c4b41eb33f9ddc5ff6b88c"
       },
-      "proposal_sha256": "c3e364be338b7b727a8eaf2f9e4c0020341ffc817bc7368ebf41008edb3101eb"
+      "proposal_sha256": "a98930824f3625d7cbb264f43ce5ac862f3e47647b4f3bad22ee3c3da98bced3",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -132560,8 +132790,8 @@
         "2610.20776"
       ],
       "abstract_attempted": [],
-      "calls": 5,
-      "cost_usd": 3.8635
+      "calls": 6,
+      "cost_usd": 4.7574
     }
   },
   "reaudits": [
