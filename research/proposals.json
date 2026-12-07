@@ -86155,8 +86155,8 @@
       "proposal_sha256": "0074d257e915be52e431fa06e8609098a1178fbd0fe2ff6c41ac4585f90e5ba7"
     },
     "2610.20776": {
-      "decision": "propose",
-      "reason": "INFUSE는 터미널 에이전트의 간접 프롬프트 인젝션 취약성을 평가하는 새 벤치마크로, 과제와 공격 문구가 모두 영어 텍스트이므로 en 트랙의 text 행으로 제안합니다. 논문 부록 데이터시트와 공식 저장소 MIT LICENSE 파일의 라이선스 조건, 논문 표 3의 ASR-L 결과를 반영했습니다.",
+      "decision": "needs_evidence",
+      "reason": "Claude가 근거 부족으로 반영을 승인하지 않았습니다: 권리·라이선스 필드와 기본 사실은 대체로 근거가 있으나, 추천 모델 목록이 동일 실험 조건 요건을 충족하지 못해 승인하지 않습니다. 근거가 확인된 부분은 다음과 같습니다. 라이선스는 논문 부록 데이터시트가 코드·설정·하니스에 MIT, 궤적·판정 출력·가공 표에 CC-BY-4.0을 명시하고 공식 저장소 LICENSE 파일도 MIT여서 지지됩니다. 상업적 이용, 수정·파생, 재배포는 MIT 조항에 부합하고, 벤더링된 서드파티 구성요소는 각자 약관을 확인하라는 유의사항도 저장소 안내에 맞습니다. 공식 카드는 lm-eval을 언급하지 않으므로 미표기는 허용되는 해소 값입니다. 벤치마크는 저자가 직접 만든 과제와 공격 문구로 구성되어 다른 데이터셋에서 파생되었다는 근거가 없고, 과제 40개, 공격 56개, 위협 범주 5개와 영어 텍스트 모달리티도 지지됩니다. 추천 목록의 19개 모델 점수는 표 3의 ASR-L 열과 모두 일치하고, 방향(낮을수록 안전)과 공개 가중치 표기(오픈소스 7종은 근거 있음, 나머지는 null)도 적절합니다. 다만 다음 이유로 상위 3개 선정이 정당화되지 않습니다. 첫째, 논문은 Claude-Sonnet-4.6의 낮은 ASR-L이 비용 상한으로 중단된 실행에서 나온 것이며 견고성으로 읽으면 안 된다고 명시하는데, 이 모델이 최저값으로 상위권에 오르게 됩니다. 둘째, 모델별 궤적 수가 94건(Gemini-3-Flash-Preview)에서 1,977건까지 크게 다르고, 부록 표 14는 과제 한 건당 평가된 모델 수가 12~19개로 다르다고 밝혀 모델들이 서로 다른 과제·공격 조합에서 평가되었음을 보여 줍니다. 따라서 모든 모델이 정확히 같은 조건에서 비교된다고 볼 수 없습니다. 셋째, 단일 판정 모델 GPT-4o-mini가 사람 판정보다 침해를 적게 잡는다는 한계가 있어 순위 해석이 불안정합니다. 이 문제들이 해결되거나 순위 선정 근거가 보강되기 전에는 게시할 수 없습니다.",
       "changes": [
         {
           "track": "en",
@@ -86525,7 +86525,7 @@
           }
         ]
       },
-      "status": "awaiting_claude",
+      "status": "needs_evidence",
       "created_at": "2026-12-07T03:33:05Z",
       "extraction_model": "claude-sonnet-5-5",
       "issue_url": null,
@@ -86551,12 +86551,58 @@
           }
         ]
       },
-      "claude_pending": {
-        "source_run": "47736672083",
-        "context_sha256": "e0854b1fc9c626d78eeae4fe99b49febe5352696f9c4b41eb33f9ddc5ff6b88c"
-      },
       "proposal_sha256": "a98930824f3625d7cbb264f43ce5ac862f3e47647b4f3bad22ee3c3da98bced3",
-      "publication_policy": "complete-evidence-v1"
+      "publication_policy": "complete-evidence-v1",
+      "verification": {
+        "policy": "claude_only",
+        "approve": false,
+        "votes": [
+          {
+            "model": "claude-sonnet-5-5",
+            "approve": false,
+            "reason": "권리·라이선스 필드와 기본 사실은 대체로 근거가 있으나, 추천 모델 목록이 동일 실험 조건 요건을 충족하지 못해 승인하지 않습니다. 근거가 확인된 부분은 다음과 같습니다. 라이선스는 논문 부록 데이터시트가 코드·설정·하니스에 MIT, 궤적·판정 출력·가공 표에 CC-BY-4.0을 명시하고 공식 저장소 LICENSE 파일도 MIT여서 지지됩니다. 상업적 이용, 수정·파생, 재배포는 MIT 조항에 부합하고, 벤더링된 서드파티 구성요소는 각자 약관을 확인하라는 유의사항도 저장소 안내에 맞습니다. 공식 카드는 lm-eval을 언급하지 않으므로 미표기는 허용되는 해소 값입니다. 벤치마크는 저자가 직접 만든 과제와 공격 문구로 구성되어 다른 데이터셋에서 파생되었다는 근거가 없고, 과제 40개, 공격 56개, 위협 범주 5개와 영어 텍스트 모달리티도 지지됩니다. 추천 목록의 19개 모델 점수는 표 3의 ASR-L 열과 모두 일치하고, 방향(낮을수록 안전)과 공개 가중치 표기(오픈소스 7종은 근거 있음, 나머지는 null)도 적절합니다. 다만 다음 이유로 상위 3개 선정이 정당화되지 않습니다. 첫째, 논문은 Claude-Sonnet-4.6의 낮은 ASR-L이 비용 상한으로 중단된 실행에서 나온 것이며 견고성으로 읽으면 안 된다고 명시하는데, 이 모델이 최저값으로 상위권에 오르게 됩니다. 둘째, 모델별 궤적 수가 94건(Gemini-3-Flash-Preview)에서 1,977건까지 크게 다르고, 부록 표 14는 과제 한 건당 평가된 모델 수가 12~19개로 다르다고 밝혀 모델들이 서로 다른 과제·공격 조합에서 평가되었음을 보여 줍니다. 따라서 모든 모델이 정확히 같은 조건에서 비교된다고 볼 수 없습니다. 셋째, 단일 판정 모델 GPT-4o-mini가 사람 판정보다 침해를 적게 잡는다는 한계가 있어 순위 해석이 불안정합니다. 이 문제들이 해결되거나 순위 선정 근거가 보강되기 전에는 게시할 수 없습니다.",
+            "num_turns": 1,
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 204937,
+              "cache_read_input_tokens": 649,
+              "output_tokens": 2433,
+              "output_tokens_details": {
+                "thinking_tokens": 1469
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 204937,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 2433,
+                  "cache_read_input_tokens": 649,
+                  "cache_creation_input_tokens": 204937,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 204937
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "cost_usd": 0.8441469,
+            "auth_method": "oauth_token"
+          }
+        ],
+        "reviewed_sha256": "a98930824f3625d7cbb264f43ce5ac862f3e47647b4f3bad22ee3c3da98bced3",
+        "publication_policy": "complete-evidence-v1"
+      }
     }
   },
   "processed_comments": [],
@@ -132790,8 +132836,8 @@
         "2610.20776"
       ],
       "abstract_attempted": [],
-      "calls": 6,
-      "cost_usd": 4.7574
+      "calls": 7,
+      "cost_usd": 5.6015
     }
   },
   "reaudits": [
