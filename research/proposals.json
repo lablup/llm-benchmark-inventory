@@ -88107,7 +88107,7 @@
     },
     "2610.21082": {
       "decision": "propose",
-      "reason": "SciΠvot은 재사용 가능한 신규 벤치마크입니다. 사람이 교정한 연구 판단 248개 사례로 구성되며, 원래 LLM 계획과 교정 계획을 영어 Goal/Plan 형식으로 제시하고 교정안을 고르면 정답으로 채점합니다. 과제 언어는 영어이고 입력은 텍스트뿐이므로 en 트랙의 text로 분류합니다. 논문이 명시한 공식 저장소 링크가 있습니다. 라이선스와 lm-eval 지원은 확인하지 않았으므로 '확인 불가'로 기록합니다.",
+      "reason": "SciΠvot은 사람이 교정한 연구 판단 248개 사례로 구성된 재사용 가능한 신규 벤치마크입니다. 과제 언어는 영어이고 입력은 텍스트뿐이므로 en 트랙의 text로 분류합니다. 공식 저장소 카드와 LICENSE 파일에 CC-BY-4.0이 명시되어 있어 라이선스와 이용 조건은 이 근거로 기록했습니다. 카드에 lm-eval 언급이 없어 lm-eval 지원은 '미표기'로 기록했습니다. 권장 모델 결과는 논문 표 4의 medium effort 프로젝트 조건 정확도입니다.",
       "changes": [
         {
           "track": "en",
@@ -88120,12 +88120,12 @@
             "대표 과제": "두 계획 중 선택",
             "대표 예시·설명": "교정 이전의 프로젝트 기록과 영어 Goal/Plan 형식의 두 계획 제시. 더 나은 계획을 선택하는 방식",
             "예시 표기": "과제 설명",
-            "라이선스": "확인 불가",
-            "상업적 이용": "확인 불가",
-            "수정·파생": "확인 불가",
-            "재배포": "확인 불가",
-            "이용 시 유의사항": "라이선스와 재사용 조건 미확인. 프로젝트 기록 원본은 추후 저장소에서 제공 예정",
-            "lm-eval 지원": "확인 불가",
+            "라이선스": "CC-BY-4.0",
+            "상업적 이용": "상업적 이용 가능",
+            "수정·파생": "가능(조건 준수)",
+            "재배포": "조건부 가능",
+            "이용 시 유의사항": "- CC BY 4.0: 출처 표기 필요\n- 프로젝트 기록은 Hugging Face 별도 배포(약관 동의 필요)",
+            "lm-eval 지원": "미표기",
             "링크": "https://github.com/AutoResearch-Factory/SciPIvot"
           },
           "modality": "text",
@@ -88169,9 +88169,91 @@
               "quote": "SciΠvot, a 248-case"
             }
           },
+          "rights_evidence": {
+            "라이선스": {
+              "source_url": "https://github.com/AutoResearch-Factory/SciPIvot",
+              "quote": "Creative Commons Attribution 4.0 International"
+            },
+            "상업적 이용": {
+              "source_url": "https://github.com/AutoResearch-Factory/SciPIvot",
+              "quote": "worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license"
+            },
+            "수정·파생": {
+              "source_url": "https://github.com/AutoResearch-Factory/SciPIvot",
+              "quote": "produce, reproduce, and Share Adapted Material"
+            },
+            "재배포": {
+              "source_url": "https://github.com/AutoResearch-Factory/SciPIvot",
+              "quote": "reproduce and Share the Licensed Material, in whole or in part"
+            },
+            "lm-eval 지원": {
+              "source_url": "https://github.com/AutoResearch-Factory/SciPIvot",
+              "absent": true,
+              "pdf_mentions": [
+                {
+                  "page": 10,
+                  "quote": "released under an open license that permits research and training use",
+                  "about": "벤치마크 사례 데이터를 연구·학습 용도를 허용하는 오픈 라이선스로 공개한다는 데이터 공개 안내문"
+                }
+              ]
+            }
+          },
+          "recommendations": {
+            "metric": "Accuracy (%) on the 248 cases, averaged over both option orders (higher is better)",
+            "setting": "Results reported in this paper (Table 4, Project column), not a current global leaderboard. Same 248 cases with the project record available, medium reasoning effort, both option orders, one prompt, single experiment table; human baseline row excluded because it is not a model.",
+            "higher_is_better": true,
+            "results": [
+              {
+                "model": "Astra",
+                "score": "59.5",
+                "evidence": {
+                  "page": 8,
+                  "quote": "Astra 59.5"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Opus",
+                "score": "38.9",
+                "evidence": {
+                  "page": 8,
+                  "quote": "Opus 38.9"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Sol",
+                "score": "35.1",
+                "evidence": {
+                  "page": 8,
+                  "quote": "Sol 35.1"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Grok",
+                "score": "33.1",
+                "evidence": {
+                  "page": 8,
+                  "quote": "Grok 33.1"
+                },
+                "open_weight": null
+              },
+              {
+                "model": "Terra",
+                "score": "29.2",
+                "evidence": {
+                  "page": 8,
+                  "quote": "Terra 29.2"
+                },
+                "open_weight": null
+              }
+            ]
+          },
           "english_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
           "before": null,
-          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "recommendations_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         }
       ],
       "arxiv_id": "2610.21082",
@@ -88272,7 +88354,8 @@
         "source_run": "47971966169",
         "context_sha256": "a22b1278cbe57d9cb048c189938257cc16062dec95e914a39f0eb1887cfde6b7"
       },
-      "proposal_sha256": "6faec3308400bacc2340207ea638e939e6180c4435e1f7b97857db0fc249ed65"
+      "proposal_sha256": "851bbe57f8170d25d31146dce6798b7ddc4ce206c13f85dde48d2e194bb50d60",
+      "publication_policy": "complete-evidence-v1"
     }
   },
   "processed_comments": [],
@@ -134968,8 +135051,8 @@
         "2612.07818",
         "2612.07830"
       ],
-      "calls": 11,
-      "cost_usd": 6.8439
+      "calls": 12,
+      "cost_usd": 7.6988
     }
   },
   "reaudits": [
