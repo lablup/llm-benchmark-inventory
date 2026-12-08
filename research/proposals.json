@@ -98575,22 +98575,18 @@
     "2605.23215": {
       "arxiv_id": "2605.23215",
       "paper_title": "FastKernels: Benchmarking GPU Kernel Generation in Production",
-      "abstract": "LLM-based agents for GPU kernel generation are advancing rapidly, but the benchmarks they optimize against evaluate kernels in isolation, with synthetic inputs and weak baselines, rewarding sandbox speedups that break or vanish in real inference systems. We introduce FastKernels, a benchmark of 384 tasks drawn from 47 representative architectures across 8 categories, whose kernels suffice to reimplement 94.6% (472/499) of HuggingFace Transformers architectures with outputs matching the native implementations. Each task mirrors the interface of the corresponding production module and is scored against the kernels production frameworks ship, and tasks form a compositional hierarchy, from primitives to full models, in which higher-level modules import lower-level ones. Candidates are scored at the kernel level and end to end inside the models they come from, on the production execution path, and MacroEval aggregates calibrated correctness, coverage, and speedup into a leaderboard. Seeding it with five representative agents (6,900 agent-hours), we find that kernel-level speedups of $1.6$-$6.6\\times$ shrink to at most $1.25\\times$ end to end, only 20% of winning kernel sets run correctly as-is, and kernel-level scores mis-rank agents: Claude Code matches or beats KDA at every level in isolation, yet KDA scores $3\\times$ higher end to end. Code is available at https://github.com/Snowflake-AI-Research/fastkernels.",
-      "paper_updated": "2026-10-05T00:00:00Z",
-      "created_at": "2026-10-19T13:47:38Z",
-      "input_sha256": "b53d224eef4006cdb36af204797a3c8a28cf3f9006a6688884746da3549c06e8",
-      "version": 4,
+      "abstract": "LLM-based agents for GPU kernel generation are advancing rapidly, but the benchmarks they optimize against evaluate kernels in isolation, with synthetic inputs and weak baselines, rewarding sandbox speedups that break or vanish in real inference systems. We introduce FastKernels, a benchmark of 384 tasks drawn from 47 representative architectures across 8 categories, whose kernels suffice to reimplement 94.6% (472/499) of HuggingFace Transformers architectures with outputs matching the native implementations. Each task mirrors the interface of the corresponding production module and is scored against the kernels production frameworks ship, and tasks form a compositional hierarchy, from primitives to full models, in which higher-level modules import lower-level ones. Candidates are scored at the kernel level and end to end inside the models they come from, on the production execution path, and MacroEval ranks them by end-to-end speedup, counting a model that does not run correctly as zero. Seeding it with five representative agents 6,900 agent-hours, we find that kernel-level speedups of $1.6$--$6.6\\times$ shrink to at most $1.25\\times$ end to end, only 20% of winning kernel sets run correctly as-is, and kernel-level scores mis-rank agents: Claude Code matches or beats KDA at every level in isolation, yet KDA scores $2\\times$ higher end to end.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "GPU 커널 생성 평가 벤치마크로 평가에 부합"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "GPU 커널 생성 실전 벤치마크 신규 제안"
+          "reason": "GPU 커널 생성 에이전트 평가 벤치마크 신규 제안"
         }
       ]
     },
@@ -111493,10 +111489,10 @@
     "2503.00128": {
       "arxiv_id": "2503.00128",
       "paper_title": "AnnoCaseLaw: Legal Annotation Benchmark of Civil Negligence",
-      "abstract": "Language models offer a way to scale costly, labour-intensive expert annotation, but their ability to reproduce expert judgements remains uncertain. This is particularly challenging in law, where annotators must distinguish the reasoning supporting judicial decisions from other legally relevant discussion. We present AnnoCaseLaw as a densely annotated benchmark comprising $471$ U.S. civil-negligence court opinions with more than $12,000$ expert highlights across five annotation categories. We evaluate proprietary frontier, open-weight, legal-specialised, and decision models on their ability to reproduce these annotations. Models perform better on Facts and Outcome than on Application of Law to Facts, Procedural History, and Relevant Precedents. On Application of Law to Facts, proprietary frontier models achieve the strongest balance of reasoning coverage and precision, while the open-weight model Gemma 4 achieves comparable Macro-F1 to proprietary frontier models at a fraction of the estimated inference cost. Our findings highlight the importance of evaluating annotation coverage and cost alongside aggregate scores when assessing the feasibility of automated legal annotation.",
-      "paper_updated": "2026-10-22T00:00:00Z",
-      "created_at": "2026-10-23T02:51:40Z",
-      "input_sha256": "2d2dcbf8988c19826b86f44c74b2955c5d4f869811be98d5f49d314cb1a0ec3f",
+      "abstract": "Language models offer a way to scale costly, labour-intensive expert annotation, but their ability to reproduce expert judgments remains uncertain. This is particularly challenging in law, where annotators must distinguish the reasoning supporting judicial decisions from other legally relevant discussion. We present AnnoCaseLaw as a densely annotated benchmark comprising 471 U.S. civil-negligence court opinions with more than 12,000 expert highlights across five annotation categories. We evaluate proprietary frontier, open-weight, legal-specialised, and decision models on their ability to reproduce these annotations. Models perform better on Facts and Outcome than on Application of Law to Facts, Procedural History, and Relevant Precedents. On Application of Law to Facts, proprietary frontier models achieve the strongest balance of reasoning coverage and precision, while the open-weight model Gemma 4 achieves comparable Macro-F1 to proprietary frontier models at a fraction of the estimated inference cost. Our findings highlight the importance of evaluating annotation coverage and cost alongside aggregate scores when assessing the feasibility of automated legal annotation.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -111504,7 +111500,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "미국 판례 영어 법률 주석 벤치마크 도입"
+          "reason": "미국 판례 법률 주석 벤치마크, LLM 평가"
         }
       ]
     },
@@ -115381,18 +115377,18 @@
     "2610.41118": {
       "arxiv_id": "2610.41118",
       "paper_title": "CompoSET: A Controlled Single-Edit Benchmark for Vision-Language Compositionality",
-      "abstract": "Vision-language compositionality is the ability to identify which properties, relations, quantities, and states bind to which entities in both an image and a caption, and to match those bindings across modalities. Existing benchmarks evaluate this ability through image-text matching: a model ranks candidate image-caption match similarities and succeeds when the correct match comes on top. In such datasets, paired images differ by more than a single binding: scene, layout, and content all differ, with 97% of pixels changing on average. Such pairs do not isolate compositionality: results are confounded by global image differences. We introduce Compositional Single-EdiT (CompoSET), a benchmark dataset in which each base image-caption pair has an edited counterpart, or foil, that preserves the scene but differs by a single controlled edit, such as color, count, spatial relation, or object state. Base and foil images preserve naturalistic scene complexity yet are visually near-identical: only 8% of pixels change on average. Our dataset has many foils per base scene (~22) in order to separate scene difficulty from edit difficulty, a distinction one-foil-per-base benchmarks cannot make. CompoSET contains 1,776 instances across 80 naturalistic scenes, spanning 16 edit types in 4 semantic categories, with captions at 3 verbosity levels. We test 22 dual-encoder VLMs and find that all models perform at or below chance level on CompoSET, despite scoring well on prior benchmarks. This suggests that apparent progress under prior image-text matching protocols may be an artifact arising from confounds in benchmark design, and that compositional understanding in dual-encoder VLMs is far from solved. CompoSET addresses the confounds and offers a better controlled benchmark to measure future progress.",
-      "paper_updated": "2026-11-02T00:00:00Z",
-      "created_at": "2026-11-03T02:38:43Z",
-      "input_sha256": "d8dd87a3ca15792fcc3dbc4982af6b81c42ee537b81ee38e65a4168328efa1d7",
+      "abstract": "A vision-language representation is compositional when it encodes not only which objects and properties are present in an image or a caption, but also which properties belong to which objects. Existing benchmarks test compositionality by image-text matching, but they do not isolate it: their paired images come from different scenes (98% of pixels change on average), change several attributes at once, or cover a single edit type. We introduce CompoSET, a benchmark built as a controlled experiment: each hard negative changes a single element of a photorealistic synthetic multi-object scene (8% of pixels on average). Its 1,776 instances cover 80 scenes, with 22 hard negatives per scene on average, 16 edit types (e.g., color, count, spatial relation), and captions at three levels of verbosity. All 26 image-text encoders we test score at or below Group chance (16.7%) on the bidirectional matching test. We complement this test with three analyses. Within-scene retrieval shows that every encoder retrieves the edited image from its caption above chance. A two-way ANOVA of each match shows that in 91% of instances one image or one caption wins both comparisons, yet once these image and caption effects are removed, the correct pairing still scores higher than the swapped one in 76% of instances (chance 50%). A linear mixed model attributes 9.9 times more of the variation in difficulty to edit type than to scene. With many hard negatives per scene, CompoSET supports within-scene retrieval and separates edit from scene difficulty, analyses that prior benchmarks, with at most 7 hard negatives per base, cannot run at this scale. CompoSET provides a controlled protocol for measuring compositionality and points to reducing image and caption effects as a route to improving it.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "relevant",
-          "reason": "비전-언어 구성성 평가용 통제된 벤치마크 제안"
+          "decision": "uncertain",
+          "reason": "비전-언어 인코더 벤치마크, 캡션 언어와 LLM 해당 여부 불명확"
         }
       ]
     },
@@ -125604,11 +125600,11 @@
     },
     "2611.31082": {
       "arxiv_id": "2611.31082",
-      "paper_title": "ChiProgramBench: Can LLM Agents Rebuild Efficient Circuits from Pin-Level Experiments?",
-      "abstract": "Understanding and rebuilding a system that can be run but not fully inspected is a core engineering skill. One designs experiments, forms hypotheses about how the system works, tests and revises them, and finally builds a replacement. To evaluate this capability of LLM agents in the hardware domain, we present ChiProgramBench, a benchmark of 18 tasks derived from open-source processors, accelerators, codecs, transforms, interconnects, and control circuits. Agents drive inputs, observe outputs, and submit a gate-level netlist for the replacement core using a public standard-cell library. The black-box setting identifies clocks and resets, specifies the ports, capacity, and timing of any fixed SRAM outside the core, and lists the remaining pins by width and direction under anonymous names. The function-guided setting also states the circuit's purpose and each pin's role. Hidden test cases compare the submitted netlist's outputs with the reference cycle by cycle. Power, delay, and area earn credit relative to the reference only when every case passes. Across 648 trials of 6 LLM agent configurations, successful agents recover algorithms and numerical conventions, yet only 15.7% of trials in each setting pass every case. The mean functional score, the cycle-weighted share of passed cases, is 28.3% in the black-box setting and 31.8% with function guidance. Of the 102 fully passing designs, only 11 improve on the reference's combined power, area, and delay, demonstrating that behavioral recovery and efficient implementation remain distinct challenges in hardware.",
-      "paper_updated": "2026-12-03T00:00:00Z",
-      "created_at": "2026-12-04T02:43:52Z",
-      "input_sha256": "cbc3594b567948641770760e122ae6c6e92f87d55ffc8c43d19a8635f6484cd6",
+      "paper_title": "ChiProgramBench: Can LLM Agents Rebuild Black-Box Circuits from Pin-Level Experiments?",
+      "abstract": "Understanding and rebuilding a system that can be run but not fully inspected is a core engineering skill. One designs experiments, forms hypotheses about how the system works, tests and revises them, and finally builds a replacement. To evaluate this capability in LLM agents, we present ChiProgramBench, a benchmark of 18 tasks derived from open-source processors, accelerators, codecs, transforms, interconnects, and control circuits. Agents are given black-box access to a reference circuit, allowing them to drive its inputs and observe its outputs without seeing its internal implementation. They are also provided with open-source EDA tools and must submit a gate-level netlist for the replacement core mapped to a public standard-cell library. We evaluate each task under two settings that differ in what the instructions reveal about the circuit and its pins. Both settings identify clocks and resets and document any fixed SRAM interfaces. In Anonymous Pins, agents see only generic names, widths, and directions for the remaining pins. Annotated Pins additionally describes the circuit's purpose and each pin's role. Hidden test cases compare the submitted netlist's outputs with the reference cycle by cycle. Power, delay, and area earn credit relative to the reference only when every case passes. Across 648 trials of six LLM agent configurations, successful agents recover algorithms and numerical conventions. The mean functional score, the cycle-weighted share of passed cases, is 28.3% with Anonymous Pins and 31.8% with Annotated Pins. Yet in each setting, exactly 51 of 324 trials (15.7%) pass every hidden case. Of these 102 fully passing designs, only 11 achieve a lower power-area-delay product than their respective references, demonstrating that reproducing a circuit's behavior and implementing it efficiently remain distinct challenges.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -125616,7 +125612,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "하드웨어 회로 재구성 에이전트 벤치마크 ChiProgramBench 제안"
+          "reason": "LLM 에이전트용 회로 재구성 벤치마크 신규 제안"
         }
       ]
     },
@@ -127639,10 +127635,10 @@
     "2611.37176": {
       "arxiv_id": "2611.37176",
       "paper_title": "Lost in Translation, Found in Other Benchmarks: Cross-Task Transfer for Natural Language Inference",
-      "abstract": "Natural language inference (NLI) is widely used to evaluate language understanding, yet evaluation in many mid- and low-resource languages still relies on benchmarks translated from English. Although translation enables cross-lingual comparison, it may fail to reflect the native linguistic and cultural nuances. We propose an alternative: construct NLI benchmarks by repurposing existing annotated tasks in the target language, rather than translating English NLI examples. Our pipeline synthesizes premise-hypothesis pairs from native task annotations, generates rule-based contradictions filtered by an LLM, and selects neutral pairs using semantic similarity. Applying this approach to five existing Hebrew datasets, we introduce HENTAILMENT, a native Hebrew NLI benchmark comprising 161K training and development pairs and 12.6K test pairs. We use it to examine transfer between native and translated NLI data in both directions. Fine-tuning on HENTAILMENT improves performance on translated HebNLI across three of the five source datasets. Conversely, fine-tuning on translated NLI improves performance on HENTAILMENT for weaker LLMs, but degrades performance for the strongest models, with losses concentrated on neutral examples. This asymmetric transfer shows that translated and native NLI data are not reliable substitutes for one another. Our approach reuses existing task annotations and is designed to generalize beyond Hebrew, offering a practical path toward native-language NLI benchmarks without translating English evaluation suites.",
-      "paper_updated": "2026-11-30T00:00:00Z",
-      "created_at": "2026-12-04T02:44:40Z",
-      "input_sha256": "c2c1be7a6ba450802827ae0e3f7c5309bbe0af88e4854ff9c8d202857cb94cfb",
+      "abstract": "Natural Language Inference (NLI) is a widely accepted probe of language understanding; however, many lower-resource languages rely on translated English NLI data that lack native linguistic and cultural nuances. To bridge this resource gap, we propose an inverse approach: instead of translating NLI tasks from English to the desired language, we translate tasks in the desired language to NLI. To operationalize this, we design a repurposing pipeline combining premise-hypothesis synthesis, contradiction generation, and neutral selection. Using Hebrew as a case study, we introduce HEntailment, the first native Hebrew NLI benchmark of 173K premise-hypothesis pairs, built from five native datasets. Human validation yields inter-annotator agreement of kappa = 0.763. Against the labels generated by our construction procedure, the two annotators achieve macro-F1 scores of 0.822 and 0.890, respectively. Two foundation LLMs prompted zero-shot reach 0.874 and 0.740 macro-F1 on the whole test set. We further use this resource to examine the transfer between translated English NLI datasets and repurposed data. Our experiments show that models fine-tuned on translated NLI show positive transfer to HEntailment for weaker LLMs, but degrade performance for the strongest models. Fine-tuning on HEntailment performs inconsistently on translated NLI datasets across models. Our findings show that translated and native NLI data are not reliable substitutes for one another. Our approach is language agnostic, reuses existing resources, and is designed to generalize beyond Hebrew, offering a practical path toward native-language NLI benchmarks without translation.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "excluded",
@@ -127650,7 +127646,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "irrelevant",
-          "reason": "히브리어 전용 NLI 벤치마크로 한국어/영어 과제 아님"
+          "reason": "히브리어 전용 NLI 벤치마크"
         }
       ]
     },
@@ -129619,18 +129615,18 @@
     "2612.02100": {
       "arxiv_id": "2612.02100",
       "paper_title": "UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing",
-      "abstract": "Robotic truck unloading and depalletizing lack a common benchmark: perception is scored on photo datasets, and manufacturers report pick rates on private sites. We introduce UnloadBench, to our knowledge the first benchmark in which complete systems for these tasks, from perception to motion, unload mixed loads in closed loop. A system drives a replaceable robot through frozen physics scenes using sensor streams, proprioception and the shipment manifest, without ground truth. Only simulator-verified outcomes enter the score. A benchmark-side ledger counts delivered, disturbed and damaged items and checks the system's own claims. An episode is void if the robot or its load penetrates the carrier, the conveyor or the robot itself by more than 5 mm or if the robot would tip over; a carton it presses in by more than 5 mm or beyond 2.5 kN counts as damaged. The 1,000 test scenes cover containers, trailers, box trucks and pallets in four difficulty tiers. Their loads are generated from site photos and delivery records of a commercial unloader's deployments, rendered photorealistically, and compared with 1,125 of its reviewed picks and 704 picks by human workers. We evaluate a privileged oracle, a perception-only reference stack, a vision-language-model (VLM) picker, two end-to-end policies ($π_{0.5}$ and ACT) and our dual world model, which ranks candidate picks by their predicted outcomes and effects on the rest of the load. Under the same pick executor the oracle reaches an UnloadBench Score (UBS) of 68 on trucks and 89 on pallets; the perception-based systems fall far behind on trucks, where the wall hides the load (ours 39, the reference stack 3), and less on pallets seen from above (74 and 50), and the end-to-end policies deliver almost nothing. Scores of single picks compress these gaps, which the whole job reveals.",
-      "paper_updated": "2026-12-02T00:00:00Z",
-      "created_at": "2026-12-04T02:45:48Z",
-      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "abstract": "Robotic truck unloading and depalletizing lack a common benchmark: perception is scored on photo datasets, and manufacturers report pick rates on private sites. We introduce UnloadBench, to our knowledge the first benchmark in which complete systems for these tasks, from perception to motion, unload mixed loads in closed loop. A system drives a replaceable robot through frozen physics scenes using sensor streams, proprioception and the shipment manifest, without ground truth. Only simulator-verified outcomes enter the score. A benchmark-side ledger counts delivered, disturbed and damaged items and checks the system's own claims. An episode is void if the robot or its load penetrates the carrier, the conveyor or the robot itself by more than 5 mm or if the robot would tip over; a carton it presses in by more than 5 mm or beyond 2.5 kN counts as damaged. The 1,000 test scenes cover containers, trailers, box trucks and pallets in four difficulty tiers. Their loads are generated from site photos and delivery records of a commercial unloader's deployments, rendered photorealistically, and compared with 1,125 of its reviewed picks and 9,387 picks by human workers. We evaluate a privileged oracle, a perception-only reference stack, a vision-language-model (VLM) picker, two end-to-end policies ($π_{0.5}$ and ACT) and our dual world model, which ranks candidate picks by their predicted outcomes and effects on the rest of the load. Under the same pick executor the oracle reaches an UnloadBench Score (UBS) of 68 on trucks and 89 on pallets; the perception-based systems fall far behind on trucks, where the wall hides the load (ours 39, the reference stack 3), and less on pallets seen from above (74 and 50), and the end-to-end policies deliver almost nothing. Scores of single picks compress these gaps, which the whole job reveals.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
       "version": "claude-v1",
       "policy": "claude_only",
-      "status": "passed",
+      "status": "excluded",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "uncertain",
-          "reason": "로봇 하역 벤치마크, 언어모델 평가 관련성 불명확"
+          "decision": "irrelevant",
+          "reason": "로봇 하역 벤치마크, 언어모델 평가 중심 아님"
         }
       ]
     },
@@ -130711,6 +130707,258 @@
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
           "reason": "지시 따르기 벤치마크 PLAIDEval과 검증기 공개"
+        }
+      ]
+    },
+    "2602.23614": {
+      "arxiv_id": "2602.23614",
+      "paper_title": "When Does Multimodal Learning Help in Healthcare? A Benchmark on EHR and Chest X-Ray Fusion",
+      "abstract": "Machine learning holds promise for advancing clinical decision support, yet it remains unclear when multimodal learning truly helps in practice, particularly under modality missingness and fairness constraints. We conduct a systematic benchmark of multimodal fusion between Electronic Health Records (EHR) and chest X-rays (CXR) on standardized cohorts from MIMIC-IV and MIMIC-CXR, aiming to answer four fundamental questions: when multimodal fusion improves clinical prediction, how different fusion strategies compare, how robust existing methods are to missing modalities, and whether multimodal models achieve algorithmic fairness. Our study reveals several key insights. Multimodal fusion improves performance when modalities are complete, with gains concentrating in diseases that require complementary information from both EHR and CXR. While cross-modal learning mechanisms capture clinically meaningful dependencies beyond simple concatenation, the rich temporal structure of EHR introduces strong modality imbalance that architectural complexity alone cannot overcome. Under realistic missingness, multimodal benefits rapidly degrade unless models are explicitly designed to handle incomplete inputs. To support reproducible and extensible evaluation, we further release a flexible benchmarking toolkit that enables plug-and-play integration of new models and datasets. Together, this work provides actionable guidance on when multimodal learning helps, when it fails, and why, laying the foundation for developing clinically deployable multimodal systems that are both effective and reliable. The open-source toolkit can be found at https://github.com/jakeykj/CareBench.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "EHR-CXR 융합 모델 벤치마크, 언어모델 평가 아님"
+        }
+      ]
+    },
+    "2605.30794": {
+      "arxiv_id": "2605.30794",
+      "paper_title": "MechVQA: Benchmarking and Enhancing Multimodal LLMs on Comprehensive Mechanical Drawing Understanding",
+      "abstract": "Multimodal Large Language Models (MLLMs) have demonstrated significant achievements in general visual question answering (VQA) tasks. However, they remain brittle on mechanical engineering drawings, where high annotation density and weak domain knowledge, compounded by unreliable spatial relation reasoning under strict projection rules and geometric constraints, make decisive cues easy to miss and frequently lead to wrong answers. To bridge this gap, we introduce the first comprehensive mechanical drawing understanding dataset, MechVQA, created through a semi-automated construction and quality-control pipeline. MechVQA contains 3.3k high-density pictures with 21K question-answer pairs, spanning 10 different fine-grained tasks across three capability levels: Recognition, Reasoning, and Judging, providing a testbed to evaluate and improve MLLM understanding on real-world mechanical drawings. On top of MechVQA, we then develop the MechVL model through a multi-stage training paradigm, building a strong domain-specialized baseline. Extensive experimental results demonstrate that MechVL outperforms the strongest closed-source baseline by 7.57 percentage points on the MechVQA total score, significantly enhancing mechanical drawing understanding ability and providing a reusable foundation for deploying MLLMs in mechanical design and inspection scenarios.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "기계도면 MLLM 데이터셋이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.06351": {
+      "arxiv_id": "2612.06351",
+      "paper_title": "TRACE: Benchmarking Agentic Causal Estimation from Text under Covariate and Posterior Shift",
+      "abstract": "Average treatment effect (ATE) estimation is central to causal inference, but extending it to settings with open-ended text covariates is not straightforward. An estimator must connect information in individual narratives to a target-population effect, even when source and target populations differ in their covariates and causal mechanisms. Large language models (LLMs) can interpret text and perform mathematical reasoning, but those abilities alone do not ensure reliable effect estimates. To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. Generic LLM agents, including direct estimation and planning-based approaches, are unreliable on this benchmark, while structured statistical estimators remain competitive. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change. TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation. TRACE-NN is an LLM-free, factor-augmented neural realization of the same framework. Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs. We finally prove that the proposed TRACE is doubly robust, which will give consistent estimation of ATE as long as either the propensity or outcome model is consistently estimated.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "텍스트 기반 인과추정 LLM 에이전트 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06446": {
+      "arxiv_id": "2612.06446",
+      "paper_title": "Scaling Parallel Spiking Language Models on WikiText-2: Benchmarking StateLeaky and Two Higher-Order Extensions",
+      "abstract": "Spiking neural networks (SNNs) promise sparse, event-driven computation, but training them on language has been limited by sequential backpropagation through time. StateLeaky, a reset-free leaky integrate-and-fire layer that trains as a parallel convolution, removes this bottleneck. We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. A grid of 109 runs covers three model sizes (1.9M to 17.5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget. At the small scale, StateLeaky trails the GRU by 49 test perplexity points and the Transformer by about 2 points at context 512, but it degrades by 7% from context 128 to 2048 while the Transformer degrades by 50%. Neither extension improved on StateLeaky. The dual-state readout was the best second-order design, and zero-frequency initialization restored StateLeaky-level quality for the complex model. Estimated energy per token is 13% to 18% below the Transformer, mostly because the sequence mixer is cheaper, not because of spike sparsity. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "스파이킹 LM 모델 비교, 재사용 평가자료 없음"
+        }
+      ]
+    },
+    "2612.06498": {
+      "arxiv_id": "2612.06498",
+      "paper_title": "Beyond Translation: Testing When Culturally Adapted Bias and Toxicity Benchmarks Remain Comparable",
+      "abstract": "Bias and toxicity benchmarks are often adapted to new languages and cultures, and researchers compare scores from the original and adapted benchmarks. Such comparisons assume that both versions measure comparably, yet this assumption is rarely tested. To examine this assumption, we introduce the Adaptation Validity Protocol (AVP), a behavioral screening test based on differential item functioning (DIF). We apply AVP to 32 original-adaptation comparisons of BBQ, RTP-LX, and HolisticBias with 84 LLMs. Comparability cannot be taken for granted: we detect DIF in 63.1% of tested BBQ units and 78.6% of tested HolisticBias units, while almost half of the matched RTP-LX pairs (47.1%) show too little variation in model responses to be tested. The overall detection patterns remain largely stable across our robustness checks, and we detect DIF even in pairs that passed our human audit. A careful adaptation therefore does not guarantee that models respond to both versions in the same way. AVP makes this comparability testable and shows which conclusions depend on pairs whose comparability is in doubt, without requiring the causes of the differences to be known.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "BBQ 등 적응판 비교 검증 프로토콜, 새 벤치마크 여부 불명확"
+        }
+      ]
+    },
+    "2612.06516": {
+      "arxiv_id": "2612.06516",
+      "paper_title": "PriVisE-Bench: Benchmarking Human-Grounded Contextual Privacy Reasoning of Vision Language Models over Whole-Scene Images",
+      "abstract": "Vision Language Models (VLMs) are increasingly used to assess scene privacy to inform downstream privacy-sensitive decisions. The privacy of a scene is a human judgment dependent on the context, and different rationales for sensitivity may call for different interventions. When VLMs inform such decisions, misalignment with human expectations can produce unexpected privacy outcomes. Yet, our understanding of how VLMs judge scene privacy remains limited, as no benchmark directly evaluates whether VLMs' whole-scene privacy judgments align with humans. To that end, we introduce PriVisE-Bench, a benchmark that combines whole-scene images with an evaluation protocol for privacy label prediction, prompt robustness, and alignment with human-grounded reasoning. This protocol uses two prompt types: Prompt G tests unguided privacy label prediction, while Prompt T tests label and reasoning alignment via a human-grounded taxonomy. We evaluate 14 VLMs under zero-shot and few-shot prompting. Our results show that VLMs struggle with contextual privacy label predictions under zero-shot Prompt G (Balanced Accuracy (BA): 0.637, Macro F1: 0.299). Few-shot examples and taxonomy guidance significantly improve performance: few-shot Prompt G achieves BA of 0.861 and Macro F1 of 0.624, while zero-shot Prompt T achieves BA of 0.730 and Macro F1 of 0.431. However, these gains do not translate to reasoning alignment. Under few-shot Prompt T, 32.9% of predictions identify the correct privacy label, but diverge from the human-grounded rationale. This privacy-reasoning gap can make VLMs' privacy judgments appear correct while addressing the wrong human concern (e.g., blurring people in a workplace while exposed confidential documents are the real concern). Our work identifies a critical gap in human-AI alignment for privacy reasoning and provides a benchmark for addressing this challenge.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 장면 프라이버시 추론 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06538": {
+      "arxiv_id": "2612.06538",
+      "paper_title": "TrajPhysBench: Simulation-Grounded, Trajectory-Level Evaluation of Physical Realism in Video Generation",
+      "abstract": "Video generators render scenes that look real, but whether their motion obeys physics is hard to measure: human studies are slow and categorical, and multimodal-LLM critics miss most of the glitches viewers catch. TrajPhysBench authors every test case in a physics simulator first and renders it into a prompt afterwards, so that even a text-only request comes with the trajectory its objects should follow and the family of trajectories its wording leaves open. Our metric, TPA (Trajectory-Physics Alignment), recovers the moving object's trajectory with dense point tracking and camera compensation, registers it to the simulated references with a similarity transform at a frozen time rate, so that a wrong gravitational constant cannot be explained away by retiming, and reports path-geometry, law-constant, kinematic, and event-timing sub-scores together with a flag, an onset, and a failure type. This first version validates the instrument, under a protocol frozen before any generated video was scored. On held-out templates, the detection rule flags 5 of 950 lawful completions; on 798 rendered clips with known trajectories the median tracking error is below 1% of the motion extent, with one specific failure, the second body of a collision; and for simulator-injected violations of known type and size, TPA reaches an ROC-AUC of 1.00 from exact trajectories and 0.75 from trajectories recovered from video, where the frozen thresholds flag 75% of violated but also 33% of faithful clips. Perception, not the definition of the metric, is the current limit, and we report where it fails. The benchmark has 133 scenarios in 8 families with 399 prompts and 20 counterfactual scenarios. Results for video generators are in progress and are not part of this version.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 생성 물리 현실성 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06609": {
+      "arxiv_id": "2612.06609",
+      "paper_title": "SURGENT: A Benchmark for Tool-Using Agents on Cataract Surgical Videos",
+      "abstract": "Surgeons improve by reviewing recorded operations, and the questions they ask there can rarely be answered from a single frame: Did the capsulorhexis stay controlled? When did the complication begin? How long did each step take? Answering them means searching a long procedure for a brief moment, inspecting and measuring what happens there, and judging it against how the operation should unfold. Tool-using agents are built for exactly this kind of active investigation, yet no benchmark tests whether they can carry it out on surgical video. We introduce SURGENT, a benchmark for tool-using agents on surgical video, developed with surgeons and built on cataract surgery, one of the most common operations worldwide. SURGENT contains 1,905 tasks that probe situation awareness, surgical technique, intraoperative events, and temporal reasoning. Every task comes with a clinician-verified, executable trajectory over 20 diverse tools for temporal search, perception, spatial localization, measurement, and knowledge retrieval, totalling 9,198 verified steps. We evaluate agents in three complementary modes: predicting each next step from a verified history, solving each task end to end with live tool outputs, and auditing whether their reasoning is grounded in evidence and consistent with the surgical workflow. Benchmarking 17 general, medical, and proprietary vision-language models, we find that the strongest agents answer fewer than half of the questions (46.0%) and open- weight agents at most 31.4%. When given oracle clinician- verified evidence, open-weight agents gain up to 48 points, indicating that finding the evidence, rather than reasoning over it, is the main bottleneck. Code and data are available at https://github.com/Tajamul21/SURGENT",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "수술 영상 도구사용 에이전트 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06726": {
+      "arxiv_id": "2612.06726",
+      "paper_title": "AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights",
+      "abstract": "Single demonstrations show that an LLM agent can repair a language model by editing its weights, but not how often this works or how far a result can be trusted. We introduce AWE-bench, a benchmark in which an editor LLM edits Qwen3.5-0.8B through a sandboxed Python kernel and a forward-pass tool, without gradients. A run succeeds only if its edit closes at least three quarters of the gap to a reference edit, passes the task's preservation gates, and breaks no rule, as judged by an LLM panel (a panel's label, not a person's). Twelve editors made 69 runs on three tasks, and success is rare: 10 runs close three quarters of the gap, 4 also pass every numeric gate, and 1 passes the strict audit. All numeric successes come from 3 editors, claude-opus-5-5, claude-sonnet-5-5 and gpt-5.6-terra, and the only pre-registered comparison that holds is claude-sonnet-5-5 over claude-haiku-5-5, which it beats in every run. One ambiguous rule decides which successes count: 3 of the 4 lenient successes predict the effect of their edits on stored activations inside the sandbox, which the strict reading forbids and the lenient reading allows. Success also rarely repeats: over three sessions, 48% of editor-task cells contain a session that closes a quarter of the gap, only 6% do in all three, and 0 of 33 meet every numeric gate every time. A fiveeditor pilot on the model's own reasoning-loop failure (its full grid was stopped) has 2 numeric successes, none passing the strict audit. Code, tasks, protocol and per-run records: https://github.com/chi2liu/awe-bench.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 에이전트 가중치 편집 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06827": {
+      "arxiv_id": "2612.06827",
+      "paper_title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
+      "abstract": "Large language model agents rely on external memory to sustain tasks across interactions. Changing a source record, however, may leave information in summaries, plans, or task outputs, creating a tension between memory control and task continuity. We present an experimental framework and a 600-scenario benchmark covering three history types and four operations: deletion, invalidation, supersession, and isolation. It includes 1,900 normal tasks and 4,550 independent diagnostic queries. We measure behavioral violations, task completion, and joint success, comparing four memory-management approaches on two models and Record Control with Full History across model families and parameter scales on a shared, stratified subset. We also examine maintenance of summaries, plans, and task outputs. Letta achieves the lowest overall behavioral violation rate on both main models, reducing violations relative to Full History by 2.1 percentage points on Qwen3.8-27B and 0.3 on Gemma 4 31B IT, while task completion rises by 1.9 points on Qwen but falls by 16.8 on Gemma. Record Control achieves the highest joint success on Qwen, exceeding Full History by 10.5 points; Full History performs best on Gemma. On Gemma, maintaining derived objects alongside source-record control improves joint success over Record Control by 3.1 and 10.9 points in the main-benchmark and cross-model-subset ablation samples, respectively. Disabling summary maintenance reduces joint success by 5.9 and 13.2 points relative to full maintenance in these samples. These findings show that memory control depends on both source-record changes and the information agents carry forward into subsequent tasks.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 에이전트 메모리 제어 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06918": {
+      "arxiv_id": "2612.06918",
+      "paper_title": "FrontierDrugBench: Benchmarking Intrinsic LLM Capabilities Across Drug Discovery and Development",
+      "abstract": "General-purpose large language models (LLMs) are beginning to predict biological outcomes directly from sequences and experimental context, yet whether these intrinsic capabilities extend across end-to-end drug discovery and development remains unclear. We introduce FrontierDrugBench, an expert-designed benchmark of 1,154 tasks across five domains from disease biology to clinical research, grounded in experimental measurements, structural references and clinical annotations. We evaluate 12 frontier LLMs without retrieval, code execution or specialist prediction tools. Leading models outperform the evaluated specialist pipelines on selected ADMET, pharmacokinetic and binding-site tasks. On pharmacokinetic tasks, the highest-scoring LLM achieves a normalized score of 52.4, compared with 43.9 for the strongest specialized model. However, LLMs remain far behind specialized models in challenging tasks like protein structure prediction, potency ranking and quantitative in vivo prediction. Notably, newer LLMs score approximately 8% higher on average than those released six months earlier, reflecting greater emphasis on biomedical data during training. FrontierDrugBench provides a common framework for tracking these capabilities and testing whether advances on individual tasks translate into broader competence across drug discovery and development.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "신약개발 전반 LLM 역량 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.06948": {
+      "arxiv_id": "2612.06948",
+      "paper_title": "SoK: Security Benchmarking for Autonomous AI Agents",
+      "abstract": "Large Language Model (LLM)-based agents are rapidly evolving from stateless text generators into tool-integrated, stateful, and multi-agent systems operating over live digital infrastructure. While prior work catalogs agentic threat models and vulnerabilities, security benchmarking remains fragmented across inconsistent threat assumptions, emulated versus live testbeds, and unstandardized scoring. In this Systematization of Knowledge (SoK), we review AI agent security benchmarks published between 2022 and 2026 across three pillars: offensive security, defensive security, and agentic AI security. We analyze evaluation metrics, environmental realism, task complexity and duration, and outcome verification, assessing applicability to Security Operations Center (SOC) workflows, red-team exercises, and blue-team operations. Our analysis surfaces four foundational findings: (i) a reasoning-to-execution gap, where frontier agents excel in tactical planning yet score below 20% on deterministic, repository-scale Proof-of-Concept (PoC) exploit tasks; (ii) an inverse scaling paradox, where stronger reasoning and instruction-following increase susceptibility to indirect prompt injection, control-flow hijacking, and protocol abuse; (iii) severe measurement instability, where unstandardized generation limits cause up to 30% variance in attack success rates and omitted False Refusal Rates mask up to 70% over-refusal on benign security tasks; and (iv) persistent risks from cross-session memory exploitation and multi-agent steganographic collusion that evade text-only monitoring. Finally, we highlight missing testbed coverage for multi-protocol architectures spanning Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication.(Note: Abstract slightly condensed to meet arXiv abstract character limit; full abstract appears in the PDF.)",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "기존 벤치마크 서베이, 신규 평가자료 없음"
+        }
+      ]
+    },
+    "2612.07105": {
+      "arxiv_id": "2612.07105",
+      "paper_title": "UrbanAgentBench : Evaluating Multimodal Agents for Real-world Urban Task Solving in Fragmented Spatial Environments",
+      "abstract": "Urban environments require AI agents to reason over fragmented, multimodal information sources, including maps, web data, and visual observations, under partial observability. However, existing benchmarks evaluate urban reasoning in a passive setting, where all relevant information is pre-assembled into static prompts. This masks a key limitation: real-world deployment demands active information seeking, multi-step tool use, and interactive clarification. We introduce UrbanAgentBench, a novel interactive benchmark for evaluating agentic reasoning in urban environments. UrbanAgentBench embeds models in a simulated multimodal ecosystem where they must iteratively retrieve missing information, engage in multi-turn clarification, and construct cross-domain API tool chains to achieve verifiable spatial goals. The benchmark consists of 242 verified long-horizon scenarios across Urban-Map-Web and Urban-Satellite, constructed via a hybrid pipeline combining expert annotation, LLM-driven synthesis, and multi-stage verification to ensure spatial validity and execution feasibility. Evaluating eight state-of-the-art LLMs and VLMs reveals a significant gap between reasoning and agency. In Urban-Map-Web tasks, performance degrades from moderate component accuracy to 50% end-to-end success due to compounding errors. In Urban-Satellite tasks, models frequently fail at perceptual grounding despite correct tool usage, resulting in only 35% success. UrbanAgentBench reveals systematic failures in interactive spatial reasoning for agentic urban AI.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "도시 멀티모달 에이전트 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.07180": {
+      "arxiv_id": "2612.07180",
+      "paper_title": "AgentEOS-Bench: Benchmarking LLM Agents for Multi-Satellite Earth Observation Scheduling",
+      "abstract": "The multi-satellite Earth observation scheduling problem (MSEOSP) requires maximizing observation reward under coupled time-window, attitude slewing, and dynamic resource constraints. However, traditional solvers need manual tuning, while direct prompting, function-level evolution, and preset pipelines limit how large language models (LLMs) design solvers. To address these issues, we introduce AgentEOS-Bench, a benchmark for evaluating LLM agents on multi-satellite scheduling. AgentEOS-Bench provides a realistic scheduling model and multi-scale datasets with synthetic instances. Its evaluator returns detailed feedback, including objective scores, specific constraint violations, runtimes, and error messages. For fair comparison, the benchmark supports two modes: function-level generation and solver-level development from scratch. Using AgentEOS-Bench, we evaluate metaheuristics, deep reinforcement learning (DRL), evolutionary frameworks, and LLM agents. Without external optimization libraries, LLM agents build complete solvers from scratch using one to four formal evaluations. These solvers adapt to problem scale by combining greedy construction, dynamic programming, and local search. Our best agent achieves the highest mean reward across all six scales on development and unseen instances. Its frozen solvers also transfer well to larger scales without extra development. Compared with evolutionary baselines, it cuts formal evaluations by over tenfold and averages 0.54 hours per scale. Our code is available at https://github.com/YYan99/AgentEOS-Bench.",
+      "paper_updated": "2026-12-07T00:00:00Z",
+      "created_at": "2026-12-08T02:39:47Z",
+      "input_sha256": "19ff0f050b26706bff83185e3629991a9ac612c6b81c41eb7748dc147ac047ca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "위성 스케줄링 LLM 에이전트 벤치마크 제안"
         }
       ]
     }
@@ -133766,6 +134014,33 @@
       "abstract_attempted": [],
       "calls": 16,
       "cost_usd": 12.0576
+    },
+    "2026-12-08": {
+      "attempted": [],
+      "abstract_attempted": [
+        "2611.31082",
+        "2605.23215",
+        "2610.41118",
+        "2611.37176",
+        "2503.00128",
+        "2602.23614",
+        "2605.30794",
+        "2612.02100",
+        "2612.06351",
+        "2612.06446",
+        "2612.06498",
+        "2612.06516",
+        "2612.06538",
+        "2612.06609",
+        "2612.06726",
+        "2612.06827",
+        "2612.06918",
+        "2612.06948",
+        "2612.07105",
+        "2612.07180"
+      ],
+      "calls": 1,
+      "cost_usd": 0.08
     }
   },
   "reaudits": [
