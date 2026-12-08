@@ -89085,6 +89085,88 @@
         "context_sha256": "5e62bf6d69b79f626d15824c74ebd8fbd7e32adfc1ce7703ab0bec4fcd1434d6"
       },
       "proposal_sha256": "20a306e3d711baddac67051a9d957c7e74f36ffa680e70af73ddaac84059a225"
+    },
+    "2410.00713": {
+      "decision": "exclude",
+      "reason": "RAD는 로봇이 촬영한 이미지로 하는 산업 이상 탐지 데이터셋이다. 평가 대상은 주로 2D 특징 기반 방법과 3D 복원 방법이며, 시각 언어 모델은 보조 기준선으로만 쓰인다. 과제 자체에 한국어·영어 지시문이나 질문이 없다. 시각 언어 모델용 프롬프트('Is <obj> normal?')가 그림 조각으로 한 번 나올 뿐이라, 이를 근거로 언어 모델 벤치마크의 영어 과제로 분류하기에는 근거가 부족하다. 따라서 한국어·영어 언어 과제를 다루는 재사용 가능한 LLM 벤치마크로 보지 않아 제외한다.",
+      "changes": [],
+      "arxiv_id": "2410.00713",
+      "paper_title": "RAD: A Realistic Multi-View Benchmark for Pose-Agnostic Anomaly Detection",
+      "paper_updated": "2026-10-19T00:00:00Z",
+      "source": {
+        "url": "https://arxiv.org/pdf/2410.00713",
+        "sha256": "42e6747fe8ebf6c126fc339d99c421e57262c9e0474e48fdb145214a7e0a1dd1",
+        "accessed": "2026-12-08T03:53:58Z",
+        "page_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "extraction": {
+          "backend": "mineru",
+          "poppler_version": "pdftotext version 24.02.0",
+          "fallback_reasons": [
+            "table_layout"
+          ],
+          "page_count": 19,
+          "elapsed_seconds": 106.17,
+          "pdf_sha256": "42e6747fe8ebf6c126fc339d99c421e57262c9e0474e48fdb145214a7e0a1dd1",
+          "visual_pdf_audit": false,
+          "original_text_reduced": false,
+          "tables_missing": 0,
+          "mineru_version": "2.7.6",
+          "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "device": "cpu",
+          "formula_recognition": false,
+          "language": "en",
+          "page_json_sha256": "b0ce20a18798683173d927cde8e763dbd27231ebd37407fd28b8ce8cd5d004c1",
+          "page_json_file": "2410.00713.pages.json"
+        }
+      },
+      "status": "exclude",
+      "created_at": "2026-12-08T03:55:55Z",
+      "extraction_model": "claude-sonnet-5-5",
+      "approval_policy": "claude_only",
+      "screening": {
+        "arxiv_id": "2410.00713",
+        "paper_title": "RAD: A Realistic Multi-View Benchmark for Pose-Agnostic Anomaly Detection",
+        "abstract": "Anomaly detection is essential for robotic perception and industrial inspection, yet most benchmarks are collected under controlled conditions with fixed viewpoints and stable illumination. These settings do not reflect robotic deployment, where camera pose, lighting, and surface reflectance vary continuously. We present RAD (Realistic Anomaly Detection), a robot-captured multi-view benchmark for pose-agnostic anomaly detection. RAD contains 4,047 RGB images from 13 everyday object categories, captured from 68 viewpoints per object with a Franka robotic arm and an RGB-D camera under uncontrolled lighting. The dataset covers four realistic defect types: scratched, missing, stained, and squeezed, with pixel-level annotations for localization. We benchmark representative 2D feature-based methods, 3D reconstruction pipelines, and vision-language models under a realistic setting in which test poses are unknown. Results show a clear gap between performance on conventional benchmarks and performance on RAD. Strong 2D feature-embedding methods remain the most reliable at image-level detection, whereas 3D approaches are more competitive for pixel-level localization but remain vulnerable to reflective materials, geometric symmetry, and sparse viewpoint coverage. Vision-language models perform poorly in both classification and localization. RAD provides a challenging testbed for robust robotic inspection and highlights open problems in jointly modeling appearance, geometry, and viewpoint uncertainty. Our website and code are available at https://chang-xinhai.github.io/rad-website/.",
+        "paper_updated": "2026-10-19T00:00:00Z",
+        "created_at": "2026-10-20T02:49:23Z",
+        "input_sha256": "89162b3b6439b4b338d7ad788a5e5d97756f9a5864d7e83bc6730020d6e01969",
+        "version": 4,
+        "status": "passed",
+        "votes": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "decision": "relevant",
+            "reason": "로봇 시점 이상 탐지 벤치마크로 VLM 평가 포함"
+          },
+          {
+            "model": "zai-org/GLM-5.3-Flash",
+            "decision": "relevant",
+            "reason": "다중시점 이상탐지 벤치마크 RAD 데이터셋 제안"
+          }
+        ]
+      },
+      "issue_url": null,
+      "proposal_sha256": "3155db8e7ea46f6b93829c13b9632c7f716e7c98e3f7c98e0d9a326d546d83c5"
     }
   },
   "processed_comments": [],
@@ -135794,8 +135876,8 @@
         "2612.07818",
         "2612.07830"
       ],
-      "calls": 18,
-      "cost_usd": 12.7224
+      "calls": 19,
+      "cost_usd": 13.4141
     }
   },
   "reaudits": [
