@@ -87840,6 +87840,97 @@
       },
       "issue_url": null,
       "proposal_sha256": "5115d4dbdd9f80d0fc394eea693a0686373d597acc534d5aeed71ac53a24eada"
+    },
+    "2610.00416": {
+      "decision": "needs_evidence",
+      "reason": "체스 퍼즐 1,118개(학습 559/시험 559)로 구성한 새 재사용 벤치마크로, 영어 지시문(\"Solve the chess puzzle by finding the single best move.\")과 FEN 입력을 쓰는 텍스트 과제이므로 en 트랙의 텍스트 항목 후보입니다. 다만 PDF 본문에는 공식 코드·데이터 URL이 문자로 나오지 않고 초록에 '(Code)'라는 하이퍼링크 표시만 있습니다. URL은 arXiv 요약 메타데이터에만 있어, PDF가 명시한 링크라는 증거를 인용할 수 없습니다. 링크 증거가 확보되면 제안 가능합니다.",
+      "changes": [],
+      "arxiv_id": "2610.00416",
+      "paper_title": "Benchmarking Prompt Optimization of Large Language Models With Chess",
+      "paper_updated": "2026-10-19T00:00:00Z",
+      "source": {
+        "url": "https://arxiv.org/pdf/2610.00416",
+        "sha256": "6c53946147a3fde235eb0dc81ff4987b7caa65cf489588fa61d1059bb64d691f",
+        "accessed": "2026-12-08T03:12:15Z",
+        "page_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "extraction": {
+          "backend": "mineru",
+          "poppler_version": "pdftotext version 24.02.0",
+          "fallback_reasons": [
+            "table_layout"
+          ],
+          "page_count": 27,
+          "elapsed_seconds": 130.56,
+          "pdf_sha256": "6c53946147a3fde235eb0dc81ff4987b7caa65cf489588fa61d1059bb64d691f",
+          "visual_pdf_audit": false,
+          "original_text_reduced": false,
+          "tables_missing": 0,
+          "mineru_version": "2.7.6",
+          "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "device": "cpu",
+          "formula_recognition": false,
+          "language": "en",
+          "page_json_sha256": "fc29dd4bb11f6d6da225d23d875de75a05cf0411d1fc5d08faccef4cb2ecb8d2",
+          "page_json_file": "2610.00416.pages.json"
+        }
+      },
+      "status": "needs_evidence",
+      "created_at": "2026-12-08T03:14:37Z",
+      "extraction_model": "claude-sonnet-5-5",
+      "approval_policy": "claude_only",
+      "screening": {
+        "arxiv_id": "2610.00416",
+        "paper_title": "Benchmarking Prompt Optimization of Large Language Models With Chess",
+        "abstract": "Evaluating large language models becomes increasingly challenging as their capabilities advance: benchmarks can saturate, public test sets risk contamination, and assessing harder tasks can require expensive grading or execution infrastructure. These challenges are amplified in automatic prompt optimization (APO), where evaluation is repeated throughout the search for better prompts. Studying APO therefore requires a benchmark that is cheap and deterministic to score, hard enough to leave room for improvement, and renewable as models evolve. We introduce a chess benchmark built from 1,118 Lichess puzzles to study APO for frozen LLMs: we optimize their prompts without updating their model weights. Chess combines inexpensive exact-match scoring, engine-based evaluation of alternative moves, and a renewable supply of problems with adjustable difficulty. Unlike evaluations that report only success on isolated test items, the benchmark also connects puzzle-solving gains to short game-play rollouts within the same domain. We use it to evaluate six APO algorithms on eight target models, measuring not only baseline strength but also how much each model responds to optimization and whether optimized prompts transfer across models and to game play. Chess is thus a well-suited benchmark for APO: it is (i) challenging, as even the strongest evaluated model, Gemini 3.5 Flash (used as the meta-model), solves only about 55\\% of puzzles; (ii) discriminative, revealing gains, unchanged performance, and regressions across methods and models; (iii) renewable, with fresh puzzles to reduce contamination risk and adjustable difficulty to maintain headroom as models improve; and (iv) affordable, as the complete study runs for around \\$800. We release the puzzles, optimization and evaluation code, and dataset-renewal scripts (https://github.com/imec-ailabs/Automatic-Prompt-Optimization-with-Chess).",
+        "paper_updated": "2026-09-30T14:25:55Z",
+        "created_at": "2026-10-19T13:47:26Z",
+        "input_sha256": "fd29faf6030a8c1a69a40fbe741806aec94997433ee72e62e5ee324be9318a00",
+        "version": 4,
+        "status": "passed",
+        "votes": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "decision": "relevant",
+            "reason": "LLM 프롬프트 최적화 체스 벤치마크로 적합"
+          },
+          {
+            "model": "zai-org/GLM-5.3-Flash",
+            "decision": "uncertain",
+            "reason": "초록 판정 응답 형식 오류로 본문 확인 필요",
+            "error": "parse: Screening IDs must match the request exactly"
+          }
+        ]
+      },
+      "issue_url": null,
+      "proposal_sha256": "849e3e36d4aa029e4eeb9ef4fba55ac6521a1945d88f665cfc061b0a57dd6e7d"
     }
   },
   "processed_comments": [],
@@ -134531,8 +134622,8 @@
         "2612.07818",
         "2612.07830"
       ],
-      "calls": 7,
-      "cost_usd": 3.8455
+      "calls": 8,
+      "cost_usd": 4.664
     }
   },
   "reaudits": [
