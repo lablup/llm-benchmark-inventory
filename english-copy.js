@@ -774,4 +774,10 @@ window.ENGLISH_INVENTORY_COPY = {
     "task": "Implicit and explicit prompts",
     "example": "Generate images from English prompts that give only an attribute such as an occupation, or add protected attributes, and measure the demographic distribution."
   },
+  "gacc-bench": {
+    "axis": "Context compression (goal-adaptive)",
+    "definition": "Benchmark for goal-adaptive context compression. 281 document and agent-trace contexts, 500 goals, 2,571 questions. A fixed reader answers from the compressed context and a judge scores correctness",
+    "task": "Goal-conditioned context compression",
+    "example": "Given a source context, a goal, and a token budget, produce a compressed context. Questions are withheld; they are answered from the compressed context alone"
+  },
 };
