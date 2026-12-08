@@ -87687,6 +87687,85 @@
         "context_sha256": "2e57a2b02072c066c64bdea9923c51c9af15eb7542814865df3e21837329f4fc"
       },
       "proposal_sha256": "b66d39a1d1d9dadd87f4bc660b304197e2095dafdf6acb36ce5719188f3d460b"
+    },
+    "2608.18097": {
+      "decision": "exclude",
+      "reason": "FrenchNews-7은 프랑스어 뉴스 기사를 분류하는 벤치마크로, 과제 언어가 한국어나 영어가 아니라 프랑스어입니다. 이 인벤토리는 한국어(ko)·영어(en) 과제만 다루므로 두 트랙 어디에도 맞지 않아 제외합니다.",
+      "changes": [],
+      "arxiv_id": "2608.18097",
+      "paper_title": "FrenchNews-7: Benchmarking Cross-Publisher French News Editorial Desk Classification",
+      "paper_updated": "2026-10-19T00:00:00Z",
+      "source": {
+        "url": "https://arxiv.org/pdf/2608.18097",
+        "sha256": "7d4a64ae73ebe09e59c55acc5f950a872817ca86ab29dfc90496371eb26b9383",
+        "accessed": "2026-12-08T03:05:48Z",
+        "page_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "extraction": {
+          "backend": "mineru",
+          "poppler_version": "pdftotext version 24.02.0",
+          "fallback_reasons": [
+            "table_layout"
+          ],
+          "page_count": 16,
+          "elapsed_seconds": 111.47,
+          "pdf_sha256": "7d4a64ae73ebe09e59c55acc5f950a872817ca86ab29dfc90496371eb26b9383",
+          "visual_pdf_audit": false,
+          "original_text_reduced": false,
+          "tables_missing": 0,
+          "mineru_version": "2.7.6",
+          "model_revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "device": "cpu",
+          "formula_recognition": false,
+          "language": "en",
+          "page_json_sha256": "1b67d70b94f911de4da5f75ec6f4cf34581eedb0723440deba3d6e2cffd2f200",
+          "page_json_file": "2608.18097.pages.json"
+        }
+      },
+      "status": "exclude",
+      "created_at": "2026-12-08T03:07:48Z",
+      "extraction_model": "claude-sonnet-5-5",
+      "approval_policy": "claude_only",
+      "screening": {
+        "arxiv_id": "2608.18097",
+        "paper_title": "FrenchNews-7: Benchmarking Cross-Publisher French News Editorial Desk Classification",
+        "abstract": "We present FrenchNews-7, a cross-publisher France-based French-language news editorial desk classification benchmark combining a large multi-outlet corpus, a URL-derived seven-class taxonomy, and a fine-tuned CamemBERT classifier. Labels are assigned via a hybrid pipeline combining publisher URL slugs with LLM annotation for structurally ambiguous cases, audited through an inter-rater study (2 humans + 2 LLMs; pairwise $κ\\geq 0.766$, human--human $κ= 0.806$). We evaluate lexical, multilingual, and French-specific trained classifiers under both in-distribution and held-out-publisher settings, with additional comparison against zero-shot LLM baselines (GPT-OSS-120B, Mistral Small 3.2, Llama-3.3-70B) on the held-out pool. The strongest model, CamemBERT-base on full article text, outperforms headline-only input, generalizes to unseen outlets, and exceeds all three zero-shot LLM baselines on overall recall (0.799), with the gap concentrated in the ambiguous editorial-boundary categories Economie and Societe. Cross-publisher evaluation reveals uneven boundary stability: Sport, Culture & Loisirs, and International transfer cleanly, while Economie (recall = 0.517) is statistically indistinguishable from blinded human agreement on the same articles (0.55, $n = 40$), and Societe (precision = 0.577) absorbs boundary ambiguity, both suggesting editorial conventions rather than recoverable classifier headroom. The fine-tuned CamemBERT-base model, labeled manifest, reference collection scripts, and a reliability-tier guidance table are available at https://huggingface.co/LeFrenchNewsLab/camembert-base-frenchnews7 (model) and https://huggingface.co/datasets/LeFrenchNewsLab/frenchnews-7 (dataset).",
+        "paper_updated": "2026-10-19T00:00:00Z",
+        "created_at": "2026-10-20T02:49:23Z",
+        "input_sha256": "0bce0560e42559f1f993935beafe2018c90cc9bcd2d376844d2db10f29b54fb0",
+        "version": 4,
+        "status": "passed",
+        "votes": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "decision": "relevant",
+            "reason": "프랑스어 뉴스 편집 분류 벤치마크로 LLM 평가 포함"
+          },
+          {
+            "model": "zai-org/GLM-5.3-Flash",
+            "decision": "irrelevant",
+            "reason": "프랑스어 전용 뉴스 분류 벤치마크로 한국어·영어 외"
+          }
+        ]
+      },
+      "issue_url": null,
+      "proposal_sha256": "2a0bdfd5f61b687a8432eab072c36cf2ac10bb5bfc5342c5eae6d11f37475de0"
     }
   },
   "processed_comments": [],
@@ -134374,8 +134453,8 @@
         "2612.07818",
         "2612.07830"
       ],
-      "calls": 5,
-      "cost_usd": 2.4185
+      "calls": 6,
+      "cost_usd": 3.1704
     }
   },
   "reaudits": [
