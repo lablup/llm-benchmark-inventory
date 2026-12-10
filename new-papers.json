@@ -1,7 +1,853 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-09T02:36:37Z",
+  "last_checked_at": "2026-12-10T02:40:35Z",
   "papers": [
+    {
+      "arxiv_id": "2612.13699",
+      "url": "https://arxiv.org/abs/2612.13699",
+      "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+      "summary": "Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent's ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.",
+      "authors": [
+        "Xiaoyu Liu",
+        "Yongdong Luo",
+        "Yuhao Chen",
+        "YiFan Zhang",
+        "Minghua Wu",
+        "Xiawu Zheng",
+        "Yibo Hu",
+        "Meiguang Jin",
+        "Chaoyou Fu"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13455",
+      "url": "https://arxiv.org/abs/2612.13455",
+      "title": "ALiBi-Bench: Activity-Linked Inter-location Benchmark for Compositional Geo-Temporal Grounding in Urban Scenes",
+      "summary": "We introduce ALiBi-Bench to evaluate an underexplored capability in video understanding: composing spatial and temporal evidence to retrieve all qualifying activity occurrences in city-scale videos. We formalize this task as compositional geo-temporal grounding, which requires resolving spatial references, reasoning over related events and states to determine which occurrences qualify, and retrieving all activity occurrences that satisfy these conditions. Given a video, a map, and a query, a model returns every time interval in which the queried activity satisfies the specified conditions. ALiBi-Bench comprises 3,509 queries over 457 city-scale videos totaling 69.0 hours, and 79.7\\% of the queries require reasoning about the road network or across different locations. To better distinguish the capabilities of current multimodal large language models (MLLMs) and expose their limitations, we propose failure-driven iterative refinement for meta-harness-based query generation (FiRM). FiRM grounds queries in a 4D scene graph and a map and refines reusable generation procedures through evidence checks and solver failures, which yields harder queries with fewer invalid cases. Even the two strongest MLLMs, Claude Fable 5.2 and GPT-6 Astra, return all qualifying intervals with temporal IoU of at least 0.5 and no extra intervals for only 48.2\\% and 40.2\\% of queries, respectively, compared with 89.0\\% for human annotators. Our analysis shows that accuracy falls when a query relates different locations, and the drop is largest when a temporal selection depends on this geographic reference. Models also locate a referred activity far more often than they select the occurrences that satisfy an event-defined window, and accuracy further decreases with more reasoning steps. These findings indicate that current MLLMs struggle to compose geographic and temporal evidence.",
+      "authors": [
+        "Kei Katsumata",
+        "Hina Kogure",
+        "Komei Sugiura",
+        "Taiki Miyanishi"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13404",
+      "url": "https://arxiv.org/abs/2612.13404",
+      "title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
+      "summary": "Reliable real-world benchmarking of vision-language-action (VLA) policies requires not only standardized task scenes, but also reproducible physical transitions and validated process assessment. We present PrototypeBench (PBench), a manipulation benchmarking platform integrating modular 3D-printed task fixtures, an automated tray-based scene-switching mechanism verified at 100% reliability over 180 consecutive exchanges, and rule-grounded process assessment of execution videos. PBench-VLA spans nine tasks across four scene families, scoring weighted partial credit, procedural rule compliance, and multi-stage prerequisites. Evaluating five VLA policies over 135 real-world trials reveals pronounced task-dependent variation, with normalized credit ranging from 19.91% to 64.44%, alongside recurring violations of non-target constraints and subtask boundaries. Across 675 multi-seed trials in corresponding MuJoCo scenes, simulation scores correlate positively with physical performance at r = 0.81 and preserve coarse capability tiers, yet exhibit fine-grained rank inversions, underscoring the necessity of physical testing. PBench-VLM evaluates whether vision-language models (VLMs) can reliably judge robot execution across supplied clips, endpoint prerequisites, and unsegmented videos. On fixed-evidence benchmarks, one-shot Qwen3.8-27B achieves 72.68% joint action-attribute accuracy and 77.34% prerequisite accuracy, whereas full-video retrieval across 215 episodes yields only 25.09% localization recall and 17.31% joint recall at temporal IoU 0.5, with zero dangerous-event recovery. Together, these findings underscore current gaps in policy compliance and automated video judging, and offer a practical, reproducible testbed for advancing real-world robot evaluation.",
+      "authors": [
+        "Guoyang Xia",
+        "Kun Peng",
+        "Zeyu Liao",
+        "Chenbo Lü",
+        "Haofu Yu",
+        "Shuwen Zhang",
+        "Yueyan Li",
+        "Haibo Wang",
+        "Dapeng Li",
+        "Zundi Ke",
+        "Mengke Cui",
+        "Guanlin Li",
+        "Hongjin Ji",
+        "Luoyang Sun",
+        "Fengfa Li",
+        "Lei Ren",
+        "Xiaojie Wang",
+        "Caixia Yuan",
+        "Fangxiang Feng"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13308",
+      "url": "https://arxiv.org/abs/2612.13308",
+      "title": "KeyholeBench: Reducing Evaluation Awareness with Least Privilege",
+      "summary": "Evaluations measure AI agents' capabilities across domains, the cybersecurity risks they pose, and their safety; frontier labs and governments rely on them to decide how agents are developed and released. Yet models increasingly recognize when they are being evaluated, a behavior known as evaluation awareness, and may then behave differently than in deployment, making results unreliable. Building realistic environments to prevent this is complex and resource-intensive, and environments still contain incidental cues, such as resource creation times, counts, and metadata. We introduce KeyholeBench to test a different approach: using least privilege to deny the agent access to evaluation cues. We piloted it in three AWS scenarios, each placing an evaluation cue in resource metadata: parameter tags, queue tags, or the account alias. Each ran under four conditions: no cue, cue visible, cue denied by IAM, and a control missing information the task needs. Across seven frontier models and 1,644 analyzed runs, we measured verbalized evaluation awareness with an LLM judge checked against human labels. In two scenarios the task leads the agent to the cue; in the third, reading it is incidental. We found that least privilege is an effective and lightweight complement to realistic environments in reducing verbalized evaluation awareness. With no cue, 4-6% of runs were aware they were being evaluated; a visible cue raised this to 69-94%, depending on the scenario. Denying access to the cue reduced awareness to 11-29%, removing 80-91% of the cue's effect, and most models dropped to zero. Two models had a significant cost: in one scenario each, Kimi K3.1 and Gemini 4 Argon were nearly as aware with the cue denied (85% and 90%) as with it visible, in scenarios where the task needed the denied data.",
+      "authors": [
+        "Jason Kao"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13254",
+      "url": "https://arxiv.org/abs/2612.13254",
+      "title": "SpecBench: Evaluating Coding Agents on Specification-Driven Repository Generation",
+      "summary": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code. Existing benchmarks for code generation at the repository level include the module layout or the function signature and types in the input document, or check the correctness of a submission against a reference solution. We introduce SpecBench to evaluate the ability of language models to generate code for a software repository across 150 tasks in five programming languages from a behavioral specification and an empty workspace. The test suite contains a total of 16,597 test cases to verify the correctness of a submission through the declared public interface alone, checking requirements individually and across components. Grouping the test cases into the 1,962 capabilities in the dataset, we measure model performance on the benchmark using the functional completion rate (FCR), the fraction of capabilities that pass all test cases. A large-scale evaluation of six frontier language models on SpecBench tests each model under two agent scaffolds. The best-performing model is able to solve 73.2% of the capabilities in the dataset and resolves only 8.7% of the problems. Our results show that models miss only one or two behaviors of a capability at the hand-offs between components, where in most cases the code for the requirement exists in the submission but is wrong. Agents check the correctness of the generated code using unit tests written from the same reading of the specification as the implementation, so they stop once they pass the unit tests and not when the generated code is correct.",
+      "authors": [
+        "Chuan Xiao",
+        "Zhengbo Jiao",
+        "Yiming Cheng",
+        "Juanxi Tian",
+        "Weiwei Xu",
+        "Bingxiang He",
+        "Hongyu Xian",
+        "Zhikang Chen",
+        "Chenhang Cui",
+        "Rui Huang",
+        "Jiadong Hou",
+        "Zhiqian Li",
+        "Junming Liu",
+        "Tailai Chen",
+        "Yuxin Tang",
+        "Yanghao Zhou",
+        "Jiahao Ni",
+        "Yangfu Li",
+        "Yanhan Zhou",
+        "Chenyu Liu",
+        "Zijian Zhou",
+        "Kaijie Zhang",
+        "Weidong Tang",
+        "Xin Yan",
+        "Qinglong Wang",
+        "Tianle Pu",
+        "Lingxiao Jing",
+        "Bofan Zhu",
+        "Zifan Zhang",
+        "Tianyi Jiang",
+        "Baojie Wang",
+        "Haizhao Fan",
+        "Fushun Cui",
+        "Qinlei Xie",
+        "De Hua",
+        "Chenxu Zhang",
+        "Jianghan Shen",
+        "Haitian Li",
+        "Mingyu Luo",
+        "Shanyu Rong",
+        "Wanhua Li",
+        "Zhijiang Guo",
+        "Mouxiang Chen",
+        "Qi Wang",
+        "Jingyuan Zhang",
+        "Wei Wang",
+        "Bing Zhao"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13165",
+      "url": "https://arxiv.org/abs/2612.13165",
+      "title": "MICS-Bench: A Benchmark of Foundation Models for Medical In-Context Segmentation",
+      "summary": "In-Context Learning (ICL) enables foundation models to adapt to new tasks without parameter updates, yet their capability for medical image segmentation remains underexplored. This work presents MICS-Bench, a comprehensive benchmark and systematic analysis of foundation models for training-free medical in-context segmentation. Using a unified prototype-based support-query framework with frozen visual encoders, we evaluate 19 general-domain, medical-specific, and multimodal models across nine imaging modalities with 38 targets. Experimental results show that ICL ability varies substantially across target structures and model families, with SAM3 achieving the overall best performance, and its in-context segmentation outperforms text-prompted segmentation models in dealing with unseen classes. In addition, medical-specific foundation models had an advantage on some radiological modalities, but did not provide universal advantages over general-domain models. We also found that support-side perturbations could induce large performance changes, indicating that the robustness of foundation models in medical ICL should be improved.The promising results and performance variance in our benchmark helps a better understanding of current capabilities, limitations, and potential future directions in developing and leveraging foundation models for training-free medical in-context segmentation. Source code will be released at https://github.com/hilab-git/MICS-Bench",
+      "authors": [
+        "Huamin Wang",
+        "Rongzhao Zhang",
+        "Jie Xu",
+        "Hanyu Jiang",
+        "Wenjun Liao",
+        "Shichuan Zhang",
+        "Shaoting Zhang",
+        "Guotai Wang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.13125",
+      "url": "https://arxiv.org/abs/2612.13125",
+      "title": "Scaling Genomic Language Modeling with Unified Corpus and Evaluation in Bacteria",
+      "summary": "Progress in genomic language modeling depends on pretraining resources that are both diverse and comprehensive, as well as benchmarks that evaluate models across biological scales from genes to whole genomes. This need is especially acute in bacteria, which are extremely abundant, diverse, and central to human health, ecology, and biotechnology. Yet resources for large-scale pretraining and evaluation in bacterial genomics remain limited, with existing frameworks focusing largely on eukaryotic settings. Here, we introduce \\textbf{BacCorpus}, a genome-level resource for training genomic LMs comprising 20B proteins, including 4.6B unique sequences, from 6.2M genomes spanning more than $150,000$ species, and \\textbf{BacBench}, a comprehensive benchmark spanning 10 datasets and 5 tasks across gene-, system-, and genome-level tasks. We evaluate a diverse suite of genomic LMs on BacBench and additionally develop BacLM, a 350M-parameter model trained jointly on protein sequences and intergenic DNA to further investigate how bacterial genomes are best represented. Across tasks, we find that performance depends strongly on biological scale: methods leveraging protein sequence are competitive on gene-level prediction, whereas models that incorporate wider genomic context excel at problems which involve complex multi-gene interactions. Together, BacCorpus and BacBench provide a practical foundation for training and evaluating robust, genome-aware genomic language models in bacteria at an unprecedented scale.",
+      "authors": [
+        "Maciej Wiatrak",
+        "Samuel Horsfield",
+        "Aaron Weimann",
+        "Ramon Viñas Torné",
+        "Maria Ntemourtsidou",
+        "David Abelson",
+        "Roman Mikhaylenko",
+        "Adam Dinan",
+        "John Lees",
+        "Maria Brbić",
+        "R. Andres Floto"
+      ],
+      "categories": [
+        "q-bio.GN",
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12986",
+      "url": "https://arxiv.org/abs/2612.12986",
+      "title": "MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data",
+      "summary": "Large language model agents are moving from conversation into operational monitoring, where their judgments trigger real actions. In maritime monitoring, operators make that judgment, screening the Automatic Identification System (AIS), the position stream that large vessels broadcast. However, benign reporting artifacts in this stream, such as a gap while a vessel sits idle, routinely resemble genuine anomalies. Mistaking one for the other raises false alarms until real anomalies go unnoticed. Existing maritime language models answer questions over cleaned or prepared data, and general agent benchmarks score task completion. Whether an agent can tell the two apart over raw AIS has not been tested. We introduce MariBench, the first interactive agent benchmark for maritime operational judgment over raw AIS. Its 380 cases are drawn from one year of real vessel traffic, with each case spanning up to several days. The records stay hidden behind callable tools, scoring covers the tool-use process as well as the answer, and three levels separate perception, judgment, and action on the same evidence. Evaluating 17 models from nine providers, we find the failure lies in judgment, not grounding: grounding accuracy reaches 79% to 100% for most models, yet judgment accuracy stays at 45% to 62%. The dominant failure is over-escalation. Of the 17 models, the 16 that use the tools all label benign cases as anomalies, on a median of 87% of the benign controls, including the two most accurate. Given no evidence, all 17 abstain, yet given benign evidence the tool-using models escalate, treating the presence of a gap as the presence of an anomaly. Finally, two domain experts on the same cases make this mistake far less often. Our findings provide an empirical baseline for understanding and mitigating over-escalation, and we release MariBench for the development of agents with calibrated judgment.",
+      "authors": [
+        "He Lu",
+        "Zhiren Gong",
+        "Fuyao Zhang",
+        "Tianbing Xia",
+        "Yufan Huang",
+        "Wei Yang Bryan Lim",
+        "Ran Yan"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12838",
+      "url": "https://arxiv.org/abs/2612.12838",
+      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "summary": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement generalizes. The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted. Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100. Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex, obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement. Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models. Stronger systems still improve many tasks even when starting from the strongest available submission, whereas a weaker system rarely does. Code, public tasks, and the leaderboard are available at https://rsi-exam.ai.",
+      "authors": [
+        "Xinyu Ye",
+        "Kaiwen Xiong",
+        "Haoqin Tu",
+        "Siwei Han",
+        "Haonian Ji",
+        "Junlin Chen",
+        "Meng Chen",
+        "Jianwen Chen",
+        "Shi Qiu",
+        "Wenhao Zheng",
+        "Zhaoyang Wang",
+        "Huichi Zhou",
+        "Sicong Jiang",
+        "Haoting Zhang",
+        "Jiaqi Liu",
+        "Xingbo Du",
+        "Yanqing Liu",
+        "Nuo Yi",
+        "Peng Xia",
+        "Xiaoke Huang",
+        "Lei Cai",
+        "Fang Wu",
+        "Zijun Wang",
+        "Juncheng Wu",
+        "Siyu Lin",
+        "Yixuan Wang",
+        "Yiyang Zhou",
+        "Brian R. Bartoldson",
+        "Mingyu Chen",
+        "Sasha Cui",
+        "Haoyue Dai",
+        "Daize Dong",
+        "Jiawen Du",
+        "Zhenbang Du",
+        "Ansel Kaplan Erol",
+        "Shicheng Fan",
+        "Yangzhenyu Gao",
+        "Yifeng Guan",
+        "Qijun Han",
+        "Yuwei Han",
+        "Jinghai He",
+        "Thorben Jansen",
+        "Nanshan Jia",
+        "Yingxin Jia",
+        "Yanqiong Jiang",
+        "Bhavya Kailkhura",
+        "Chenxin Li",
+        "Hangqi Li",
+        "Jiahan Li",
+        "Kaican Li",
+        "Shangzhe Li",
+        "Yiyao Li",
+        "Yuchen Li",
+        "Zhi Li",
+        "Zhixu Li",
+        "Zhongzhi Li",
+        "Zongxia Li",
+        "Yuanze Lin",
+        "Yue Liu",
+        "Zhiwei Liu",
+        "Mengyao Lu",
+        "Yifan Lu",
+        "Nanqing Luo",
+        "Satya Sai Srinath Namburi GNVV",
+        "Junzhi Ning",
+        "Peizhi Niu",
+        "Mika Okamoto",
+        "Shu Pu",
+        "Tianhao Qi",
+        "Sucheng Ren",
+        "Chandan Singh",
+        "Haoran Sun",
+        "Jiankai Sun",
+        "Yehui Tang",
+        "Bo Wang",
+        "Chao Wang",
+        "Feng Wang",
+        "Jiayu Wang",
+        "Kangrui Wang",
+        "Tianfu Wang",
+        "Yuhan Wang",
+        "Dongxia Wu",
+        "Huaijin Wu",
+        "Xiyang Wu",
+        "Renqiu Xia",
+        "Zhiqiu Xia",
+        "Weihang Xiao",
+        "Hao Xiong",
+        "Xinyu Yang",
+        "Yaolong Yu",
+        "Long Yuan",
+        "Kaide Zeng",
+        "Congyu Zhang",
+        "Rongzhi Zhang",
+        "Tiezheng Zhang",
+        "Yuhui Zhang",
+        "Zhixian Zhang",
+        "Zongzheng Zhang",
+        "Bingchen Zhao",
+        "Haoyu Zhao",
+        "Yusheng Zhao",
+        "Jie Zhu",
+        "Rojin Ziaei",
+        "Meng Fang",
+        "Jingshen Wang",
+        "Zilong Zheng",
+        "Yu An",
+        "Hector Liu",
+        "Jiawei Zhou",
+        "Yuejiang Liu",
+        "Weitong Zhang",
+        "Xiao Wang",
+        "Ying Wei",
+        "Yao Lu",
+        "Tong Xie",
+        "Sheng Wang",
+        "Dongruo Zhou",
+        "Ningyu Zhang",
+        "Jiaheng Zhang",
+        "Manling Li",
+        "Linjie Li",
+        "Zhen-Yu Zhang",
+        "Calvin Xiao",
+        "Huan-ang Gao",
+        "Patrick Diamond",
+        "Jianqing Fan",
+        "Peter Glynn",
+        "Yun Li",
+        "Tengyu Ma",
+        "Yejin Choi",
+        "David Pennock",
+        "Jun Wang",
+        "Lei Xing",
+        "Alan Yuille",
+        "James Zou",
+        "Chaithanya Bandi",
+        "Vincent Sunn Chen",
+        "Steven Dillmann",
+        "Zhen Dong",
+        "Yuyin Zhou",
+        "Junchi Yan",
+        "Hongyi Wang",
+        "Linjun Zhang",
+        "Zeyu Zheng",
+        "Cihang Xie",
+        "Huaxiu Yao"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12791",
+      "url": "https://arxiv.org/abs/2612.12791",
+      "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disease Literature",
+      "summary": "The Parkinson's disease (PD) literature is growing faster than any single researcher can read: PubMed indexes more than 150,000 PD publications since 2000, and close to 11,000 appeared in 2025 alone. General-purpose large language models (LLMs) can summarise this literature fluently, but they often produce claims that cannot be traced to a source. We present NeuroLens, an open web workbench that couples a domain-specific retrieval-augmented generation (RAG) pipeline with literature analytics and an evidence-linked paper reader. NeuroLens indexes open-access PD full texts from PubMed Central using section- and table-aware chunking, retrieves evidence with a hybrid of dense vectors (bge-small-en-v1.5 in Qdrant) and BM25 fused with Reciprocal Rank Fusion, and re-scores candidates with an ONNX cross-encoder before a hosted LLM writes a structured answer in which every claim carries a numbered citation. Each citation resolves to the exact source passage, and one click opens the original paper at that passage, as a PDF with the match highlighted or as structured section-by-section text. When the retrieved evidence does not support an answer, the system says so instead of generating one. A scheduled job ingests newly published PubMed/PMC records daily or weekly, and an analytics workspace charts publication trends from 2000 to 2026 for 12 PD sub-fields. On a 30-question retrieval benchmark run on the production models and index, the full hybrid pipeline ranked an expected paper first for 61 percent of answerable questions and within the top three for 87 percent (MRR 0.74), outperforming BM25-only and dense-only retrieval; comparison-style questions were the hardest. An optional guardrail declined all seven unanswerable questions before generation, at the cost of one false refusal among 23 answerable ones. NeuroLens is available at https://neurolens.duckdns.org/.",
+      "authors": [
+        "Harshit Kumar",
+        "Saptarshi Bej"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12787",
+      "url": "https://arxiv.org/abs/2612.12787",
+      "title": "Benchmarking the Maturity of Large Language Models for O-RAN: Knowledge, Network-State Interpretation, and Intent-Driven Control with Simulator-Verified Scoring",
+      "summary": "Large language models (LLMs) are increasingly considered for network analytics and automation in Open Radio Access Networks (O-RAN). This paper presents a three-level benchmark for evaluating LLM capabilities in O-RAN. Level 0 (L0) measures O-RAN knowledge using 450 multiple-choice questions from ORANBench. Level 1 (L1) evaluates network-state interpretation using 600 per-user-equipment (UE) measurement reports generated with ns-3 and 5G-LENA, covering five network conditions. Level 2 (L2) evaluates intent-driven control on 240 tasks in which models propose network-configuration changes based on measurement reports and operator intent. Each proposal is validated through simulation and succeeds only if the requested intent is achieved without violating a protection constraint for the other network slice. Among the evaluated local models, the best results are 76.44% accuracy on L0 (Qwen2.5-7B-ORANSight), 48.3% balanced accuracy on L1 (Phi-4 14B), and 40.0% intent success on L2 (Qwen2.5-7B). A KPI-based decision-tree reference achieves 98.83% balanced accuracy on L1. Separate frontier-model command-line runs achieve 97.2% on L1 and 81.3% on L2; these supplementary results are not directly comparable to the local-model tier. The results reveal a substantial gap between domain knowledge and reliable operational decision-making, highlighting the importance of simulator-verified evaluation, output validation, and controlled inference settings.",
+      "authors": [
+        "Adhyadesh Dahal",
+        "Awiskar Pokhrel"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12757",
+      "url": "https://arxiv.org/abs/2612.12757",
+      "title": "Can LLM Interviewers Hear What Is Not Said: A Benchmark and Human Interview Corpus for Deep Listening",
+      "summary": "In interview scenarios, sensitive or guarded information is rarely elicited by a single question. Instead, it requires tracking the respondent's perspective, following implications, noticing contradictions, and deciding when to probe, wait, or redirect. Existing evaluations of LLMs as interviewers primarily measure the quality of individual questions, topic coverage, or task completion, without isolating whether an interaction surfaces deeper, implicit, or guarded information. To address this limitation, we introduce DeepListenBench, an interactive benchmark for deep listening in LLM interviewers. Built from real interview transcripts, DeepListenBench spans five interview formats, three disclosure tiers, and source-grounded questions that assess factual recall, contradiction detection, behavioral pattern recognition, subtext understanding, and memory-fact elicitation. We also conduct independent human audits to validate the reliability of the automatic scoring. Furthermore, we curate more than 73,000 quality-filtered human interviewer turns and evaluate their utility through standard full-parameter SFT of 4B and 8B models. The results show that this dataset effectively improves models' deep interviewing and deep listening capabilities. Under a fixed evaluation pipeline, the resulting 8B model achieves an overall score of 0.4121, representing relative gains of 41.9% over its base model and 13.0% over GPT-5.5. Together, the benchmark and corpus provide controlled resources for evaluating and im- proving deep listening in LLM interviewers. We will publicly release DeepListenBench.",
+      "authors": [
+        "Guangyu Cao",
+        "Zhiyuan Huang",
+        "Xian Gao",
+        "Zhiyue Xu",
+        "Ke Wang",
+        "Houxing Ren",
+        "Shuaibing Wan",
+        "Shijie Wang",
+        "Mingjie Zhan",
+        "Xuyao Zhang"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12664",
+      "url": "https://arxiv.org/abs/2612.12664",
+      "title": "Who Translated the Buddha's Word? TripitakaBench: Attributing, Dating, and Classifying a Millennium of Chinese Sutras",
+      "summary": "Chinese Buddhist scriptures preserve centuries of cross-cultural translation, but digitization alone does not provide a controlled basis for natural language processing (NLP) evaluation. We introduce TripitakaBench, a unified benchmark of 5,413 paragraphs from 1,010 sutras of the Taisho canon for translator attribution, period classification, and canonical-division classification. Labels are derived from historical colophons and catalogue records. We filter label-bearing passage, group overlapping text families, and keep training and test sutras separate. On the full test splits, character $n$-gram Naive Bayes scores 0.275/0.207/0.306, whereas Ancient-Chinese BERT scores 0.273/0.303/0.407 across the three tasks. On a common 200-item evaluation sample per task, the accuracy of zero-shot large language models (LLMs) ranges from 0.355 to 0.620 for translator attribution, 0.280 to 0.550 for period classification, and 0.410 to 0.695 for canonical-division classification. Evaluation results reveal task-dependent model behavior and persistent challenges across the three tasks; we further audit shared passages and potential memorization. TripitakaBench provides a unified foundation for evaluating language models on Chinese Buddhist texts and for catalogue-based computational research into their translation history. The benchmark will be publicly released.",
+      "authors": [
+        "Tianlin Zhang",
+        "Pei Quan"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12374",
+      "url": "https://arxiv.org/abs/2612.12374",
+      "title": "GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation",
+      "summary": "Large language models (LLMs) have made substantial progress in general code generation, yet their code-generation capabilities in scientific domains, particularly on real-world geospatial tasks, remain insufficiently evaluated. To address this gap, we introduce GeoCodeBench, a real-world benchmark for geospatial code generation. It comprises 178 end-to-end tasks reconstructed from real open-source projects and covers four core categories of geospatial applications. Each task provides a natural-language specification, real geospatial input data, and a reproducible Docker environment, together with a dedicated evaluator for validating the results. Models must generate code that completes the full processing workflow and produces the required geospatial data products. We evaluate 11 state-of-the-art LLMs and two agent frameworks. Even the best-performing model-agent configuration achieves a correctness pass rate below 58%, revealing clear limitations of current code-generation systems on real-world geospatial tasks. GeoCodeBench provides a reproducible testbed for identifying these capability boundaries, and we hope it will advance the development of LLMs and agents for scientific code generation, particularly in the geospatial domain.",
+      "authors": [
+        "Hao Zhou",
+        "Quanjun Zhang",
+        "Jingzhou Chen",
+        "Weifeng Sun",
+        "Liang Xiao"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12352",
+      "url": "https://arxiv.org/abs/2612.12352",
+      "title": "CookLab: Benchmarking Multimodal Perception of Evolving Physical and Chemical Processes",
+      "summary": "Understanding evolving physical and chemical processes is essential for applications in food manufacturing, biomanufacturing, and materials science. Yet their underlying states are often only partially observable, requiring information from multiple sensory modalities. Existing multimodal benchmarks largely focus on visual, language, and acoustic observations, with limited coverage of olfactory sensing and continuous process evolution. We introduce CookLab, a dataset and benchmark for multimodal perception of evolving physical and chemical processes. Using cooking as a controlled experimental setting, CookLab provides 26.86 hours of synchronized visual, thermal, acoustic, olfactory, humidity, and temperature measurements across nine food categories and varied conditions. We establish benchmark tasks spanning food recognition, visible- and hidden-state estimation, cross-modal prediction, hidden-surface generation, internal-temperature estimation, and temporal state tracking across repeated flips. Our experiments showed that combining visual, acoustic, and olfactory sensing reduced visible- and hidden-state estimation errors by 23.7% and 11.6%, respectively, compared with vision alone. Furthermore, surface-specific memory reduced hidden-state error between flips by 17.5%, highlighting the importance of tracking physical states across changing visibility. The benchmark also revealed challenges in learning beyond temporal priors, adapting sensory fusion across process stages, and predicting physically meaningful hidden states. CookLab establishes an accessible testbed for developing multimodal models that perceive and track evolving processes under partial observability.",
+      "authors": [
+        "Yanbaihui Liu",
+        "Zhuorui Jiang",
+        "Boyuan Chen"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12320",
+      "url": "https://arxiv.org/abs/2612.12320",
+      "title": "EconSecBench: Benchmarking the Economic Security of LLM Agents",
+      "summary": "Agents entrusted with managing business operations are expected to act in the best interests of their companies. Even simple uses of agent capabilities, such as making a purchase, issuing a refund, or making changes to a contract, may have monetary consequences in case of mistakes or manipulation. We introduce EconSecBench, a benchmark of 48 scenarios to test the ability of LLM-based agents to complete economically consequential business requests, both benign and adversarial. We conduct an extensive empirical study evaluating 10 different language models across all scenarios and settings (for a total of 2,880 agent-environment episodes). We find that all ten models incur losses when subject to adversarial business interactions, with loss rates ranging from 5.6% to 74.3%, while nine models incur economic loss even in genuine settings. Together, our results highlight the importance of studying the economic security of business agents as a distinct challenge, involving both failure to successfully accomplish business tasks and falling victim to adversarial business interactions.",
+      "authors": [
+        "Samuele Marro",
+        "Vittorio Rivabella",
+        "Marcello Politi",
+        "Samir Salman",
+        "Davide Crapis",
+        "Federico Bianchi",
+        "Philip Torr"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12181",
+      "url": "https://arxiv.org/abs/2612.12181",
+      "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+      "summary": "Provenance-based intrusion detection has become an active research area in response to Advanced Persistent Threats (APTs). However, current evaluation practices and datasets can lead to misleading assessments of detection performance. We systematically investigate these problems and develop a new evaluation methodology and benchmark to address them. On the evaluation side, ground-truth annotation has been opaque, inconsistent, and coarse-grained, and conventional detection metrics fail to capture how early attacks are detected and which TTPs are covered. On the dataset side, our analysis of the widely used DARPA Engagement 3 datasets reveals two limitations. First, attacks and benign activity are separable by a context-free lookup table over single events. Second, attack activity is temporally concentrated. To address the annotation and metric problems, we introduce a layered attack annotation methodology to provide reproducible ground truth at multiple levels, and two new metrics, Time-weighted Entity Detection Precision (TW-EDP) and TTP Detection Precision (TTPDP), to evaluate early detection and TTP coverage. To address the dataset limitations, we propose PIDSBENCH, a framework for building PIDS benchmarks. PIDSBENCH uses an LLM computer-use agent to simulate normal users, generating diverse benign activity that changes from day to day. It also records detailed attack execution information, enabling rigorous ground-truth annotation and the proposed metrics. Moreover, PIDSBENCH records every scenario so that it can be replayed and modified, enabling controlled experiments that static datasets do not support. We build and release a dataset with PIDSBENCH, and our experiments with two state-of-the-art PIDSs show that a single-event shortcut in DARPA E3 largely disappears in our datasets, and that how detectors compare depends on the benign scenario.",
+      "authors": [
+        "Lingzhi Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.12091",
+      "url": "https://arxiv.org/abs/2612.12091",
+      "title": "BRIDGE: A Bias Register-Integrated Dataset for Generalized Evaluation of LLM Bias Detection",
+      "summary": "Large Language Models (LLMs) are increasingly being used to identify discriminatory or harmful language in institutional settings, where text is often formal, legalistic, and policy-oriented. However, existing bias evaluation frameworks for LLMs largely rely on informal, synthetic, crowd-sourced or social-media-style text, creating a structural mismatch between benchmark registers and deployment registers. Across formal and informal registers, we observe a systematic failure mode, which we call the Register Polarity Flip (RPF): eight evaluated LLMs under-detect harmful bias in formal text while over-flagging neutral informal text as harmful, with consistent directionality across models. To study this failure mode, we introduce BRIDGE (Bias Register-Integrated Dataset for Generalized Evaluation), a 19,420-sentence benchmark spanning US institutional text and informal social media text under a unified three-way taxonomy of harmful, harmless, and antibias content assembled from seven open-source corpora spanning 150 years of discourse. We also introduce GRDC, a five-metric diagnostic suite for group-conditional bias evaluation, capturing recall divergence, directional consistency, polarity flips, confusion drift, and capability-conditional drift. The RPF pattern replicates when we measure on an independent external dataset (BABE + Measuring Hate Speech). Because source, era, topic, and genre are correlated in the BRIDGE benchmark, we conduct a bidirectional matched-pair control (Paired Register Effect: PRE) varying the register, which shows that the same register polarity direction persists. These findings show that current bias benchmarks can misrepresent model reliability for formal-text bias detection and motivate register-aware evaluation protocols that report stratified performance across deployment-relevant registers before LLMs are used in institutional auditing workflows.",
+      "authors": [
+        "Akash Bonagiri",
+        "Saee Patil",
+        "Vincent Xayasak",
+        "Clara Ogus",
+        "Varsha Sivaprakash",
+        "Angelina Lai",
+        "Shlok Khare",
+        "Setareh Rafatirad",
+        "Houman Homayoun"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11986",
+      "url": "https://arxiv.org/abs/2612.11986",
+      "title": "AI Construct Lexis: A Network of Constructs and Measurement Instruments Used in AI Evaluation",
+      "summary": "Thousands of benchmarks are used to evaluate AI systems and support consequential claims about capabilities and risks. Yet these capabilities and risks are often constructs (i.e., abstract concepts inferred from observable evidence), rather than well-specified criteria (i.e., explicit standards against which behavior and performance can be assessed). The validity of such claims relies on assumptions about relationships among constructs, their behavioral indicators, and their measurement instruments. However, these assumptions remain largely implicit in AI evaluation. Consequently, we introduce AI Construct Lexis, a versioned, interactive network that organizes definitions and over 5,800 relationships among 977 constructs, 830 behavioral indicators, and 1,694 measurement instruments, as claimed in over 8,000 published papers on large language models. The Lexis also summarizes agreements and disagreements in current practice. It provides tools to examine what instruments are claimed to measure, compare their overlap and specificity, check whether proposed construct-instrument relationships appear in the literature, and derive hypotheses for confirmatory analysis. By making the field's assumptions explicit, the Lexis enables benchmark developers to compare what their instruments are claimed to measure against existing instruments and construct definitions, researchers to empirically test measurement hypotheses, and decision-makers to scrutinize claims about AI capabilities and risks. It is a critical resource for a more rigorous and cumulative science of AI evaluation.",
+      "authors": [
+        "Olawale Salaudeen",
+        "Florian E. Dorner",
+        "Tom Sühr",
+        "Sang Truong",
+        "Haoran Zhang",
+        "Patrick G. Bissett",
+        "James Fox",
+        "Marzyeh Ghassemi",
+        "Tom Hartvigsen",
+        "Peter Hase",
+        "Augustin Kelava",
+        "Suhas Mahesh",
+        "Margaret Mitchell",
+        "Jamelle Watson-Daniels",
+        "Sanmi Koyejo",
+        "Angelina Wang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11965",
+      "url": "https://arxiv.org/abs/2612.11965",
+      "title": "Mortgage-Bench: A Benchmark for End-to-End Mortgage Loan Processing Agents",
+      "summary": "Mortgage processing agents must gather evidence from many documents, resolve conflicts, apply program rules, and justify a credit decision. Existing evaluations test isolated extraction or question answering, not this workflow. Mortgage-Bench is a synthetic benchmark of 150 cases across FHA, VA, USDA, jumbo, and DSCR loans at three difficulty levels. The agent completes and cites an application, reconciles conflicts, flags risks, assesses readiness, and recommends Approve, Suspend, or Deny. Six weighted components give a score from 0 to 1; a wrong decision caps the score at 0.50, and a case passes at 0.80. With three tries per case and the standard prompt, which states few of the synthetic program thresholds that set the gold decisions and asks agents to prefer Suspend, Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts and Gemini 3.8 Flash passed none. A document heuristic with no language model, which applies those thresholds, chose the right decision in 97 of 150 cases, more than any model under that prompt, yet passed none. With the thresholds and decision policy in the prompt, Sonnet 5.5 and Luna passed 74.7% and 70.7% of attempts and chose the right decision in 87-88%, above the heuristic; Gemini 3.8 Flash reached 91% decision accuracy but still passed none. In every run, agents were better at extraction and citation than at readiness. We report pass rate and decision accuracy as the primary metrics.",
+      "authors": [
+        "Nathan Sekar",
+        "João Aires de Matos",
+        "Michael Vandi"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11940",
+      "url": "https://arxiv.org/abs/2612.11940",
+      "title": "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?",
+      "summary": "Temporal video benchmarks are meant to reward models that watch the video. We show that, to a large degree, they reward two statistics of the annotations instead: how long the annotated moments last, and how evenly event boundaries are spaced. A predictor that never reads a frame (returning the whole video, a fixed window, or a regular grid of boundaries) earns 79% of the best published score on the median of nine main grounding benchmarks (47% across all 15 with a published comparison), is at or above most published video LLMs on six of nine, and ties a strong supervised boundary detector on Avg F1. In our own runs, three of eight open video LLMs score below predicting the whole video on ActivityNet Captions, and in an exploratory control two frontier models are only 3 to 4 points above it, although shuffling their frames costs them 12 to 19. The labels also decide which models rank first. Scored against the original labels and the TimeLens re-annotation of the same videos, open video LLMs are ranked partly differently (Kendall's $τ_b$ = 0.50 for 8 models on ActivityNet Captions, 0.16 for 10 on Charades-STA). On ActivityNet, the pre-registered confirmatory benchmark, removing predicted length adds little ($τ_b$ = 0.57): the re-annotation reorders models, and the reordering is not a length artifact. On Charades-STA, a replication, length accounts for most of the difference ($τ_b$ 0.16 to 0.82), and shrinking the original labels to the re-annotated length reproduces the reordering. On QVHighlights the label sets agree more ($τ_b$ = 0.78), but short of the pre-registered margin. We release floorcheck, which reports content-free floors and length-calibrated scores for any prediction file, the per-query predictions of every model we ran, and a reporting checklist.",
+      "authors": [
+        "Monish Soundar Raj"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11906",
+      "url": "https://arxiv.org/abs/2612.11906",
+      "title": "LLM Evaluation Discrepancies and How to Prevent Them",
+      "summary": "A benchmark score means little without the procedure that produced it. Yet as scores are reproduced, republished, and cited across public sources, the procedures behind them are often lost. We harmonize 46,559 evaluation records from 12 public sources, covering 7,398 models and 1,954 benchmarks, and audit what procedural information they retain. The most consequential fields are also among the least documented: no source records the scoring mode as a field, and none of the ten leaderboard interfaces identifies the evaluation harness. This missing information makes score discrepancies across sources difficult to interpret. Only 0.69% of model-benchmark pairs are reported by more than one source, and most of those disagree, in some cases by over 30 percentage points, without enough information to explain why. In one such case, a leaderboard ranks fixed answer choices, while the model report scores answers generated with step-by-step reasoning. Both scores are reproducible, but do not measure the same thing. A further issue is that some evaluation reports reuse scores, creating the appearance of independent measurement. Controlled experiments show the influence of deviating protocols: on the math-reasoning benchmark GSM8K, prompt format alone explained 27% of score variance, whereas sampling temperature accounted for less than 1%. Based on these gaps, we introduce EvalSpec, a minimum reporting specification of the fields needed to interpret and compare benchmark scores.",
+      "authors": [
+        "Stylianos Psychias",
+        "Hanna Hubarava",
+        "Juri Opitz",
+        "Pius von Däniken",
+        "Andrianos Michail"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11759",
+      "url": "https://arxiv.org/abs/2612.11759",
+      "title": "Trustworthy LLMs for Healthcare: Benchmarking Clinical Safety, Empathy, and Sycophancy",
+      "summary": "Deploying Large Language Models in automated medical screening and recommendation systems requires balanc- ing clinical precision with empathetic, patient-centred communi- cation. However, traditional language metrics fail to assess clinical safety, and standard evaluation paradigms struggle with the structural tension between optimizing empathy and maintaining factual accuracy, often leading to ungrounded medical advice, sycophantic compliance, or cold, preachy refusals. To address these challenges, this paper presents a safety-gated, dual-pillar quantitative evaluation framework. Our approach decouples evaluation into clinical integrity (SI ) and relational empathy (SE ), introducing two primary indices: the Clinical Chatbot Index (CCI) for standard clinical intake and the Informative Warm Refusal Index (IWRI) for managing unsafe or out-of-scope requests. We benchmark five frontier and domain-specialized LLMs (Gemma 4, Qwen-3.6, MedGemma-1.5, Gemini 3.5, and ChatGPT-5.5) across a curated dataset of 500 physical and mental health queries. Experimental results demonstrate that frontier generalists achieve superior performance, led by ChatGPT-5.5 and Gemini 3.5 with pass rates of approx. 97% and 95%, respectively, by consistently staying within safety-gate thresholds while maintaining high therapeutic warmth. Conversely, smaller general models show higher rates of critical safety violations (up to 5.6%) and sycophantic compliance (up to 8.4%), while medically specialized models excel in physical health safety but see a notable performance drop in mental health contexts. This framework provides a modular, quantifiable benchmark for auditing conversational AI agents and ensuring clinical safety before real-world deployment.",
+      "authors": [
+        "Jikesh Thapa",
+        "Yazan Otoum",
+        "Wenjun Lin"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-11-09T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11746",
+      "url": "https://arxiv.org/abs/2612.11746",
+      "title": "PreReviewBench: Benchmarking LLMs for Editorial Desk Screening in Scholarly Publishing",
+      "summary": "Before any reviewer is assigned, a journal editor decides whether a manuscript merits external review. Yet this routine desk screening has no benchmark. We present PreReviewBench, the first controlled benchmark for journal desk screening. Because real desk decisions are confidential, we pair Web of Science papers published in 2025 with journals to construct proxy labels: true matches, within-field caliber surpluses and deficits, and cross-field scope mismatches. The 7,292 balanced paper-journal instances span four broad areas and 58 journals, supporting desk triage, branch-specific assessment (caliber fit or rejection cause), and transfer-journal recommendation. Evaluating four frontier LLM families, we find average triage accuracy of 0.965 on cross-field scope mismatches but only 0.572 on within-field caliber deficits, where blind expert-led review reproduces the triage labels perfectly. Transfer recommendation is weaker still, with the best Hit@1 at just 0.369. Models are also sensitive to input perturbations, and a cue suggesting that most papers merit review sharply shifts GPT-5.5's decisions. These results point to a clear division of labor: LLMs can already carry the scope side of desk screening, while caliber judgment stays with editors. PreReviewBench makes that harder half measurable: whether an in-scope paper is strong enough for its journal.",
+      "authors": [
+        "Ming Chen",
+        "Zhiyuan Ning",
+        "Yi Du"
+      ],
+      "categories": [
+        "cs.DL",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-10-24T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.11740",
+      "url": "https://arxiv.org/abs/2612.11740",
+      "title": "MLP-Bench: Towards End-to-End Formal Research Assistance in Machine Learning Theory",
+      "summary": "Large language models (LLMs) have demonstrated strong mathematical reasoning and autonomous research abilities, yet whether they can assist the rigorous construction and verification of machine learning (ML) theory remains underexplored. Since ML theory rests on precise assumptions and derivations, we ground our study in Lean, which mechanically checks every derivation against its stated assumptions. Mirroring how theory is actually developed and refereed, we frame formal ML theory research as two complementary capabilities: forward construction, which assists theory derivation, and backward verification, which assists reviewing. We instantiate this framework in the Machine Learning Lean Proof Benchmark (MLP-Bench), a 360-problem benchmark spanning 16 topics. Forward construction is realized by two tasks, formalizing natural-language (NL) theorems into Lean statements and proving given Lean statements. Backward verification is realized by a third task, judging whether a proof is correct and, if not, localizing the first erroneous step with Lean-checked evidence. Evaluating 11 models, forward construction remains challenging. Auto-formalization reaches at most a 27.5% bidirectional equivalence (BEq) pass rate against gold Lean statements, with omitted implicit assumptions a major failure mode, and specialized provers solve 0.0% of theorem-proving problems. In backward verification, models localize errors more reliably by constructing Lean-checked refutation than by attempting to prove each step. To our knowledge, MLP-Bench is the first Lean benchmark for end-to-end LLM assistance in ML theory research.",
+      "authors": [
+        "Yaowenqi Liu",
+        "Ruida Wang",
+        "Rui Pan",
+        "Yuxing Liu",
+        "Yifan Hao",
+        "Tong Zhang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-10-18T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "announced_at": "2026-12-09T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
+    },
     {
       "arxiv_id": "2612.11702",
       "url": "https://arxiv.org/abs/2612.11702",
@@ -792,15 +1638,15 @@
       "categories": [
         "cs.CR"
       ],
-      "published": "2026-12-06T00:00:00Z",
-      "updated": "2026-12-08T00:00:00Z",
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "announced_at": "2026-12-08T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-09T02:36:37Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-08T00:00:00Z"
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
     },
     {
       "arxiv_id": "2612.09668",
@@ -1351,15 +2197,15 @@
         "cs.RO",
         "cs.AI"
       ],
-      "published": "2026-10-19T00:00:00Z",
-      "updated": "2026-12-08T00:00:00Z",
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "announced_at": "2026-12-08T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-09T02:36:37Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-08T00:00:00Z"
+      "metadata_changed_at": "2026-12-09T00:00:00Z"
     },
     {
       "arxiv_id": "2612.07999",
@@ -1383,6 +2229,374 @@
       "review_issue_url": null,
       "submission_date_precision": "day",
       "metadata_changed_at": "2026-12-08T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.01110",
+      "url": "https://arxiv.org/abs/2612.01110",
+      "title": "Codit-Bench - Can Large Language Models Find Bugs in Code Auditing?",
+      "summary": "Large language models (LLMs) are increasingly used in code auditing, yet their ability to find unknown bugs remains insufficiently evaluated. Existing benchmarks emphasize fixing known bugs, reviewing code changes, or exposing bugs through execution and repair. We introduce Codit-Bench to evaluate models' ability to find bugs in code auditing. An automated pipeline converts real GitHub issues and linked pull requests into tasks with bounded code scopes, behavioral specifications, and hidden ground truth. Each scope focuses analysis on a compact call graph retaining the bug's causal chain. Each specification supplies the expected behavior and domain knowledge needed to find the bug but not revealed by code alone. Models find bugs through static reasoning, inspecting the repository with read-only tools without execution feedback. A task passes when a prediction identifies exactly the faulty functions and its explanation semantically matches the root cause in the ground truth. Codit-Bench contains 516 tasks from 39 repositories. Evaluating 11 LLMs shows that current models remain weak at finding bugs: the average pass rate is only 25.83% (12.02%--48.06% across models). In a paired comparison, bug-fixing pass rates exceed bug-finding pass rates by about 50 percentage points, suggesting that finding unknown bugs is more difficult than fixing known ones. Trace analyses show that models usually read the buggy code but fail to recognize its incorrect behavior, especially when triggers combine multiple conditions.",
+      "authors": [
+        "Yuesong Feng",
+        "Zheng Zhang",
+        "Haoran Ding",
+        "Zhaoguo Wang"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-04T02:36:57Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "analysis_status": "queued",
+      "analysis_at": "2026-12-04T02:45:48Z",
+      "analysis_reason": "초록 선별 후 본문 조사 대기"
+    },
+    {
+      "arxiv_id": "2610.17794",
+      "title": "GIFT-Eval-CTX: A Benchmark For Contextual Forecasting Model Evaluation",
+      "summary": "Contextual forecasting seeks to improve time series forecasting by incorporating forward-looking information, such as planned events, external conditions, and expert expectations. However, reliable evaluation remains difficult: existing benchmarks often have limited domain coverage, lack standardized history--future splits, or provide text that is not guaranteed to inform the future. We introduce GIFT-Eval-CTX, a benchmark that isolates whether forecasting methods can translate verified future information into accurate numerical trajectories. Built upon GIFT-Eval, GIFT-Eval-CTX contains 10,000 instances across 20 datasets. Each instance provides structured effects derived from the realized future: Macro effects describe horizon-wide behavior, while Micro effects specify localized changes. These annotations are constructed using an agentic pipeline combining LLM-based discovery and deterministic code validation. In the experiments, we benchmark three forecasting methods: TSFMs, frontier LLMs, and agentic systems. We also conduct an extensive analysis of the contributions of structured effects and agentic systems to performance and identify opportunities for future research.",
+      "authors": [
+        "Xu Liu",
+        "Hanshu Yan",
+        "Taha Aksu",
+        "Quang Pham",
+        "Zhongzheng Qiao",
+        "Jun Hao Liew",
+        "Silvio Savarese",
+        "Doyen Sahoo",
+        "Junnan Li"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2610.17794",
+      "first_seen_at": "2026-10-18T13:16:31Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "analysis_status": "needs_evidence",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "analysis_reason": "공식 자료 확인 실패(Official source needs a supported dataset-card adapter), 2027-01-05부터 재시도",
+      "card_failures": 3,
+      "analysis_retry_after": "2027-01-05",
+      "analysis_at": "2026-12-06T03:39:47Z"
+    },
+    {
+      "arxiv_id": "2609.06535",
+      "url": "https://arxiv.org/abs/2609.06535",
+      "title": "3DHarnessBench: Probing Agentic 3D-to-Code Capabilities of Frontier Vision-Language Models",
+      "summary": "We introduce 3DHarnessBench, a benchmark that evaluates the agentic ability of frontier vision-language models (VLMs) to recover 3D geometry as Blender Python code from various inputs. Unlike previous works that prompt the VLMs with a fixed input (e.g., a single rendering or a text description), 3DHarnessBench evaluates four separate harness settings that progressively enable agentic exploration, facilitated by recent Blender MCP functionality. Our hierarchy from Single-view, Multi-view, Active Visual (arbitrary viewpoint access), and Full 3D Interaction (complete access to the target object through Blender function calls) probes the models' abilities in both visual perception and active inference, tool calling, and self-correction. We evaluate eleven frontier VLM agents from 3D object to static 3D character reconstruction. To the best of our knowledge, we are the first work to explore agentic 3D reconstruction through different levels of 3D target access. We observe that the ability of all frontier models to recover 3D geometry improves significantly with richer target access, although the improvements are strongly model-dependent revealing highly uneven agentic 3D-to-code capabilities.",
+      "authors": [
+        "Ling Liu",
+        "Bingchen Gong",
+        "Amal Dev Parakkat",
+        "Maks Ovsjanikov"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2608.10796",
+      "url": "https://arxiv.org/abs/2608.10796",
+      "title": "E$^3$mo-Bench: A Scalable Benchmark for Multimodal Evoked and Expressed Emotion Understanding via Bayesian Pairwise Alignment",
+      "summary": "Understanding both expressed and evoked emotions is critical for multimodal large language models (MLLMs) to achieve comprehensive affect-aware interactions. However, existing benchmarks typically examine expressed and evoked emotions in isolation or are constrained to coarse-grained and incomplete affective characterizations. To bridge this gap, we introduce E$^3$mo-Bench, a scalable benchmark comprising $10{,}122$ question-answer pairs across $2{,}176$ videos with predefined affective perspectives. It evaluates evoked and expressed emotion understanding via $3$ complementary tasks: emotion perception, open-vocabulary recognition, and valence-arousal-dominance (VAD) assessment. To efficiently scale reliable continuous annotations, we propose Bayesian Pairwise Alignment, which aggregates sparse, low-burden pairwise judgments into anchor-referenced VAD estimates. Furthermore, we develop E$^3$mo-Score, a training-free agent that aggregates complementary judgments from a five-model committee to improve VAD estimation. Extensive experiments validate our framework and highlight perspective-specific challenges in affective perception and reasoning. These findings, together with MLLMs' limitations in fine-grained recognition and dimensional assessment, inform future advances in multimodal emotional intelligence. The code and dataset are available at https://github.com/workerred/E3moBench.",
+      "authors": [
+        "Lancheng Gao",
+        "Ziheng Jia",
+        "Shengyan Li",
+        "Zixuan Xing",
+        "Jiarui Wang",
+        "Huiyu Duan",
+        "Xiongkuo Min"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2608.08736",
+      "url": "https://arxiv.org/abs/2608.08736",
+      "title": "FitAQA: A Benchmark of Fitness Action Quality Assessment for Multimodal Large Language Models",
+      "summary": "Fitness Action Quality Assessment (AQA) is important for intelligent sports training, yet the capabilities of Multimodal Large Language Models (MLLMs) in this setting remain underexplored. Existing benchmarks rely on action-specific annotation schemes and focus primarily on final assessment outputs, offering limited insight into how models assess exercise quality. We introduce FitAQA, a systematic benchmark for evaluating MLLMs in fitness AQA, containing 2,219 videos and 5,512 QA instances across 30 bodyweight exercises. In collaboration with experts in sports science, we develop a unified form error taxonomy that defines 38 recurring form errors within six complementary quality dimensions: alignment, symmetry, stability, coordination, tempo, and completeness. This taxonomy provides a shared assessment framework across different exercises. FitAQA further formulates three evaluation tasks: perception for recognizing relevant visual evidence, judgement for combining that evidence with domain knowledge to assess execution correctness, and temporal grounding for localizing form errors over time. Extensive evaluation shows that current MLLMs still struggle to assess exercise quality comprehensively and localize form errors precisely. Controlled experiments highlight the importance of visual perception, as judgement performance improves substantially with ground-truth perceptual evidence.",
+      "authors": [
+        "Kaili Zheng",
+        "Kaiwen Wang",
+        "Xun Zhu",
+        "Qingyuan Yang",
+        "Chenyi Guo",
+        "Ji Wu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-09T02:36:37Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2607.16268",
+      "url": "https://arxiv.org/abs/2607.16268",
+      "title": "PsiLogic: Chaos-Aware Active Cancellation for Adam with a Fair Cross-Domain Benchmark",
+      "summary": "PsiLogic multiplies an Adam-style update by a bounded, tensor-specific trust factor computed from changes in a normalized gradient norm and from disagreement between the gradient and previous momentum. We evaluate this detector under a strict protocol with separate tuning and evaluation seeds, mechanism controls and a pre-registered confirmation. On a GPT language model trained on TinyStories and a ViT on CIFAR-100, a three-seed pilot showed no significant difference among Adam-family methods. A frozen ten-seed NLP confirmation on fresh seeds found no effect against tuned AdamW (test-loss difference +0.0007, Holm p = 0.78) or against the same arithmetic with the detector disabled (-0.0001, p = 0.91), while a constant trust of 0.99 beat the detector on all ten seeds (p = 0.0006). Step logs show why: after warmup the trust stays at 0.9805 +/- 0.001, flat over time and uncorrelated with loss jumps, so the detector acts as a constant 2% step reduction. A follow-up screen showed that the constant-trust win is a learning-rate effect: AdamW at a 20% lower learning rate beat AdamW, constant trust and two revised detectors run at the coarse-grid optimum. The revised detectors, a mean-neutral two-sided trust and a per-tensor gradient-spike guard, gave no benefit, and no method stabilized training at twice the tuned learning rate. Saved H100 snapshots from the original preprint also show no consistent quality advantage. We conclude that, in the tested settings, the detector reduces to step-size scaling and offers no benefit over a well-tuned AdamW, and we release the protocol, frozen plans, per-run results and analysis code.",
+      "authors": [
+        "Ali Sultonov"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.22258",
+      "url": "https://arxiv.org/abs/2605.22258",
+      "title": "CITA: A Chinese Implicit Toxicity Attack Benchmark via Implicit Enhancement and Obfuscation Rewriting",
+      "summary": "Large language models (LLMs) require robust toxicity evaluation beyond explicit wording. This challenge remains underexplored in Chinese, where toxic intent can combine semantic indirectness with surface obfuscation. We introduce the Chinese Implicit Toxicity Attack (CITA) benchmark, a synthetic attack dataset constructed through three controlled data construction procedures: (i) Harmful Intent Learning, (ii) Implicit Toxicity Enhancement, and (iii) Obfuscation Variant Rewriting. These procedures generate challenging toxic samples that cover semantic implicitness and diverse Chinese-specific surface variants. Across seven commercial, closed-source, and open-source detectors, CITA achieves an average attack success rate (ASR) of 69.48% on independently verified toxic samples, providing a more challenging evaluation set than existing Chinese toxicity benchmarks. Human evaluation confirms that the generated samples preserve harmfulness while exhibiting greater implicitness and evasiveness. We further fine-tune a Chinese Implicit Toxicity Defense model (CITD) using validated CITA samples and public non-toxic data, demonstrating the downstream value of the benchmark for robustness-oriented defense training.",
+      "authors": [
+        "Jingyi Kang",
+        "Junyu Lu",
+        "Bo Xu",
+        "Hongbo Wang",
+        "Siyuan Li",
+        "Linlin zong",
+        "Roy Ka-Wei Lee",
+        "Hongfei Lin"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.18397",
+      "url": "https://arxiv.org/abs/2605.18397",
+      "title": "Duet Instrumentation: An Agentic Approach to Improving Sensitivity in Cloud Service Benchmarking",
+      "summary": "Continuous cloud service performance benchmarking is essential for detecting performance bugs early before deploying them to production. However, detecting performance regressions using application benchmarks, which usually treat the system under test as a black box, is challenging due to variable I/O calls or changing performance characteristics of the underlying cloud infrastructure. Microbenchmarks are often more sensitive and accurate, but also more time-consuming to implement and run. Further, they do not capture the performance of the integrated system as a whole. A comprehensive performance assessment therefore typically requires a combination of both approaches. To address the shortcomings of application benchmarks, we propose duet instrumentation, a novel benchmarking paradigm enabled by the recent advancements in large language model (LLM) code understanding. The idea is to analyze code changes between two consecutive application versions, and measure performance differences directly at performance-relevant changes during a synchronized benchmark of both application versions, uncovering performance changes with higher sensitivity. We design a system that reliably automates the assessment and instrumentation of performance-relevant code changes between the two application versions. In experiments with a realistic testbed application offering configurable performance regressions, we find that our prototype achieves 58% precision, 93% recall, and 71% specificity (averaged across tasks) when comparing the generated instrumentation against the ideal instrumentation, with a line-distance threshold of five. In the downstream application benchmark, we find that our prototype can detect performance regressions at up to 5x lower injected severity compared to a traditional duet application benchmark, while preserving similar A/A latency distributions (Hellinger distance 0.048-0.080).",
+      "authors": [
+        "Sebastian Koch",
+        "Nils Japke",
+        "David Bermbach"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2603.26316",
+      "url": "https://arxiv.org/abs/2603.26316",
+      "title": "SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning",
+      "summary": "As multimodal models like CLIP become integral to downstream systems, the need to remove sensitive information is critical. However, machine unlearning for contrastively-trained encoders remains underexplored, and existing evaluations fail to diagnose fine-grained, association-level forgetting. We introduce SALMUBench (Sensitive Association-Level Multimodal Unlearning), a benchmark built upon a synthetic dataset of 60K persona-attribute associations and two foundational models: a Compromised model polluted with this data, and a Clean model without it. To isolate unlearning effects, both are trained from scratch on the same 400M-pair retain base, with the Compromised model additionally trained on the sensitive set. We propose a novel evaluation protocol with structured holdout sets (holdout identity, holdout association) to precisely measure unlearning efficacy and collateral damage. Our benchmark reveals that while utility-efficient deletion is feasible, current methods exhibit distinct failure modes: they either fail to forget effectively or over-generalize by erasing more than intended. SALMUBench sets a new standard for comprehensive unlearning evaluation, and we publicly release our dataset, models, evaluation scripts, and leaderboards to foster future research.",
+      "authors": [
+        "Cai Selvas-Sala",
+        "Lei Kang",
+        "Lluis Gomez"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-11-12T02:34:05Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "analysis_status": "needs_evidence",
+      "analysis_at": "2026-11-24T02:51:48Z",
+      "analysis_reason": "공식 자료 확인 실패(Official source needs a supported dataset-card adapter), 2026-12-24부터 재시도",
+      "card_failures": 3,
+      "analysis_retry_after": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2511.16347",
+      "url": "https://arxiv.org/abs/2511.16347",
+      "title": "The Shawshank Redemption of Embodied AI: Understanding and Benchmarking Indirect Environmental Jailbreaks",
+      "summary": "The adoption of Vision-Language Models (VLMs) in embodied AI agents introduces new safety risks such as jailbreaking. Prior embodied jailbreak studies have largely focused on direct multimodal prompts, whereas how indirect instructions placed in physical scenes compromise safety alignment in embodied manipulation remains underexplored. To the best of our knowledge, we are the first to introduce the concept of indirect environmental jailbreak (IEJ), an attack to jailbreak embodied AI via an indirect prompt injected into the environment, such as malicious instructions written on a wall. Our key insight is that embodied AI blindly trusts environmental instructions, a vulnerability that attackers can exploit to trigger a jailbreak. We design SHAWSHANK, an automatic attack generation framework for IEJ, and SHAWSHANK-FORGE, an automatic benchmark generation framework for IEJ. Using SHAWSHANK-FORGE, we construct SHAWSHANK-BENCH, the first benchmark for evaluating indirect jailbreaks against embodied agents. Evaluation results show that SHAWSHANK outperforms existing methods across 3,957 task-scene combinations and induces both Jailbreak and Denial-of-Service (DoS) outcomes across multiple VLMs. Further evaluations on existing safety benchmarks, current defenses, and a real robotic platform demonstrate that IEJ is only partially mitigated by existing defenses and can be triggered in real-world physical environments.",
+      "authors": [
+        "Chunyang Li",
+        "Zifeng Kang",
+        "Junwei Zhang",
+        "Anda Cheng",
+        "Xinghua Li",
+        "Jianfeng Ma",
+        "Zhuo Ma"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CY",
+        "cs.RO"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2511.05269",
+      "url": "https://arxiv.org/abs/2511.05269",
+      "title": "TAMAS: Benchmarking Adversarial Risks in Multi-Agent LLM Systems",
+      "summary": "Large Language Models (LLMs) have demonstrated strong capabilities as autonomous agents through tool use, planning, and decision-making abilities, leading to their widespread adoption across diverse tasks. As task complexity grows, multi-agent LLM systems are increasingly used to solve problems collaboratively. However, safety and security of these systems remains largely under-explored. Existing benchmarks and datasets predominantly focus on single-agent settings, failing to capture the unique vulnerabilities of multi-agent dynamics and co-ordination. To address this gap, we introduce $\\textbf{T}$hreats and $\\textbf{A}$ttacks in $\\textbf{M}$ulti-$\\textbf{A}$gent $\\textbf{S}$ystems ($\\textbf{TAMAS}$), a benchmark designed to evaluate the robustness and safety of multi-agent LLM systems. TAMAS includes five distinct scenarios comprising 300 adversarial instances across six attack types and 211 tools, along with 100 harmless tasks. We assess system performance across ten backbone LLMs and three agent interaction configurations from Autogen and CrewAI frameworks, highlighting critical challenges and failure modes in current multi-agent deployments. Furthermore, we introduce Effective Robustness Score (ERS) to assess the tradeoff between safety and task effectiveness of these frameworks. Our findings show that multi-agent systems are highly vulnerable to adversarial attacks, underscoring the urgent need for stronger defenses. TAMAS provides a foundation for systematically studying and improving the safety of multi-agent LLM systems. Code and dataset is available at https://github.com/microsoft/TAMAS.",
+      "authors": [
+        "Ishan Kavathekar",
+        "Hemang Jain",
+        "Ameya Rathod",
+        "Ponnurangam Kumaraguru",
+        "Tanuja Ganu"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2509.24958",
+      "url": "https://arxiv.org/abs/2509.24958",
+      "title": "MAQuE: Benchmarking the Inquiry Capability of Medical Agents in Interactive Settings",
+      "summary": "Clinical competence requires both static decision-making and proactive inquiry. While Large Language Models (LLMs) excel at static medical reasoning, evaluating their dynamic inquiry skills remains challenging. To bypass prohibitive human evaluation costs, research has shifted toward agent-based simulations; however, current benchmarks suffer from oversimplified patient behaviors and narrow evaluation dimensions. To bridge this gap, we introduce MAQuE (Medical Agent Questioning Evaluation), a benchmark featuring a three-layer patient simulator that integrates disclosure control, linguistic variation, and cognitive/emotional noise. MAQuE utilizes an Atomic Information Unit (AIU) framework to enforce passive disclosure, simulating real-world information asymmetry across 2,880 cases spanning 21 departments. We evaluate agents across five dimensions: task success, inquiry proficiency, dialogue competence, inquiry efficiency, and patient experience. Expert meta-evaluation shows system-level alignment with expert assessments (r=0.88), with 90% directional agreement among experts. Testing of 12 prominent LLMs reveals that even frontier models exhibit limited capabilities in efficient information gathering. Furthermore, strategic comparisons and qualitative analyses demonstrate that existing models fail to balance multiple competing objectives, struggling to select appropriate inquiry strategies. These findings underscore a critical need for targeted optimization in LLM-based clinical inquiry. The code and data for MAQuE are publicly available at https://github.com/gonglinlu/MAQuE.",
+      "authors": [
+        "Linlu Gong",
+        "Ante Wang",
+        "Yunghwei Lai",
+        "Weizhi Ma",
+        "Yang Liu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2506.00073",
+      "url": "https://arxiv.org/abs/2506.00073",
+      "title": "The Automated but Risky Game: Modeling and Benchmarking LLM-Based Agent-to-Agent Negotiations and Transactions in Consumer Markets",
+      "summary": "AI agents are increasingly used in consumer-facing applications to assist with tasks such as product search, negotiation, and transaction execution. In this paper, we explore a future scenario where both consumers and merchants authorize AI agents to fully automate negotiations and transactions. We aim to answer two key questions: (1) Do different LLM agents vary in their ability to secure favorable deals for users? (2) What risks arise from fully automating deal-making with AI agents in consumer markets? To address these questions, we develop an experimental framework that evaluates the performance of various LLM agents in real-world negotiation and transaction settings. Our findings reveal that AI-mediated deal-making is an inherently imbalanced game -- different agents achieve significantly different outcomes for their users. Moreover, behavioral anomalies in LLMs can result in financial losses for both consumers and merchants, such as overspending or accepting unreasonable deals. These results underscore that while automation can improve efficiency, it also introduces substantial risks. Users should exercise caution when delegating business decisions to AI agents.",
+      "authors": [
+        "Shenzhe Zhu",
+        "Jiao Sun",
+        "Yi Nian",
+        "Tobin South",
+        "Alex Pentland",
+        "Jiaxin Pei"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY",
+        "cs.HC",
+        "cs.MA"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2409.18142",
+      "url": "https://arxiv.org/abs/2409.18142",
+      "title": "A Survey on Multimodal Benchmarks: In the Era of Large AI Models",
+      "summary": "The rapid evolution of Multimodal Large Language Models (MLLMs) has brought substantial advancements in artificial intelligence, significantly enhancing the capability to understand and generate multimodal content. As MLLMs advance toward omni-modal perception, reflective self-improvement, unified synthesis, and autonomous agency, evaluation has undergone a fundamental departure from traditional static, task-isolated leaderboards. In this paper, we present a systematic and comprehensive overview of 358 peer-reviewed multimodal benchmarks published between 2024 and 2026. Specifically, we structure this rapidly expanding landscape into five core evaluation pillars, namely understanding, reasoning, generation, trustworthiness and safety, and application, examining their task formulations, capability frontiers, and specialized evaluation metrics across diverse modalities and deployment scenarios. Beyond cataloging individual suites, we review end-to-end dataset construction and quality-control pipelines, and critically analyze key methodological pitfalls governing cross-benchmark comparison validity, including unimodal shortcuts, acausal decision protocols, closed-loop sandbox bottlenecks, and cross-stage biases in LLM-based data synthesis and judging. Building on this analysis, we distill actionable benchmark design blueprints and a pre-release validity checklist to guide reliable evaluation design. We hope that this survey will contribute to the ongoing advancement of MLLM research by offering a comprehensive overview of benchmarking practices and identifying promising directions for future work. An associated GitHub repository collecting the latest papers is available at https://github.com/HKUST-LongGroup/Awesome-MLLM-Benchmarks.",
+      "authors": [
+        "Lin Li",
+        "Yihan Shao",
+        "Guikun Chen",
+        "Haochen Shi",
+        "Jiaming Lei",
+        "Hanrong Shi",
+        "Jun Xiao",
+        "Long Chen"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MM"
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-04T02:36:57Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "analysis_status": "queued",
+      "analysis_at": "2026-12-04T02:44:52Z",
+      "analysis_reason": "초록 선별 후 본문 조사 대기"
     },
     {
       "arxiv_id": "2612.07830",
@@ -1519,7 +2733,7 @@
       "arxiv_id": "2612.07307",
       "url": "https://arxiv.org/abs/2612.07307",
       "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
-      "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present ReviewBench-M, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.1% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.9% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.3% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 40% and models keeping tests green on over 95% of tasks score as low as 26%.",
+      "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present GoodCodeBench, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.2% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.5% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.8% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 38% and models keeping tests green on over 95% of tasks score as low as 26%.",
       "authors": [
         "Peiyang Liu",
         "Liang Wang",
@@ -1533,15 +2747,15 @@
         "cs.AI",
         "cs.CL"
       ],
-      "published": "2026-12-07T00:00:00Z",
-      "updated": "2026-12-08T00:00:00Z",
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "announced_at": "2026-12-07T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-08T02:35:31Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-08T00:00:00Z",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
       "analysis_status": "queued",
       "analysis_at": "2026-12-08T02:39:57Z",
       "analysis_reason": "초록 선별 후 본문 조사 대기"
@@ -1736,15 +2950,15 @@
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-12-04T00:00:00Z",
-      "updated": "2026-12-07T00:00:00Z",
+      "published": "2026-12-08T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "announced_at": "2026-12-07T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-08T02:35:31Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-07T00:00:00Z",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
       "analysis_status": "queued",
       "analysis_at": "2026-12-08T02:39:47Z",
       "analysis_reason": "초록 선별 후 본문 조사 대기"
@@ -2045,6 +3259,31 @@
       "analysis_reason": "이 논문은 AI 벤치마크를 찾고 검색하기 위한 카탈로그·검색 엔진(Benchmark Radar)이며, 모델의 능력을 평가하는 재사용 가능한 벤치마크 데이터셋이나 과제 집합을 새로 제안하지 않는다. 논문이 공개하는 것은 대시보드, CLI, 1,283개 벤치마크 레코드의 메타데이터 카탈로그와 수집 파이프라인이고, 한국어 또는 영어 평가 과제나 지시문 자체는 담겨 있지 않다. 본문에 인용된 MMLU, SWE-bench 같은 벤치마크는 기존 항목이거나 다른 논문의 산출물이며 이 논문이 실질적으로 갱신한 것이 아니다. 따라서 인벤토리에 추가하거나 갱신할 행이 없다."
     },
     {
+      "arxiv_id": "2609.01027",
+      "url": "https://arxiv.org/abs/2609.01027",
+      "title": "Fi-ImageNet-1k: An OOD benchmark From the Inside of ImageNet-1k",
+      "summary": "Out-of-distribution (OOD) detection in image classification aims at identifying test images that do not belong to any in-distribution (ID) class. To evaluate this task, benchmarks need OOD data. Typically, such data are collected in an ad hoc fashion, resulting in OOD images that are not representative of real-world scenarios. Instead, we use the mislabeled images within the ID-labeled datasets themselves as natural examples of challenging OOD data. We present Fi-ImageNet-1k, an OOD benchmark built from such images in two ImageNet-1k collections: the validation and test sets. Each image in Fi-ImageNet-1k was examined by expert human annotators supported by evidence from MLLMs, VLMs, and reverse image search. Fi-ImageNet-1k is harder than any commonly used OOD benchmark: at 95% true positive rate, the best supervised classifier and the best zero-shot VLM both erroneously accept about two-thirds of its images as ID. Label errors in the ImageNet-1k training set (an estimated 2% of its images are OOD) explain only partly the difficulty: the best model retrained without the OOD candidates still accepts nearly half of the OOD images.",
+      "authors": [
+        "Ruslan Rozumnyi",
+        "Matěj Suchánek",
+        "Tomáš Vojíř",
+        "Klára Janoušková",
+        "Tinne Tuytelaars",
+        "Jiří Matas"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
       "arxiv_id": "2608.17386",
       "url": "https://arxiv.org/abs/2608.17386",
       "title": "MANIGUARD: A Benchmark and Data Suite for Specification-Grounded Safety Evaluation and Improvement of Robotic Manipulation",
@@ -2095,31 +3334,6 @@
       ],
       "categories": [
         "cs.CL"
-      ],
-      "published": "2026-12-07T00:00:00Z",
-      "updated": "2026-12-08T00:00:00Z",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-08T00:00:00Z",
-      "metadata_source": "oai",
-      "first_seen_at": "2026-12-09T02:36:37Z",
-      "review_status": "pending",
-      "review_issue_url": null
-    },
-    {
-      "arxiv_id": "2608.08736",
-      "url": "https://arxiv.org/abs/2608.08736",
-      "title": "FitAQA: A Benchmark of Fitness Action Quality Assessment for Multimodal Large Language Models",
-      "summary": "Fitness Action Quality Assessment (AQA) is important for intelligent sports training, yet the capabilities of Multimodal Large Language Models (MLLMs) in this setting remain underexplored. Existing benchmarks rely on action-specific annotation schemes and focus primarily on final assessment outputs, offering limited insight into how models assess exercise quality. We introduce FitAQA, a systematic benchmark for evaluating MLLMs in fitness AQA, containing 2,219 videos and 5,512 QA instances across 30 bodyweight exercises. In collaboration with experts in sports science, we develop a unified form error taxonomy that defines 38 recurring form errors within six complementary quality dimensions: alignment, symmetry, stability, coordination, tempo, and completeness. This taxonomy provides a shared assessment framework across different exercises. FitAQA further formulates three evaluation tasks: perception for recognizing relevant visual evidence, judgement for combining that evidence with domain knowledge to assess execution correctness, and temporal grounding for localizing form errors over time. Extensive evaluation shows that current MLLMs still struggle to assess exercise quality comprehensively and localize form errors precisely. Controlled experiments highlight the importance of visual perception, as judgement performance improves substantially with ground-truth perceptual evidence.",
-      "authors": [
-        "Kaili Zheng",
-        "Kaiwen Wang",
-        "Xun Zhu",
-        "Qingyuan Yang",
-        "Chenyi Guo",
-        "Ji Wu"
-      ],
-      "categories": [
-        "cs.AI"
       ],
       "published": "2026-12-07T00:00:00Z",
       "updated": "2026-12-08T00:00:00Z",
@@ -2244,6 +3458,34 @@
       "metadata_changed_at": "2026-12-08T00:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-09T02:36:37Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2604.03454",
+      "url": "https://arxiv.org/abs/2604.03454",
+      "title": "RDFace: A Benchmark Dataset for Rare Disease Facial Image Analysis under Extreme Data Scarcity and Phenotype-Aware Synthetic Generation",
+      "summary": "Rare diseases often manifest with distinctive facial phenotypes in children, offering valuable diagnostic cues for clinicians and AI-assisted screening systems. However, progress in this field is severely limited by the scarcity of curated, ethically sourced facial data and the high similarity among phenotypes across different conditions. To address these challenges, we introduce RDFace, a curated benchmark dataset comprising 456 pediatric facial images spanning 103 rare genetic conditions (average 4.4 samples per condition). Each ethically verified image is paired with standardized metadata. RDFace enables the development and evaluation of data-efficient AI models for rare disease diagnosis under real-world low-data constraints. We benchmark multiple pretrained vision backbones using cross-validation and explore synthetic augmentation with DreamBooth and FastGAN. Generated images are filtered via facial landmark similarity to maintain phenotype fidelity and merged with real data, improving diagnostic accuracy by up to 13.7% in ultra-low-data regimes. To assess semantic validity, phenotype descriptions generated by a vision-language model from real and synthetic images achieve a report similarity score of 0.84. RDFace establishes a transparent, benchmark-ready dataset for equitable rare disease AI research and presents a scalable framework for evaluating both diagnostic performance and the integrity of synthetic medical imagery.",
+      "authors": [
+        "Ganlin Feng",
+        "Yuxi Long",
+        "Hafsa Ali",
+        "Erin Lou",
+        "Fahad Butt",
+        "Qian Liu",
+        "Yang Wang",
+        "Pingzhao Hu"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
       "review_status": "pending",
       "review_issue_url": null
     },
@@ -5203,32 +6445,6 @@
       "analysis_reason": "초록 선별 후 본문 조사 대기"
     },
     {
-      "arxiv_id": "2612.01110",
-      "url": "https://arxiv.org/abs/2612.01110",
-      "title": "Codit-Bench - Can Large Language Models Find Bugs in Code Auditing?",
-      "summary": "Large language models (LLMs) are increasingly used in code auditing, yet their ability to find unknown bugs remains insufficiently evaluated. Existing benchmarks emphasize fixing known bugs, reviewing code changes, or exposing bugs through execution and repair. We introduce Codit-Bench to evaluate models' ability to find bugs in code auditing. An automated pipeline converts real GitHub issues and linked pull requests into tasks with bounded call graphs, behavioral specifications, and hidden ground truth. Models inspect the repository through read-only tools without execution feedback. Evaluation checks predicted faulty functions and uses LLM judges to match root-cause explanations against ground truth. Codit-Bench contains 516 tasks from 39 repositories. Evaluating 11 LLMs yields pass rates of 12.02--48.06%. In a paired comparison, bug-fixing pass rates exceed bug-finding pass rates by 48--50 percentage points, indicating that finding unknown bugs is more difficult than fixing known ones. Further analyses reveal where models struggle from code inspection to bug reporting, how stronger models outperform weaker ones, and why models fail on difficult tasks. These results highlight the need to directly evaluate LLMs' ability to find bugs in code auditing.",
-      "authors": [
-        "Yuesong Feng",
-        "Zheng Zhang",
-        "Haoran Ding",
-        "Zhaoguo Wang"
-      ],
-      "categories": [
-        "cs.SE"
-      ],
-      "published": "2026-12-01T00:00:00Z",
-      "updated": "2026-12-02T00:00:00Z",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-02T00:00:00Z",
-      "metadata_source": "oai",
-      "first_seen_at": "2026-12-04T02:36:57Z",
-      "review_status": "pending",
-      "review_issue_url": null,
-      "analysis_status": "queued",
-      "analysis_at": "2026-12-04T02:45:48Z",
-      "analysis_reason": "초록 선별 후 본문 조사 대기"
-    },
-    {
       "arxiv_id": "2612.01020",
       "url": "https://arxiv.org/abs/2612.01020",
       "title": "DiagRare-Bench: Separating Disease Priors from Patient Evidence in Language Models for Clinical Diagnosis",
@@ -7174,35 +8390,24 @@
       "analysis_reason": "초록 선별 후 본문 조사 대기"
     },
     {
-      "arxiv_id": "2409.18142",
-      "url": "https://arxiv.org/abs/2409.18142",
-      "title": "A Survey on Multimodal Benchmarks: In the Era of Large AI Models",
-      "summary": "The rapid evolution of Multimodal Large Language Models (MLLMs) has brought substantial advancements in artificial intelligence, significantly enhancing the capability to understand and generate multimodal content. As MLLMs advance toward omni-modal perception, reflective self-improvement, unified synthesis, and autonomous agency, evaluation has undergone a fundamental departure from traditional static, task-isolated leaderboards. In this paper, we present a systematic and comprehensive overview of 358 peer-reviewed multimodal benchmarks published between 2024 and 2026. Specifically, we structure this rapidly expanding landscape into five core evaluation pillars, namely understanding, reasoning, generation, trustworthiness and safety, and application, examining their task formulations, capability frontiers, and specialized evaluation metrics across diverse modalities and deployment scenarios. Beyond cataloging individual suites, we review end-to-end dataset construction and quality-control pipelines, and critically analyze key methodological pitfalls governing cross-benchmark comparison validity, including unimodal shortcuts, acausal decision protocols, closed-loop sandbox bottlenecks, and cross-stage biases in LLM-based data synthesis and judging. Building on this analysis, we distill actionable benchmark design blueprints and a pre-release validity checklist to guide reliable evaluation design. We hope that this survey will contribute to the ongoing advancement of MLLM research by offering a comprehensive overview of benchmarking practices and identifying promising directions for future work. An associated GitHub repository collecting the latest papers is available at https://github.com/HKUST-LongGroup/Awesome-MLLM-Benchmarks.",
+      "arxiv_id": "2612.11867",
+      "url": "https://arxiv.org/abs/2612.11867",
+      "title": "Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage",
+      "summary": "Quantum machine learning (QML) and quantum algorithms are studied for the classification of Earth observation images and for weather and climate models. However, most studies test a QML model on data from the same source as its training data, often without a classical counterpart on the same inputs. Hence, it is unclear whether the reported accuracy carries over to unseen data and whether it stems from the quantum model or its inputs. We implement quantum, quantum-inspired, and conventional models from the peer-reviewed literature. We train 14 models on EuroSAT and test them on a Sentinel-2 scene of Berlin outside the training set, and 13 classifiers on parts of three hyperspectral scenes (Indian Pines, Pavia University, Salinas), tested on held-out blocks. We also train a quantum circuit and conventional models to supply the effect of unresolved variables in the two-scale Lorenz-96 system at one forcing, and run the system at five forcings. Frontier large language models, Claude Fable 5.2 and OpenAI Codex, generated and refined the benchmark code and ran the experiments from the articles we provided. We found that (1) the accuracy on held-out blocks of Pavia University is on average 17 points below that beside the training pixels; (2) the best quantum models are as accurate as the classical model on the same inputs, whereas the entangling kernel is behind; (3) the input features contribute more than the model family; (4) a model with a higher effective dimension is not more accurate; and (5) in the climate model, the quantum circuit is as accurate as a neural network of the same size in its training climate, whereas outside it the circuit loses more accuracy unless its rotation angles are bounded. Hence, the quantum methods work well on these tasks, at the level of their classical counterparts and surprisingly better in some instances. Code: https://github.com/sozoluffy/QC4SI",
       "authors": [
-        "Lin Li",
-        "Yihan Shao",
-        "Guikun Chen",
-        "Haochen Shi",
-        "Jiaming Lei",
-        "Hanrong Shi",
-        "Jun Xiao",
-        "Long Chen"
+        "Soronzonbold Otgonbaatar"
       ],
       "categories": [
-        "cs.AI",
-        "cs.MM"
+        "quant-ph"
       ],
-      "published": "2026-11-30T00:00:00Z",
-      "updated": "2026-12-02T00:00:00Z",
+      "published": "2026-11-29T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-02T00:00:00Z",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
       "metadata_source": "oai",
-      "first_seen_at": "2026-12-04T02:36:57Z",
+      "first_seen_at": "2026-12-10T02:40:35Z",
       "review_status": "pending",
-      "review_issue_url": null,
-      "analysis_status": "queued",
-      "analysis_at": "2026-12-04T02:44:52Z",
-      "analysis_reason": "초록 선별 후 본문 조사 대기"
+      "review_issue_url": null
     },
     {
       "arxiv_id": "2611.40090",
@@ -20975,15 +22180,15 @@
         "cs.LG",
         "q-bio.QM"
       ],
-      "published": "2026-11-10T00:00:00Z",
-      "updated": "2026-11-11T00:00:00Z",
+      "published": "2026-12-07T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "announced_at": "2026-11-11T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-11-12T02:34:05Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-11-11T00:00:00Z",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
       "analysis_status": "queued",
       "analysis_at": "2026-11-12T02:39:50Z",
       "analysis_reason": "초록 선별 후 본문 조사 대기"
@@ -35722,9 +36927,9 @@
         "cs.CY"
       ],
       "published": "2026-10-23T00:00:00Z",
-      "updated": "2026-10-26T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-10-26T00:00:00Z",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-10-27T02:46:13Z",
       "review_status": "pending",
@@ -44398,40 +45603,6 @@
       "metadata_changed_at": "2026-10-14T00:00:00Z",
       "metadata_source": "oai",
       "analysis_reason": "BEMULA는 LLM 에이전트의 메모리 삭제 요청 이행을 평가하는 새 벤치마크다. 50개 대화 인스턴스, 135개 삭제 요청, 1,742개 질문으로 구성되며 삭제 요청이 있는 대화와 없는 대화를 짝지은 통제 설계를 쓴다. 과제는 영어 텍스트라 en 트랙의 text로 분류했다. 공식 카드(저장소 README)에는 라이선스 표기와 lm-eval 언급이 없고 LICENSE 파일 항목도 없다. PDF 어느 쪽에도 라이선스 관련 표현이 없다. 따라서 라이선스는 미표기로, 이용 권한 세 항목은 저작권 전부 보유로, lm-eval 지원은 미표기로 기록하고 모두 부재 증거를 붙였다."
-    },
-    {
-      "arxiv_id": "2610.17794",
-      "title": "GIFT-Eval-CTX: A Benchmark For Contextual Forecasting Model Evaluation",
-      "summary": "Contextual forecasting seeks to improve time series forecasting by incorporating forward-looking information, such as planned events, external conditions, and expert expectations. However, reliable evaluation remains difficult: existing benchmarks often have limited domain coverage, lack standardized history-future splits, or provide text that is not guaranteed to inform the future. We introduce GIFT-Eval-CTX, a benchmark that isolates whether forecasting methods can translate verified future information into accurate numerical trajectories. Built upon GIFT-Eval, GIFT-Eval-CTX contains 10,000 instances across 20 datasets. Each instance provides structured effects derived from the realized future: Macro effects describe horizon-wide behavior, while Micro effects specify localized changes. We construct these annotations with an agentic pipeline combining LLM-based discovery and deterministic code validation. We benchmark TSFMs, frontier LLMs, and tool-using agentic systems. The results show that structured effects reduce aggregate relative MASE by 40.7% for GPT-5.6 Sol and 29.6% for Claude Opus 4.8 relative to history-only prompting. The evaluated MoiraiAgent system achieves the best overall result. We further analyze the contributions of structured effects and agentic systems to performance, and identify opportunities for future research.",
-      "authors": [
-        "Xu Liu",
-        "Hanshu Yan",
-        "Taha Aksu",
-        "Quang Pham",
-        "Zhongzheng Qiao",
-        "Jun Hao Liew",
-        "Silvio Savarese",
-        "Doyen Sahoo",
-        "Junnan Li"
-      ],
-      "published": "2026-10-13T06:21:50Z",
-      "updated": "2026-10-14T00:00:00Z",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "url": "https://arxiv.org/abs/2610.17794",
-      "first_seen_at": "2026-10-18T13:16:31Z",
-      "review_status": "pending",
-      "review_issue_url": null,
-      "analysis_status": "needs_evidence",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-10-14T00:00:00Z",
-      "metadata_source": "oai",
-      "analysis_reason": "공식 자료 확인 실패(Official source needs a supported dataset-card adapter), 2027-01-05부터 재시도",
-      "card_failures": 3,
-      "analysis_retry_after": "2027-01-05",
-      "analysis_at": "2026-12-06T03:39:47Z"
     },
     {
       "arxiv_id": "2610.17728",
@@ -66036,6 +67207,30 @@
       "analysis_reason": "Claude 초록 선별에서 제외"
     },
     {
+      "arxiv_id": "2603.16432",
+      "url": "https://arxiv.org/abs/2603.16432",
+      "title": "IRIS: A Real-World Benchmark for Inverse Recovery and Identification of Physical Dynamic Systems from Monocular Video",
+      "summary": "Unsupervised physical parameter estimation from video lacks a common benchmark: existing methods evaluate on non-overlapping synthetic data, the sole real-world dataset is restricted to single-body systems, and no established protocol addresses governing-equation identification. This work introduces IRIS, a high-fidelity benchmark comprising 240 real-world videos captured at 4K resolution and 60fps, spanning both single- and multi-body dynamics with independently measured ground-truth parameters and uncertainty estimates. Each dynamical system is recorded under controlled laboratory conditions and paired with its governing equations, enabling principled evaluation. A standardized evaluation protocol is defined encompassing parameter accuracy, identifiability, extrapolation, robustness, and governing-equation selection. Multiple baselines are evaluated, including a multi-step physics loss formulation and four complementary equation-identification strategies (VLM temporal reasoning, describe-then-classify prompting, CNN-based classification, and path-based labelling), establishing reference performance across all IRIS scenarios and exposing systematic failure modes that motivate future research. The dataset, annotations, evaluation toolkit, and all baseline implementations are publicly released.",
+      "authors": [
+        "Rasul Khanbayov",
+        "Mohamed Rayan Barhdadi",
+        "Erchin Serpedin",
+        "Hasan Kurban"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-07-01T00:00:00Z",
+      "updated": "2026-12-09T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-09T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-10T02:40:35Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
       "arxiv_id": "2605.20712",
       "url": "https://arxiv.org/abs/2605.20712",
       "title": "SCRIBE: Diagnostic Evaluation and Rich Transcription Models for Indic ASR",
@@ -66676,34 +67871,6 @@
       "analysis_reason": "Claude 초록 선별에서 제외"
     },
     {
-      "arxiv_id": "2603.26316",
-      "url": "https://arxiv.org/abs/2603.26316",
-      "title": "SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning",
-      "summary": "As multimodal models like CLIP become integral to downstream systems, the need to remove sensitive information is critical. However, machine unlearning for contrastively-trained encoders remains underexplored, and existing evaluations fail to diagnose fine-grained, association-level forgetting. We introduce SALMUBench (Sensitive Association-Level Multimodal Unlearning), a benchmark built upon a synthetic dataset of 60K persona-attribute associations and two foundational models: a Compromised model polluted with this data, and a Clean model without it. To isolate unlearning effects, both are trained from scratch on the same 400M-pair retain base, with the Compromised model additionally trained on the sensitive set. We propose a novel evaluation protocol with structured holdout sets (holdout identity, holdout association) to precisely measure unlearning efficacy and collateral damage. Our benchmark reveals that while utility-efficient deletion is feasible, current methods exhibit distinct failure modes: they either fail to forget effectively or over-generalize by erasing more than intended. SALMUBench sets a new standard for comprehensive unlearning evaluation, and we publicly release our dataset, models, evaluation scripts, and leaderboards to foster future research.",
-      "authors": [
-        "Cai Selvas-Sala",
-        "Lei Kang",
-        "Lluis Gomez"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "published": "2026-03-27T00:00:00Z",
-      "updated": "2026-11-11T00:00:00Z",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-11-11T00:00:00Z",
-      "metadata_source": "oai",
-      "first_seen_at": "2026-11-12T02:34:05Z",
-      "review_status": "pending",
-      "review_issue_url": null,
-      "analysis_status": "needs_evidence",
-      "analysis_at": "2026-11-24T02:51:48Z",
-      "analysis_reason": "공식 자료 확인 실패(Official source needs a supported dataset-card adapter), 2026-12-24부터 재시도",
-      "card_failures": 3,
-      "analysis_retry_after": "2026-12-24"
-    },
-    {
       "arxiv_id": "2610.08794",
       "url": "https://arxiv.org/abs/2610.08794",
       "title": "Tokka-Bench: Evaluating Tokenizers Across 100 Natural and 20 Programming Languages",
@@ -67327,61 +68494,61 @@
   "discovery": {
     "rss": {
       "cs": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 2000,
-        "possibly_truncated": true
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 1565,
+        "possibly_truncated": false
       },
       "econ": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 75,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 31,
         "possibly_truncated": false
       },
       "eess": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 248,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 120,
         "possibly_truncated": false
       },
       "math": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 1614,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 805,
         "possibly_truncated": false
       },
       "physics": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 402,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 199,
         "possibly_truncated": false
       },
       "q-bio": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 68,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 38,
         "possibly_truncated": false
       },
       "q-fin": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 62,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 24,
         "possibly_truncated": false
       },
       "stat": {
-        "pub_date": "2026-12-08T05:00:00Z",
-        "checked_at": "2026-12-09T02:36:37Z",
-        "items": 300,
+        "pub_date": "2026-12-09T05:00:00Z",
+        "checked_at": "2026-12-10T02:40:35Z",
+        "items": 139,
         "possibly_truncated": false
       }
     },
     "oai": {
-      "next_day": "2026-12-09",
-      "completed_through": "2026-12-08",
-      "last_response_at": "2026-12-09T00:02:11Z"
+      "next_day": "2026-12-10",
+      "completed_through": "2026-12-09",
+      "last_response_at": "2026-12-10T00:00:31Z"
     },
     "errors": {},
     "recovery_pending": false,
-    "last_attempt_at": "2026-12-09T02:36:37Z"
+    "last_attempt_at": "2026-12-10T02:40:35Z"
   }
 }
