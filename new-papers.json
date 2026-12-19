@@ -1,26 +1,711 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-17T02:33:47Z",
+  "last_checked_at": "2026-12-19T02:34:10Z",
   "papers": [
+    {
+      "arxiv_id": "2612.29410",
+      "url": "https://arxiv.org/abs/2612.29410",
+      "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+      "summary": "Current LLM-based question answering systems provide cited evidence for their claims. However, determining whether each claim within the generated responses is fully supported by its cited evidence is still an ongoing research problem. The task of evaluating attribution quality, or faithfulness to the source text, goes beyond the traditional idea of lexical matching used for relevance in early QA tasks, and the use of lexical models based on semantic distance or word overlap has declined in favor of NLI-based models and large fine-tuned models. The larger fine-tuned models tend to perform best on current special-purpose benchmarks such as AttributionBench despite struggling with OOD data. Still, exactly why human judgments of faithfulness should align better with LLM evaluators than those based on lexical entailment has never been fully explained. We address the problem with current entailment models by introducing bidirectionality and codifying that idea into a new evaluation modeling approach. We show that this approach is both lightweight and extensible yet competitive with SOTA LLM-based methods, avoiding the pitfalls of both standard NLI and word-overlap approaches. We further show that our model architecture is motivated by a deeper understanding of the gap between lexical distance and faithful claim attribution, exposing the conceptual mechanism behind attribution quality evaluation.",
+      "authors": [
+        "Arnav Mantro",
+        "Leslie Barrett"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.29327",
+      "url": "https://arxiv.org/abs/2612.29327",
+      "title": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+      "summary": "Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. Although large language models (LLMs) could accelerate this process, how well they handle it is largely unknown. We introduce WellLogBench, the first expert-reviewed benchmark for this task, built with over 1,000 hours of expert review: 1,075 validated QA pairs across six petrophysical categories and three reasoning levels, from single-formation interpretation to cross-formation and multi-well synthesis. To make raw LAS logs usable by LLMs, we develop Petrophys, a Python petrophysics library that turns million-token depth-indexed logs into compact, lithology-aware structured contexts with reproducible calculations; Dynamic Feature Selection (DFS) then cuts the context supplied to the model by up to 70%. We also present WellLog-LLM, a domain-specialized model family built on three open backbones: K2-Horizon-3.7B, K2-Horizon-7B, and Qwen3.5-27B. Each backbone is post-trained with DPO and GRPO, then refined through inference-time Group Relative Context Optimization (GRCO). On the full benchmark, GPT-5.6 Luna (high) leads with an Overall score of 71.4. WellLog-LLM-27B reaches 66.9, on par with one of the strongest open-weight models, the 763B DeepSeek V4.1 Flash, with 28x fewer parameters, and WellLog-LLM-7B comes within one point of it with 109x fewer. Both surpass the 1T-parameter Kimi-K2.6 and are on par with or better than the closed-source Gemini 2.5 Pro, and WellLog-LLM-3.7B is on par with Kimi-K2.6. Post-training raises the Overall score of every backbone by 9 to 11 points. Project page: https://welllogbench.com/ Petrophys: https://welllogbench.com/petrophys/ Hugging Face: https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench",
+      "authors": [
+        "Sambal Shikhar",
+        "Lee Ming Xiang",
+        "Zhaksylyk Kabashev",
+        "Jean Lahoud",
+        "Sandesh Bharadwaj",
+        "Sunil Kumar Sahu",
+        "Onkar Pandit",
+        "Martin Takáč",
+        "Rao Muhammad Anwer",
+        "Federico Castanedo",
+        "Hisham Cholakkal"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.29183",
+      "url": "https://arxiv.org/abs/2612.29183",
+      "title": "EarthDataBench: Benchmarking LLM Agents for Long-Horizon Scientific Data Production",
+      "summary": "Transforming heterogeneous Earth data into reliable scientific products requires complex, labor-intensive processing, limiting the pace and scale of research. Although large language model (LLM) agents have demonstrated success in automating a range of scientific tasks, their ability to produce research-quality Earth-science data remains insufficiently assessed. We introduce EarthDataBench, a benchmark of 40 executable, paper-derived tasks spanning seven Earth-science topics and diverse data sources, processing mechanisms, and product types. Tasks require agents to complete long-horizon scientific workflows, integrating heterogeneous data and implementing domain-specific methods to produce research-quality datasets. Unlike existing QA benchmarks that rely on matching reference answers, our evaluation combines comparisons with expert products and validation against independent observations, enabling assessment of whether agent-generated products match or surpass expert-reference quality. Across 11 LLMs and 17 model--harness configurations, 59.2\\% of outcomes pass scientific-consistency checks, but only 15.0\\% reach expert-reference quality or higher and 0.7\\% outperform expert references on independent validation. Our empirical results suggest that reliable execution remains a key bottleneck in scientific data production, even when methods are prescribed. EarthDataBench provides a testbed for advancing research-ready data production in Earth science and assessing improvements beyond expert references.",
+      "authors": [
+        "Hao Chen",
+        "Zhe Jiang",
+        "Jun Zhu",
+        "Feng Liu",
+        "Fenghua Ling",
+        "Peiqin Zhuang",
+        "Haobo Li",
+        "Xinyu Gu",
+        "Lei Bai"
+      ],
+      "categories": [
+        "cs.CV",
+        "physics.geo-ph"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.29149",
+      "url": "https://arxiv.org/abs/2612.29149",
+      "title": "MIRA-MINT: A German Benchmark for Generating and Checking STEM Teaching Material with Language Models",
+      "summary": "Language models are increasingly used to create and revise teaching material, and it is often claimed in general terms that AI makes mistakes. How often it does, however, depends on the model and its configuration, and the quality of the resulting material is rarely measured systematically, especially in German. This paper presents MIRA-MINT, an open benchmark of 280 reviewed items for mathematics, physics, chemistry and biology in grades 7 to 10. Five task types cover creating learning tasks, explaining concepts, diagnosing student misconceptions, detecting false or outdated statements in textbook passages, and judging whether a task matches a learning objective. Open-ended outputs are scored by a panel of three judge models from different providers against item-specific criteria; the panel is validated against human ratings and an error-injection test. Ten models are evaluated without access to external sources, from models running on a laptop to commercial frontier models. Error rates differ markedly between models: commercial models fully solve 96 to 100% of the passages with false or outdated statements, local models 60 to 94%, although the best local model matches the commercial ones on misconception feedback. The validation further shows that rubric levels near the ceiling are unstable even for a single human rater, that a judge rubric contradicting the task can silently distort results, and that correctness ratings favour shorter answers. Data, code and all model outputs are released at https://github.com/stefanpietrusky/mira-mint and https://huggingface.co/datasets/pietrusky/mira-mint.",
+      "authors": [
+        "Stefan Pietrusky"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.29148",
+      "url": "https://arxiv.org/abs/2612.29148",
+      "title": "ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates",
+      "summary": "AI-assisted clinical decision support requires large language models (LLMs) to reason and make decisions as evidence accumulates, rather than merely predict final diagnoses. However, existing benchmarks rarely provide expert reasoning traces aligned with the evidence available at each stage, making it difficult to assess how models reason and adapt to new information. To address this gap, we introduce ClinTRACE, a longitudinal clinical reasoning benchmark built from live, multi-expert discussions of real-world cases. Unlike retrospective rationales, these discussions capture physicians' reasoning before subsequent findings are revealed, providing a direct reference for evaluating how clinical reasoning evolves over time. Using a physician co-designed taxonomy and an audited data-extraction pipeline, we structure these discussions into time-aligned trajectories that link available evidence to expert interpretations, hypothesis updates, and proposed actions. The dataset includes 1,464 public cases with 84,044 atomic reasoning steps, plus 184 non-public cases reserved for evaluation. We formulate five complementary tasks to evaluate longitudinal clinical reasoning, covering progressive diagnosis and reasoning, action planning, hypothesis tracking, evidence--hypothesis relation prediction, and clinical statement typing. Evaluation of 11 general-purpose and medical LLMs reveals a substantial gap between diagnostic accuracy and the ability to capture expert reasoning. The leading model achieves 76.7% top-5 diagnostic accuracy but only 33.3% reasoning comprehensiveness. Supervised fine-tuning improves selected longitudinal reasoning capabilities and shows promising transfer beyond ClinTRACE, with diagnostic gains on two external benchmarks.",
+      "authors": [
+        "Zhiwen You",
+        "Austin C. Rezigh",
+        "Zihui Yun",
+        "Alec B. Rezigh",
+        "Saman Nematollahi",
+        "Yue Guo"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28950",
+      "url": "https://arxiv.org/abs/2612.28950",
+      "title": "Gettier strikes again: A benchmark for event-centric multi-video claim verification",
+      "summary": "Video evidence can appear to support a claim about an event while failing to establish crucial facts. Verifying real-world event claims is especially challenging: Systems must reason over incomplete and overlapping multi-modal evidence that spans different locations and times, and establishing a claim may require contextual knowledge beyond what the videos provide or what is available in trusted sources. We introduce The Gettier Event Benchmark (GEB) to evaluate whether models can determine when audiovisual evidence and explicitly supplied contextual facts jointly establish an event claim. GEB contains over 1,000 human-annotated event claims that require cross-video reasoning. We vary claims, evidence bundles, and grants---truthful contextual facts supplied during verification---and assign a separate label to each claim-evidence-grant family. GEB exposes a discrepancy between correctly judging what videos show and establishing claims about the depicted events. Across 8 VLMs we find the rate of false support for claims ranges between 74% and 92% despite correct judgments on matched observations about the same underlying videos. We also find that simply granting that all videos belong to the same event can flip a correct NOT ESTABLISHED verdict to an incorrect SUPPORTED verdict. To test whether verifiers distinguish claim truth from evidential support, we introduce Gettier Challenge Problems, a subset pairing true event claims with convincing but insufficient evidence, inspired by Gettier problems in epistemology.",
+      "authors": [
+        "Tyler Skow",
+        "Alexander Martin",
+        "Andrew Yates",
+        "Rama Chellappa",
+        "William Walden",
+        "Reno Kriz"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.CV"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28948",
+      "url": "https://arxiv.org/abs/2612.28948",
+      "title": "Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling",
+      "summary": "Large language models (LLMs) are increasingly deployed for mental-health support. Most existing benchmarks, however, focus on single-session dialogues, static reconstructions, or text-only interactions, falling short of evaluating therapeutic continuity across a full course of care. We introduce Omni-PsyBench, a Chinese-language benchmark for evaluating both text and speech language models in simulated multi-session cognitive behavioral therapy (CBT). We simulated a client grounded in diverse profiles that maintains persistent memory and evolving affective and cognitive states across sessions. To assess longitudinal competence, we built a multidimensional evaluation framework integrating clinical instruments with goal-oriented, client-state, and safety measures, refined via expert calibration and examined across multiple automated judges. We evaluated 22 text models and 11 speech systems, and we found frontier models were rated highly on empathy, yet rated relatively low among the CBT skills. We also observed that native interactive speech systems still trail cascaded text-to-speech pipelines, underscoring substantial room for improvement in end-to-end spoken counseling. By unifying stateful multi-session simulation, stage-aware clinical evaluation, and text-and-speech benchmarking, Omni-PsyBench provides a principled testbed for longitudinal, multimodal AI counseling systems. We release our evaluation code at https://github.com/Lingxi-mental-health/Omni-PsyBench",
+      "authors": [
+        "Shihao Xu",
+        "Mingcong Zuo",
+        "Xinying Zhang",
+        "Zhenlin Zhang",
+        "Jiani Cheng",
+        "Wenbo Wang",
+        "Weiling Chen",
+        "Yuqi Zhang",
+        "Yuting Yan",
+        "Jingwen Jin",
+        "Haiyang Geng",
+        "Dongjie Tao",
+        "Minghao Wang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28947",
+      "url": "https://arxiv.org/abs/2612.28947",
+      "title": "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B",
+      "summary": "Bilge-9B-Base is an open-weight Turkish base model that T\"UB.ITAK B.ILGEM released in December 2026, and its developers have not published the protocol behind the benchmark scores on its model card. We evaluate the model on one laptop with 64 GB of unified memory and compare it with two base models of the same size, Gemma-2-9b and Qwen3-8B-Base, under one fixed protocol. The evaluation covers ten multiple-choice tasks with 9,071 items, 2,400 minimal pairs from TurBLiMP, and 511,026 characters of Turkish text. Bilge-9B obtains the best result of the three models in Turkish grammar (95.4% on TurBLiMP), in the prediction of recent Turkish text (0.671 bits per character), and in tokenizer efficiency (1.55 tokens per word). It also has the highest accuracy on two small question sets on Turkish culture and proverbs that we wrote for this study, although its margin over Gemma-2-9b on these sets is not statistically significant. Gemma-2-9b is ahead on all six Turkish benchmarks of reading comprehension, commonsense, and curriculum knowledge, by up to 17.6 points. Quantization to 4 bits reduces the memory of Bilge-9B from 16.9 to 4.8 GB and costs it up to 9.7 points of accuracy, whereas Gemma-2-9b loses at most 2.1 points. The weights of Bilge-9B are uncorrelated with those of Qwen3-8B, which is consistent with training from scratch.",
+      "authors": [
+        "İslim Öcalan",
+        "Ferhat Uçar",
+        "Sercan Karakaş"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28814",
+      "url": "https://arxiv.org/abs/2612.28814",
+      "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present \\textbf{FaithProfile-Bench}, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes \\textit{static descriptive faithfulness} from \\textit{dynamic temporal faithfulness}, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce \\textit{Counterfactual Temporal Faithfulness (CTF)}, a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
+      "authors": [
+        "Xiao Chen",
+        "Xiangmeng Wang",
+        "Haitao Li",
+        "Changyi Ma",
+        "Hongzhi Yin",
+        "Qing Li"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.CL"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28726",
+      "url": "https://arxiv.org/abs/2612.28726",
+      "title": "RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments",
+      "summary": "Navigating among people requires reaching goals, avoiding pedestrians, and obeying spatial rules, yet arrival rates capture only the first. We introduce RAC-Nav (Reach, Avoid, Comply), combining a closed-loop benchmark (RAC-NavBench) with a real-time safety harness (RAC-Harness). RAC-NavBench spans 32 indoor, outdoor, and transitional scenes (1,701,012 m$^2$), 269 routes (15.8 km), and 1,614 PointGoal and vision-and-language navigation (VLN) episodes across three nested crowd loads. Evaluating 25 specialized policies, two open-source vision-language models, four frontier large language models (LLMs), and human teleoperation yields three findings on the paired subset. (I) Crowds collapse safe arrivals despite high compliance: with a local planner, frontier LLMs average 78.1% PointGoal and 61.7% VLN arrival in moderate crowds, yet only 21.1% and 12.5% arrive without robot-initiated contact (SafeSR), trailing human VLN (28.1%). (II) Delegation cuts API costs by up to 62% compared with discrete control yet lowers PointGoal SafeSR across all four models, whereas a 10 Hz predictive guard raises SafeSR without LLM calls. (III) Under blocking execution, pooled GPT-6.2 Astra SafeSR falls from 17.2% with simulation paused during inference to 6.3% in real time. Accordingly, RAC-Harness pairs asynchronous buffering with this guard without retraining, raising pooled SafeSR $5.2\\times$ to 32.8% in real time (28.1% VLN, matching observed human SafeSR), $2.7\\times$ to 46.9% paused, and real-time RAC-SR@80 from 4.7% to 25.0%. On quadruped and humanoid robots, it deploys directly, avoids pedestrians, and keeps moving during cloud calls. Safe social navigation thus requires evaluating arrival, avoidance, and compliance in real time while supervising local motion between decisions.",
+      "authors": [
+        "Mengyang Li",
+        "Shengmin Song",
+        "Youquan Liu",
+        "Wenhui Wei",
+        "Alan Liang",
+        "Yu Yang",
+        "Runnan Chen",
+        "Yuexin Ma"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28703",
+      "url": "https://arxiv.org/abs/2612.28703",
+      "title": "LexBench-Web-Fetch: A Live-Web Content Acquisition Benchmark for Agent-Oriented Browsers and Web Tools",
+      "summary": "As LLM-based agents advance in autonomous search, web browsing, and tool use, browsers and web tools have become critical infrastructure connecting agents to the open Web. To systematically evaluate their capabilities, we introduce Webstone (https://github.com/lexmount/webstone), an open evaluation framework supporting end-to-end evaluation across multiple tracks, benchmarks, and methods, with metrics for effectiveness, latency, and cost where applicable. Despite recent progress in static HTML extraction and end-to-end web agent evaluation, live-web content acquisition remains insufficiently evaluated as a standalone capability. Furthermore, a successful web request does not necessarily guarantee the delivery of usable content. To address these limitations, we present LexBench-Web-Fetch (LB-WF, https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch), a live-web content acquisition benchmark within Webstone's Web Fetch track. Its v5.0.0 release comprises 532 tasks across eight categories, covering static, dynamic, popular and access-restricted webpages, as well as articles, documents, embedded webpage media, and direct media files. Beyond HTTP status codes and text similarity, LB-WF employs task-specific acceptance contracts to programmatically verify the delivered text, structured records, resource links, and files under two evaluation scopes, namely main and full content. Experiments with five browser-based web-fetching configurations reveal substantial discrepancies between request success and task-compliant content delivery, as well as considerable performance variations across task categories. Through versioned benchmark resources (https://huggingface.co/Lexmount) and a publicly maintained leaderboard (https://webstone.lexmount.io), Webstone facilitates transparent, auditable, and multidimensional comparisons of agent-oriented browsers and web tools.",
+      "authors": [
+        "Siqi Mai",
+        "Chao Bian",
+        "Baohan Mi",
+        "Linkai Liang"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28670",
+      "url": "https://arxiv.org/abs/2612.28670",
+      "title": "$M^3$-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "summary": "Benchmark contamination can overstate the performance of medical multimodal large language models (MLLMs), yet independent evaluators rarely have access to model internals or training corpora. Generated reports alone are difficult to interpret because radiology templates, prompt sensitivity, and language familiarity can all resemble training-data reuse. We present $M^3$-DETECT, a black-box audit that uses only generated responses and organizes the analysis into three layers. Layer 1 measures recovery of distinctive content from a candidate report. Layer 2 tests whether this recovery persists across prompts and remains clinically consistent according to an external labeler. Layer 3 examines whether the signal follows the image-report association using matched, no-image, and clinical-decoy queries. Controlled correct-versus-shuffled pairing experiments and reverse queries test this attribution. Across controlled experiments, preserved image-report pairings produced a repeatable attribution signal. Shuffling suppressed this signal, and querying the image assigned during training restored it. The result was consistent across independent training runs and transferred across models and datasets, while detectability varied with exposure strength and model configuration. With frozen thresholds, the full pipeline yielded no observed false positives on held-out controls. Code available: https://github.com/Bean-Young/M3-DETECT",
+      "authors": [
+        "Yuezhe Yang",
+        "Xingbo Dong",
+        "Hao Wang",
+        "Zhe Jin",
+        "Jinman Kim",
+        "Lei Bi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28533",
+      "url": "https://arxiv.org/abs/2612.28533",
+      "title": "A Benchmarking and Evaluation Framework for Measuring the Performance of Large Language Models in Open-Ended Medical Question Answering",
+      "summary": "Recent advances in large language models (LLMs) have generated significant interest in their application to medical question answering (QA), particularly for open-ended, patient-facing scenarios. However, existing evaluation approaches for medical QA often rely on narrow benchmark datasets and limited automatic metrics that fail to assess critical aspects of model responses, including reasoning quality, factual correctness, and uncertainty. This paper presents a comprehensive benchmarking and evaluation framework for assessing LLM performance in open-ended medication-related QA. To support this evaluation, we introduce MedicineQuAD, a benchmark dataset comprising 17,592 open-ended QA pairs derived from official medication information published by the Therapeutic Goods Administration (TGA). The dataset covers 1,466 unique medications and includes six standardized patient-oriented questions with both short and long expert reference answers. Using this benchmark, we evaluate 16 widely used LLMs spanning both decoder-only and encoder-decoder architectures under a standardized zero-shot prompting setting. Model outputs are assessed using 14 complementary lexical and semantic evaluation metrics designed to capture multiple dimensions of answer quality. Experimental results show that although modern LLMs can generate fluent responses, many models still exhibit limitations in domain specificity, factual consistency, and safety-critical reasoning. These findings highlight the importance of rigorous benchmarking frameworks and domain-grounded evaluation methodologies for the safe deployment of LLM-based systems in healthcare information applications.",
+      "authors": [
+        "Ella Zarandi",
+        "Rishant Sharma",
+        "Alireza Orouji",
+        "Bahadorreza Ofoghi"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28517",
+      "url": "https://arxiv.org/abs/2612.28517",
+      "title": "From Local Edits to Repository Closure: A Benchmark and Evolved Skills for LaTeX Authoring Agents",
+      "summary": "Current large language model agents can perform local LaTeX edits, but they struggle to maintain consistency across paper repositories. Open-loop editing also lacks mechanisms for continuous verification and correction. We define reliable scientific writing as preserving valid content while achieving Run Closure, Synchronization Closure, and Delivery Closure. Within this framework, we introduce TexAgent-Skills, which provides detailed LaTeX domain knowledge, establishes a closed-loop verification workflow, and evolves through failure feedback. To evaluate agents' closed-loop authoring capabilities, we construct TexAgentBench with 750 repository-level cases across six task families and 21 subtypes. Across three agent--model configurations, TexAgent-Skills improves average Completion on TexAgentBench from 0.614 under the No skill condition to 0.856. These results show that closed-loop verification helps improve the reliability of LaTeX authoring.",
+      "authors": [
+        "Ruohan Xu",
+        "Anjie Xu",
+        "Leye Wang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28509",
+      "url": "https://arxiv.org/abs/2612.28509",
+      "title": "Are the Judges Really Listening? Causal Acoustic Grounding for Reliable Long-Audio Evaluation",
+      "summary": "Recent audio-language models show strong performance on long-form audio tasks, and large language model (LLM)-based judges are widely used to evaluate such benchmarks. However, a subtle but critical flaw undermines the reliability of this evaluation pipeline: as generated text lengthens, both generator and judge models become increasingly reliant on language-model priors while gradually detaching from the actual audio content, thus producing untrustworthy evaluation results. To address this issue, we propose the Causal Acoustic Grounding (CAG) Loop, a closed-loop framework that enforces acoustic grounding on both the generation and evaluation sides. During generation, CAG employs a dual-stream suppression decoding strategy that adaptively attenuates the dominance of text priors when acoustic influence weakens. During evaluation, we devise a confidence metric to quantify the reliability of judge models by examining whether their outputs change correspondingly with semantic perturbations in audio signals. These metric scores are then converted into weights on the leaderboard, down-weighting judges that lack authentic audio perception. Experiments demonstrate that reliable long-audio evaluation requires both the generation and evaluation sides to be grounded in acoustic signals. The CAG loop effectively mitigates language prior reliance during generation, identifies judge models with insufficient acoustic grounding, and improves ranking stability under unreliable evaluation conditions. Furthermore, it provides a general framework for constructing long-form audio benchmarks that reflect genuine audio capabilities.",
+      "authors": [
+        "Zekai Sun",
+        "Huanjie Wang",
+        "Yuhua Wen",
+        "Keqi Chen",
+        "Huijun Lian",
+        "Yingming Gao",
+        "Ya Li"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28470",
+      "url": "https://arxiv.org/abs/2612.28470",
+      "title": "PACE-Bench: Evaluating Large Language Models on Exercise Science Reasoning and Safe Clinical Exercise Prescription",
+      "summary": "Safe exercise guidance requires large language models (LLMs) to combine exercise-science reasoning, medical risk triage, and actionable program design. Static multiple-choice exams permit guessing shortcuts, and additive rubrics can mask unsafe advice. We introduce PACE-Bench to evaluate exercise-science reasoning (Track 1) and clinical exercise prescription (Track 2). Track 1 derives 1,111 shortcut-free variants from 953 expert-curated multiple-choice questions on identical concepts, testing open terminology recall, dose calculation, close-option discrimination, missing-premise detection, and multi-step reasoning. Track 2 covers 100 consultations across four clinical risk tiers, from routine and adapted plans to medical-clearance deferral and immediate refusal. A binary safety and compliance gate zeros responses with hard safety breaches or missing required single-turn actions. A validated cross-family panel of three models applies a 100-point, five-module rubric. Across six models from three families and two generations (Gemini-4-Carbon, GPT-6.2-sol, DeepSeek-V4.1-Flash, Gemini-3.7-Flash, GPT-5.5, and DeepSeek-V4-Pro), stripping answer choices reduces matched-concept accuracy by up to 30.1 percentage points. Gemini-4-Carbon leads GPT-6.2-sol by 11.24 percentage points on Track 1 and trails by 4.03 points on Track 2. DeepSeek-V4.1-Flash (89.22) and GPT-5.5 (88.56) earn the highest raw prescription scores and attach unauthorized exercise plans in high-risk scenarios. After gating, GPT-6.2-sol ranks first at 87.85. Executable dosing and follow-up monitoring remain bottlenecks for all six models. Requiring verbatim quotes reduces false blocking to 0.0% on 100 compliant controls. Blinded specialist validation yields 98.0% agreement within $\\pm 1$ point (49/50, mean absolute error 0.270), 79.2% overall safety agreement (19/24), and 0/15 severe misses.",
+      "authors": [
+        "Chao Zhang",
+        "Yiming Wang",
+        "Cankun Zhu",
+        "Ding Luo",
+        "Zhihao Zhao",
+        "Jiefeng Wu",
+        "Junzhe Tan",
+        "Lianggang Pan",
+        "Yuzhe Wang",
+        "Yuan Cao",
+        "Chenanran Kong",
+        "Kehan Chen",
+        "Yifan Zheng",
+        "Zihan Wang",
+        "Xiaoya Lin",
+        "Jiahao Liang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28293",
+      "url": "https://arxiv.org/abs/2612.28293",
+      "title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
+      "summary": "Game development is a continual process of building interacting gameplay mechanics while keeping their program logic, runtime behavior, and visual feedback consistent. As design requirements evolve, mechanics may be added, revised, or withdrawn, so verification needs to evolve with each version rather than simply evaluating the final game. However, existing game development benchmarks typically target a single mechanic or a complete game, with requirements and verification that never change. We therefore introduce GameEvoBench, a benchmark for evaluating multimodal coding agents under evolving game requirements. It comprises 360 multi-turn tasks derived from open-source Godot projects, each progressing through three to nine stages, where every stage builds on the previous one with a new request. At each stage, we verify the delivered version against all active requirements, checking that requested changes are implemented, earlier behavior is preserved, and withdrawn mechanics have no effect. For this verification, we design executable behavioral validators paired with a vision-language model that judges gameplay screenshots. Experiments show that even frontier models struggle to stay correct at every stage. To address this, we introduce Active Specification Memory, which makes the current requirements explicit at each stage and improves their performance. In addition, fine-tuning an open-source model on development trajectories collected from our tasks substantially improves its performance on external game development benchmarks.",
+      "authors": [
+        "Xinyi Zhou",
+        "Yi Li",
+        "Weiheng Li",
+        "Yipeng Wei",
+        "Hongda Li",
+        "Shuo Sun",
+        "Yajiao Wang",
+        "Yu Lei",
+        "Hongcheng Gao"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28201",
+      "url": "https://arxiv.org/abs/2612.28201",
+      "title": "MMAX-ja: A Japanese Audio Benchmark that Localizes, Extends, and Audits Its Source Benchmarks",
+      "summary": "Standard benchmarks broadly evaluate large audio-language models (LALMs). However, regional audio understanding falls outside their scope. This paper proposes MMAX-ja, a Japanese audio understanding benchmark suite that extends MMAU, MMAU-Pro, and MMAR with regional sounds. MMAX-ja localizes the three benchmarks into Japanese (7305 items) to test universal audio understanding, and extends them with 775 items using Japanese-sourced audio to test how that understanding applies to regional sounds. A human-in-the-loop process with LLM-human quality gates translates and generates the items. Its cross-lingual verification also audits the original benchmarks, uncovering 394 questionable items that distort sub-category scores and 231 local-knowledge items that add difficulty beyond listening. Evaluations of five LALMs confirm that scores stay consistent across translation, and that the extended items assess audio understanding of regional sounds. We release our benchmark to foster reliable LALM evaluation in the Japanese context.",
+      "authors": [
+        "Daisuke Niizumi",
+        "Yukiya Hono",
+        "Haesung Jeon",
+        "Ryo Sato",
+        "Hayato Futami",
+        "Quentin Jodelet",
+        "Yu Nakagome",
+        "Yuki Ito",
+        "Yusuke Fujita",
+        "Yui Sudo"
+      ],
+      "categories": [
+        "eess.AS",
+        "cs.SD"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.28138",
+      "url": "https://arxiv.org/abs/2612.28138",
+      "title": "Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks",
+      "summary": "We compare two language models on a fixed set of questions. Each model makes $R$ independent attempts per question. For every $1\\le k\\le R$, we give a finite-sample confidence interval for the difference in average probabilities of solving a question in $k$ attempts. Fractional weights let us use every subset of attempts without rounding $R/k$ down. The variance of a binary $k$-attempt score admits an unbiased estimate exactly when $2k\\le R$. For larger $k$, we bound the effect of overlap by counting questions solved exactly once. The resulting intervals use only success counts under independent model runs. For paired draws, one additional count per question recovers the interval based on the full pairs. We give separate bounds for lost pairings and for arbitrary dependence between runs. On 1,060 public mathematics questions with 128 attempts per model, simultaneous 95% lower bounds are positive at budgets 1 through 10 under independent runs and 1 through 8 under arbitrary cross-model dependence. Neither band establishes a loss at larger budgets.",
+      "authors": [
+        "Yen-hsuan Tseng"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27883",
+      "url": "https://arxiv.org/abs/2612.27883",
+      "title": "Evaluating the epidemiological fidelity of LLM-generated synthetic cardiovascular cohorts: A multi-country benchmarking study",
+      "summary": "Objectives: Large language models (LLMs) can generate synthetic healthcare data, but their suitability for epidemiological research is uncertain. We assessed whether LLM-generated cardiovascular cohorts reproduce benchmark population characteristics and risk relationships, and whether epidemiologically informed prompts improve fidelity. Methods: Twenty-four open-weight and proprietary LLMs generated cohorts of adults aged 30-74 years without prior cardiovascular disease using a common zero-shot prompt. We compared them with four population-based studies from Australia, New Zealand, the United Kingdom, and the United States. Four models were also assessed under six prompting conditions, including prompts with epidemiological targets. Evaluation covered cohort characteristics, age-stratified distributions, correlations, and Cox model hazard ratios. Results: All models differed substantially from benchmarks in disease prevalence, smoking, socioeconomic status, and five-year cardiovascular event rates. Model size, reasoning capability, and proprietary deployment did not consistently improve realism. Target-informed prompts improved agreement for Google AI Mode but had inconsistent effects on open-weight models. Better agreement with population targets sometimes coincided with weaker correlations and did not ensure accurate hazard ratios. Conclusions: Plausible risk patterns do not establish population representativeness or valid downstream analyses. Suitability depends on the intended use and requires evaluation of both cohort characteristics and the analyses the data are intended to support.",
+      "authors": [
+        "Nicholas I-Hsien Kuo",
+        "Blanca Gallego",
+        "Louisa Jorm"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27810",
+      "url": "https://arxiv.org/abs/2612.27810",
+      "title": "DAL-PCQA++: A Multi-Task Benchmark for Distortion-Level and Language-Driven Point Cloud Quality Assessment",
+      "summary": "Point Cloud Quality Assessment (PCQA) methods traditionally focus on predicting overall perceptual quality scores, providing limited insight into the types and severity of individual distortions. Moving toward interpretable and explainable PCQA requires evaluating whether models can identify these distortions and describe them accurately. We introduce DAL-PCQA++, an extended distortion-aware, language-annotated benchmark comprising 3,542 point clouds from four established PCQA datasets. It covers eleven annotation categories with severity or texture-identifiability levels, overall quality labels, and structured natural-language descriptions. We construct 46,046 instruction-style question-answer pairs spanning distortion presence detection, severity estimation, dominant distortion identification, overall quality classification, and quality description. Evaluation of six multimodal large language models shows that task-specific fine-tuning improves performance across these tasks, while zero-shot performance remains limited under the evaluated protocol. Models using rendered views generally outperform the evaluated point-based models in severity estimation and overall quality prediction. However, rare geometric distortions remain difficult to detect, and fluent quality descriptions can contain incorrect distortion attributes, highlighting the gap between readable explanations and perceptual accuracy. DAL-PCQA++ advances the development and evaluation of interpretable quality assessment by measuring how accurately models identify and communicate specific perceptual degradations. The dataset is publicly available at https://github.com/swarna96/DAL-PCQA-PP.",
+      "authors": [
+        "Swarna Chakraborty",
+        "Gabriel De Castro Araújo",
+        "Marcelo M. Carvalho",
+        "Mylene C. Q. Farias"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27710",
+      "url": "https://arxiv.org/abs/2612.27710",
+      "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
+      "summary": "Language-model coders that score research documentation are often validated against a few human labels. We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents. On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct. The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc. Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference.",
+      "authors": [
+        "Rohith Reddy Bellibatlu",
+        "Manpreet Singh",
+        "Rahul Joshi"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY",
+        "cs.DL",
+        "cs.LG"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27619",
+      "url": "https://arxiv.org/abs/2612.27619",
+      "title": "MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization",
+      "summary": "Multidisciplinary design optimization (MDO) applies numerical optimization to engineering design problems that involve multiple disciplines. MDO problems with moderate to large numbers of design variables are solved using gradient-based MDO workflows. Implementing these workflows requires coding three components: the primal model mapping design variables to the objective and constraints, the derivative model computing the objective gradient and constraint Jacobian, and the overall MDO solution algorithm. Large language models (LLMs) can help reduce this implementation effort, which is a critical bottleneck in the use of these methods. However, no existing benchmark tests LLMs on their ability to implement and solve a broad suite of moderate- to high-dimensional MDO problems. We introduce MDOBench, a benchmark consisting of 66 MDO problems with an LLM-free harness that evaluates submissions using reference implementations that draw on open-source MDO codebases and the engineering literature. The primal model and derivative model are checked against the reference implementations, and candidate MDO solutions are checked by testing the first-order necessary conditions using reference-implementation gradients, circumventing the need for full lists of local minimizers. The problem suite has a modular design in which 98 human-verified reusable components compose to form 50 models that in turn yield the 66 optimization problems. We propose two scores: a leaderboard score based on task completion and runtime of generated code relative to the reference and an efficiency score comparing runtime relative to the fastest correct generated submission using a Dolan-Moré performance profile. The highest coding-agent leaderboard score on the optimization tasks was 64.7 out of 100. With the paper, we release the harness, the problem suite, and a review website. Website: https://mdobench.pages.dev",
+      "authors": [
+        "Tianyang Huang",
+        "Michael A. P. Warner",
+        "John T. Hwang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CE",
+        "cs.SE"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27494",
+      "url": "https://arxiv.org/abs/2612.27494",
+      "title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+      "summary": "Large language models (LLMs) unlearning seeks to remove targeted knowledge from trained models. However, existing evaluations often assess forgetting under benign conditions, leaving robustness to adversarial recovery unclear. We introduce RECAP (RECovery via Adversarial Probing), a systematic robustness evaluation protocol covering seven black-box attack methods and three prompting strategies across recall-based and recognition-based recovery. Our empirical study with RECAP shows that black-box adversarial probing can recover knowledge deemed forgotten under standard evaluation. Our experiments span five backbones and seven unlearning baselines, covering 252,000 instances from TOFU, a question-answering benchmark for targeted knowledge forgetting, and 1,072,980 instances from WMDP, a multiple-choice benchmark for hazardous knowledge unlearning. On TOFU, adversarial probing increases ROUGE-L by 21.6% and USECS by 26.7% relative to benign evaluation, while WMDP forget-set accuracy increases by 19.6%, shifting from below to above random matching. We further observe that instruction-tuned backbones are more susceptible to adversarial recovery than base models, and that several unlearning methods, particularly SimNPO and UNDIAL, remain vulnerable under black-box probing. We also propose Step Jailbreaking, a new attack template that achieves the strongest recognition-based recovery on WMDP. Overall, RECAP reveals vulnerabilities overlooked by benign evaluation, highlighting the need for robustness evaluation in LLMs unlearning.",
+      "authors": [
+        "Uyen N. Le-Khac",
+        "Golnoush Abaei",
+        "Hieu Thao Nguyen",
+        "Vinh Truong"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "cs.SE"
+      ],
+      "published": "2026-12-15T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.27238",
+      "url": "https://arxiv.org/abs/2612.27238",
+      "title": "Benchmarking Large Language Models on Parallel Algorithmic Reasoning",
+      "summary": "Large language models are widely-adopted in code generation, yet modern performance-critical applications demand programs that are both correct and fast, which increasingly relies on utilizing parallelism. Writing efficient parallel code is not simply a syntactic transformation; it demands specialized knowledge distinct from sequential paradigms, and deep algorithmic reasoning to optimize performance. Whether models can design such algorithms and match the performance of implementations by human experts remains an open problem. We present PABench, a benchmark for evaluating model-generated code on parallel algorithm design and implementation. It contains 50 problems, ranging from fundamental parallel primitives to tasks requiring nontrivial algorithmic reasoning. We categorize the problems based on their inherent difficulty, knowledge availability, and reasoning depth. Each problem provides correctness tests and performance inputs. Generated code is compared with sequential and parallel reference implementations written by human experts. The benchmark tests code generation from problem statements and parallelization of sequential reference code, each with and without algorithmic hints. We evaluate five models under one sequential and four parallel settings, producing 1,250 programs. Of the 1,000 parallel programs evaluated with 192 workers, 669 pass all correctness checks and complete within the time limit. Among these, 644 run faster than the sequential reference, but only 145 outperform the parallel reference. These results show that models often produce code that beats sequential baselines, but matching expert parallel implementations remains difficult. We analyze the models' performance based on different difficulty-knowledge-reasoning level combinations, evaluate the impact of hints and sequential references, and highlight case studies on typical model behaviors.",
+      "authors": [
+        "Xiangyun Ding",
+        "Letong Wang",
+        "Ziyang Men",
+        "Yan Gu",
+        "Yihan Sun"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "published": "2026-10-24T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "announced_at": "2026-12-18T05:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
+    },
     {
       "arxiv_id": "2612.27086",
       "url": "https://arxiv.org/abs/2612.27086",
       "title": "BrainTRACE v2: Benchmarking Vision-Language Models and Tool-Using Agents on Multi-Disease, Longitudinal Brain MRI",
       "summary": "Radiologists read brain MRIs through a sequence of visual judgments across patient visits and synthesize their findings into a written report. However, existing vision-language model (VLM) benchmarks only ask isolated questions on preselected 2D slices, while medical agent benchmarks restrict brain tasks to tumor cohorts and omit written reports. To bridge these gaps, we introduce BrainTRACE v2, the first benchmark to evaluate clinical brain MRI reading from initial triage to fact-scored longitudinal reports. Co-designed with physicians across 18 datasets, BrainTRACE v2 unites routine clinical scans, including normal studies, with annotated disease cohorts across 10,262 single-step questions and 35 multi-visit complete readings. Alongside the benchmark, we propose BrainReader, a radiology agentic harness with 18 specialist tools and 25 clinical reading skills. Evaluating the same frontier models on the same patients across 2D slices, a base 3D coding agent, and BrainReader reveals a clear capability gap. Frontier VLMs on 2D slices fail on over half of longitudinal reports. Crucially, granting 3D volumes and Python in a base agent brings no significant first-reading gain for four of five frontier models, proving that raw 3D access and general coding are not enough. Equipped with BrainReader, all five models jump by 21 to 26 points in first-reading accuracy, enabling open-weight models to decisively outperform closed-source frontier VLMs. We will release the benchmark, evaluation suite, and BrainReader.",
       "authors": [
-        "Qizhen Lan, Hang Zhang, Xiangchen Guan, Jingwei Duan, Yao Zhao, Mengchen Fan, Ruiqi Chen, Shuheng Cao, Xi Xiao, Liang He, Yanshan Wang, Xiaoqian Jiang"
+        "Qizhen Lan",
+        "Hang Zhang",
+        "Xiangchen Guan",
+        "Jingwei Duan",
+        "Yao Zhao",
+        "Mengchen Fan",
+        "Ruiqi Chen",
+        "Shuheng Cao",
+        "Xi Xiao",
+        "Liang He",
+        "Yanshan Wang",
+        "Xiaoqian Jiang"
       ],
       "categories": [
         "cs.CV",
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.27085",
@@ -28,19 +713,24 @@
       "title": "Do Language Models Cite What They Say? Evidence from ViOMuRe, a Vietnamese Benchmark for Citation-Grounded Question Answering",
       "summary": "Question answering systems increasingly cite the passages they read, yet few resources can check whether each statement is supported by the sentences it cites, and none exists for Vietnamese. We present ViOMuRe, to the best of our knowledge the first Vietnamese benchmark for citation-grounded question answering over multiple documents. It pairs every answerable question with sentence-level gold evidence and includes two no-answer regimes, in which the model should abstain. ViOMuRe contains 5,452 LLM-generated items in six domains. All scores are computed on a human-audited gold set of 188 items (121 answerable items from 53 question clusters, 29 distractor-only and 38 no-context items), and the remaining items form a silver release for development and training. Our results also suggest that the LLM verifier we tested is not sufficient on its own for such items, because it missed most errors that require reasoning across passages. Evaluating 13 models, we find that correct answers often do not cite their support statement by statement. Exploratory analyses suggest that, for the most accurate models, this is mainly a matter of where citations are placed, which an instruction to cite every statement largely corrects, whereas more of the failures of less accurate models are unsupported or missing citations. Citation scores therefore depend on both the citation rule and the prompt, and we recommend that benchmarks report both. The data, labels and code will be released when the article is accepted.",
       "authors": [
-        "Dai Ba Nguyen, Tin Van Huynh, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen"
+        "Dai Ba Nguyen",
+        "Tin Van Huynh",
+        "Kiet Van Nguyen",
+        "Ngan Luu-Thuy Nguyen"
       ],
       "categories": [
         "cs.CL",
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26821",
@@ -48,20 +738,26 @@
       "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
       "summary": "Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation. We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli. The three references validate one another in co-simulation, and each of them scores a separate task on the bug. In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it. In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. They reach 61.4% on assertion generation and 46.5% on stimulus generation. Per-bug scores of the three tasks correlate weakly, with mean Spearman coefficients between 0.11 and 0.21. Therefore, for each bug, the score of one task is a weak proxy for the others, and Triptych reports all three.",
       "authors": [
-        "Yinshuai Li, Jinyan Xu, Liangwei Qiu, Wei Peng, Yinqian Zhang"
+        "Yinshuai Li",
+        "Jinyan Xu",
+        "Liangwei Qiu",
+        "Wei Peng",
+        "Yinqian Zhang"
       ],
       "categories": [
         "cs.AR",
         "cs.CR",
         "cs.SE"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26678",
@@ -69,19 +765,37 @@
       "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
       "summary": "Scientific research rests on software, and coding agents are beginning to write it. Existing benchmarks test isolated functions, scripts, or patches, or they ask for whole programs and check only that the code builds, runs, and matches its interface. For scientific software this is not enough, because a program can run and still return plausible but wrong scientific values. We introduce SciProgramBench, in which an agent rebuilds one of 25 real scientific products from six domains, each a command-line tool, a Python library, or a desktop GUI application. Each run starts from an empty repository and the public documentation, with optional execute-only access to the original. The original release serves as an executable reference, so 32,708 hidden cases over 1,886 capabilities grade program behavior and scientific correctness separately without an LLM judge. Of these cases, 4,825 check science against independent truth. Across 15 models with access to the original, the strongest agent, Claude Opus 5.5, passes 62.8% of cases, and GPT-6 Astra passes 59.0%. As an indicative comparison under different settings, Astra passes 87.7% on the general-purpose programs of ProgramBench. Of the science cases that Opus answers, 16.7% are wrong, and no product is rebuilt in full.",
       "authors": [
-        "Yuyang Wu, Qiyao Xue, Zhaoyang Chu, Yueqi Song, Yue Huang, Xujian Wang, Weichen Liu, Guanxing Lu, Filipp Nikitin, Runtian Gao, Sihan Chen, Yuhsiang Wang, Shaoning Hsu, Jingping Nie, Xiangliang Zhang, Graham Neubig, Olexandr Isayev"
+        "Yuyang Wu",
+        "Qiyao Xue",
+        "Zhaoyang Chu",
+        "Yueqi Song",
+        "Yue Huang",
+        "Xujian Wang",
+        "Weichen Liu",
+        "Guanxing Lu",
+        "Filipp Nikitin",
+        "Runtian Gao",
+        "Sihan Chen",
+        "Yuhsiang Wang",
+        "Shaoning Hsu",
+        "Jingping Nie",
+        "Xiangliang Zhang",
+        "Graham Neubig",
+        "Olexandr Isayev"
       ],
       "categories": [
         "cs.SE",
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26647",
@@ -89,18 +803,23 @@
       "title": "Performance Evaluation of VibeCodeHPC with a Supervisor LLM",
       "summary": "We investigated whether a large language model (LLM) can guide the search for faster code in VibeCodeHPC, a multi-agent system for software auto-tuning. We added a supervisor LLM to plan the search between rounds. The supervisor reviews the accepted code and measurements and proposes a comparison to test a performance hypothesis. We evaluated three code generation configurations on the Himeno benchmark, dense matrix multiplication (GEMM), and the NAS conjugate gradient benchmark (NAS-CG). For each combination, we ran three independent trials with the supervisor and three without it. Each trial had four rounds with 30 minutes per round for candidate generation, including inference. We independently remeasured the accepted version on one CPU node after each round. All 216 evaluations across 54 trials passed numerical validation and audit. Based on unrounded values, median speedup in the final round was higher with supervision in seven of nine comparisons. Two of these seven differences were small (0.34% and 0.04%). In the remaining two comparisons, both on Himeno, the median was lower with supervision. GEMM runtime fell from the first to the final round in all nine trials per condition. For NAS-CG with gpt-6.2-sol and Qwen3.8-Flash-Next-FP8 (125B), runtime fell in all six trials with supervision and four of six without it. In one NAS-CG trial, the proposed increase from 30 to 40 threads reduced the best formal time from 2.51 to 2.15 s. Subsequent tests of the same code yielded 1.68 s with 60 threads. Performance already differed before the first proposal, limiting causal interpretation.",
       "authors": [
-        "Takahiro Katagiri, Shun-Ichiro Hayashi, Daichi Mukunoki, Tetsuya Hoshino"
+        "Takahiro Katagiri",
+        "Shun-Ichiro Hayashi",
+        "Daichi Mukunoki",
+        "Tetsuya Hoshino"
       ],
       "categories": [
         "cs.PF"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26638",
@@ -108,19 +827,25 @@
       "title": "Beyond Meter: Benchmarking Formal Compliance, Lexical Diversity, and Aesthetic Quality in Persian Poetry Generation",
       "summary": "Large language models (LLMs) now write poetry in many forms, but it is unclear how close their poems come to human-written poetry and which evaluations can tell. Classical Persian poetry makes this testable: every form follows a quantitative meter (aruz) that can be recognized automatically, whereas qualities such as freshness can only be judged by readers. We build a controlled evaluation of 2,560 poems from four LLMs across eight forms and five prompting strategies. We compare them with 1,024 classical poems on form, lexical diversity, corpus novelty, semantic similarity, and predictability, and collect ratings from human readers and an LLM judge. The gap to human poetry grows as measures move from surface-level rules to deeper qualities such as compositional surprise, and standard automated metrics may miss that gap. Generated poems introduce wording absent from the classical corpus almost as often as human poems do, yet they are far more predictable in every form, and readers rate freshness as their weakest quality. The LLM judge agrees with readers on freshness, cohesion, and naturalness, but not on overall quality, emotion, or music. We release the poems, ratings, and code at https://github.com/MelikaNobakhtian/persian-poetry-llm",
       "authors": [
-        "Melika Nobakhtian, Erfan Ahmadi, Golboo Rashidi, Mohammad Taher Pilehvar, Yadollah Yaghoobzadeh"
+        "Melika Nobakhtian",
+        "Erfan Ahmadi",
+        "Golboo Rashidi",
+        "Mohammad Taher Pilehvar",
+        "Yadollah Yaghoobzadeh"
       ],
       "categories": [
         "cs.CL",
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26541",
@@ -128,19 +853,28 @@
       "title": "ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?",
       "summary": "We propose ProSeek-Bench, a benchmark for online need commitment that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobile assistance. To examine whether plausible need predictions translate into timely, evidence-supported assistance, we construct 373 replayable episodes across GUI-Only, Active, and Long-Term settings, pairing GUI streams with evolving, queryable user-specific phone worlds. This design distinguishes available facts from evidence the agent actually acquires. Without explicit requests, agents Search through read-only queries, Wait, or Commit proposals. Human-adjudicated references support nested Need-Time-Evidence scoring that checks whether proposals match a need, fall within option-specific intervention windows, and resolve decisive requirements with factual premises supported by evidence acquired before commitment. Across 13 multimodal models under a shared harness, the strongest achieves 61.0 Need F1 but only 42.6 Evidence F1, revealing failures beyond need recognition. Ablations show that Search particularly benefits Active episodes, while removing persistent state reduces Long-Term Evidence F1 by 63.9-78.2% across four models. Models nevertheless continue to miss warranted opportunities and make unnecessary commitments. By connecting each proposal to its timing and acquired evidence, ProSeek-Bench provides a diagnostic testbed for developing reliable proactive mobile agents.",
       "authors": [
-        "Jie Yin, Mu Qiao, Sitong Gong, Zhiyi Gong, Chengyi Wang, Lu Zhang, Huchuan Lu, Yunzhi Zhuge"
+        "Jie Yin",
+        "Mu Qiao",
+        "Sitong Gong",
+        "Zhiyi Gong",
+        "Chengyi Wang",
+        "Lu Zhang",
+        "Huchuan Lu",
+        "Yunzhi Zhuge"
       ],
       "categories": [
         "cs.AI",
         "cs.CV"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26400",
@@ -148,7 +882,12 @@
       "title": "Benchmarking the Energy of Successful AI Goals on the NVIDIA GB10: Readings, Trust and a Public Leaderboard",
       "summary": "The energy efficiency of an AI system should be judged by how efficiently it accomplishes useful tasks, not only by how efficiently it generates tokens. The distinction matters most for agents, where extra model calls, retries and wrong answers raise energy without a proportional gain in successful outcomes. Measuring it requires choosing which hardware to count, and the NVIDIA GB10 exposes fifteen energy and power readings. We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines. Agents used 3.6 to 5.1 times as much chip energy per successful goal as single calls, at nearly the same energy per output token. For one goal, reported energy ranged from 3,063 J for the GPU, as measured by NVIDIA's DCGM, to 9,757 J at the board input. The GPU counter, DCGM, the package counter and the board ranked all eight configurations in the same order, yet the lead of the best agent over the runner-up grew from 1.7% on the GPU counter to 5.3% at the board. Comparing readings that cover the same hardware cross-checked every attempt and exposed faulty records that a duration cutoff would have accepted. These findings motivate an outcome-centric, measurement-aware approach to benchmarking AI energy. A-LEMS, the GB10Bench dataset and a reproducible leaderboard let others trace each score to its attempts and repeat the study on their own GB10 systems.",
       "authors": [
-        "Deepak Panigrahy, Sirisha Kota, Alex Flesher, Aakash Tyagi, David Kebo Houngninou, Rabi Mahapatra"
+        "Deepak Panigrahy",
+        "Sirisha Kota",
+        "Alex Flesher",
+        "Aakash Tyagi",
+        "David Kebo Houngninou",
+        "Rabi Mahapatra"
       ],
       "categories": [
         "cs.PF",
@@ -157,13 +896,15 @@
         "cs.LG",
         "cs.OS"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26367",
@@ -171,18 +912,21 @@
       "title": "Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies",
       "summary": "LLMs have become increasingly capable of generating 3D geometry, with frontier models now creating large multi-body assemblies, making mechanical design a natural next application. However, mechanical engineering extends beyond 3D modeling: a machine must work in reality, not only in virtual models. A feasible assembly order must exist, and the machine must operate under real manufacturing tolerances. Current benchmarks evaluate only the perfect, already-assembled model, omitting the design rules that ensure its practical feasibility. To close this gap, we introduce WatchYourSTEP, a benchmark comprising 20 open-ended design tasks, ranging from a hydraulic pump to a planetary drive, some with over 280 bodies. A deterministic validator judges each submission through 44 checks grounded in machine-design literature and standards, without needing a reference solution or an AI judge. We find that frontier agents are largely able to model mechanisms that work in principle but omit the engineering design rules that make designs work in reality: function categories pass in 63-86% of runs across four agents, design-rule categories only in 23-41%. A design-rule checklist raises design-rule pass rates from 42% to 73% for Claude Opus and from 32% to 44% for GPT-6 Astra, whereas higher reasoning effort and geometric tools barely help. We conclude that current agents can build machines that work in an idealized virtual setting but lack the engineering knowledge to produce designs that work in reality.",
       "authors": [
-        "Maximilian Leutschafft, Angela Dai"
+        "Maximilian Leutschafft",
+        "Angela Dai"
       ],
       "categories": [
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26252",
@@ -190,38 +934,61 @@
       "title": "RoboRookie: Benchmarking Embodied Manipulation in Realistic Hidden-State Search Tasks",
       "summary": "Most robotic manipulation benchmarks evaluate short-horizon execution on tidy tabletops where targets are fully visible, target counts are known, and the simulator automatically terminates upon physical success. Real domestic manipulation rarely offers such guarantees: after pulling two soup cans from a box of packing foam, a robot has no external signal telling it whether a third remains buried underneath. We introduce RoboRookie, a photorealistic dual-arm tabletop manipulation benchmark for generalist multimodal agents. It centers on hidden-state search with unknown target cardinality (K greater than or equal to 0, including target-free K = 0 episodes) and autonomous stopping. RoboRookie spans five domestic occlusion scenarios covering articulated containers, everyday clutter, loose packing material, self-occluded surfaces, and tool use. All tasks share a task-agnostic prompt and a unified 6-DoF control interface, requiring agents to autonomously interleave active observation, low-level bimanual manipulation, and episode termination. We evaluate models across three evaluation tracks: vision-only (RGB), visible-surface depth projection (RGB-D), and ground-truth 3D poses with exact target counts (Oracle), disentangling 3D grounding, active verification, and low-level control bottlenecks. Evaluating multiple frontier multimodal models reveals sharp capability cliffs across our benchmark. In RGB, half of the models fail on all target-present episodes, while even the most capable models struggle with active underside inspection and sustained tool manipulation. Moreover, confirming target absence under unknown K imposes substantial verification overhead even on successful runs.",
       "authors": [
-        "Kai Ye, Songyang Ding, Hongru Zhang, Zewei Ye, Chengyang Dong, Kai Wang, Yanzhi Hua, Songyuan Wu, Jie Zhao, Bo Zhao"
+        "Kai Ye",
+        "Songyang Ding",
+        "Hongru Zhang",
+        "Zewei Ye",
+        "Chengyang Dong",
+        "Kai Wang",
+        "Yanzhi Hua",
+        "Songyuan Wu",
+        "Jihai Xu",
+        "Jie Zhao",
+        "Bo Zhao"
       ],
       "categories": [
         "cs.RO"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
     },
     {
       "arxiv_id": "2612.26010",
       "url": "https://arxiv.org/abs/2612.26010",
       "title": "LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation",
-      "summary": "Large language models are becoming personal agents that run everyday errands for one user over months. Such delegation requires inferring the unstated premises of a terse request from bills, messages, and conversations that span months; respecting the permission boundary of each channel; and deciding when to intervene proactively. We present LifeArcBench, a benchmark for personal agents in the Chinese everyday-services ecosystem. Agents act in an environment with transactional service ledgers, seven read-only connectors, and household long-term memory. Ten fictional personas in eight cities yield 600 consecutive episodes over 825 days, while each persona's searchable history grows from 9.2K to 166.8K tokens. Scoring is two-stage: deterministic code checks hard constraints, and a fine-tuned 4B option-judge scores the remaining semantics (86.33% accuracy, $\\kappa=0.647$ on 300 doubly annotated trajectories). Across 12 models (7,200 trajectories) the best success rate is 78.00%. On 60 unprompted long-range episodes, a stronger BM25+dense retriever adds 11.7-15.0 points on two models, placing all past assistant conversations ($\\le$60K tokens) in context lifts them to 56.7-75.0%, and handing over the 1-2 source records raises four representative models from 13.3-35.0% to 61.7-86.7%: the main bottleneck is proactive cross-domain query planning, followed by multi-constraint accounting. Models also diverge on pre-authorized direct handling, completing writes after consent, and proactive reminder timing.",
+      "summary": "Large language models are becoming personal agents that run everyday errands for one user over months. Such delegation requires inferring the unstated premises of a terse request from bills, messages, and conversations that span months; respecting the permission boundary of each channel; and deciding when to intervene proactively. We present LifeArcBench, a benchmark for personal agents in the Chinese everyday-services ecosystem. Agents act in an environment with transactional service ledgers, seven read-only connectors, and household long-term memory. Ten fictional personas in eight cities yield 600 consecutive episodes over 825 days, while each persona's searchable history grows from 9.2K to 166.8K tokens. Scoring is two-stage: deterministic code checks hard constraints, and a fine-tuned 4B option-judge scores the remaining semantics (86.33% accuracy, $κ=0.647$ on 300 doubly annotated trajectories). Across 12 models (7,200 trajectories) the best success rate is 78.00%. On 60 unprompted long-range episodes, a stronger BM25+dense retriever adds 11.7-15.0 points on two models, placing all past assistant conversations ($\\le$60K tokens) in context lifts them to 56.7-75.0%, and handing over the 1-2 source records raises four representative models from 13.3-35.0% to 61.7-86.7%: the main bottleneck is proactive cross-domain query planning, followed by multi-constraint accounting. Models also diverge on pre-authorized direct handling, completing writes after consent, and proactive reminder timing.",
       "authors": [
-        "Ruichao Mao, Teng Guo, Zhihao Liao, Hanxiu Chen, Zhou Fang, Hao Wang, Binghui Dong, Kui Liu, Zhubin Gu, Xingmin Zhu"
+        "Ruichao Mao",
+        "Teng Guo",
+        "Zhihao Liao",
+        "Hanxiu Chen",
+        "Zhou Fang",
+        "Hao Wang",
+        "Binghui Dong",
+        "Kui Liu",
+        "Zhubin Gu",
+        "Xingmin Zhu"
       ],
       "categories": [
         "cs.AI",
         "cs.CL"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.25888",
@@ -229,18 +996,26 @@
       "title": "C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing",
       "summary": "Large language model judges are increasingly asked to audit whether an agent trajectory obeys a natural language rubric, yet current rubric based judging treats a rubric as static: once written, it is applied with the same truth conditions to every step. Real policies are dynamic, in that a rubric's applicability is itself a function of state. An authorization expires, an order ships, a refund completes, and a rubric that legitimately governed one step silently activates, expires, or falls out of scope at the next, so the correct verdict flips from satisfied to violated to inactive with no change in surface action. We introduce C-Bench, which reframes judge evaluation as state conditional rubric compliance: each rubric is an auditable predicate exposing its trigger, prerequisite, scope, and expiry, and a judge must resolve, step by step, which rubric is in force and what verdict it yields over a ternary label space. C-Bench contributes minimal contrast pairs whose two trajectories differ in a single decisive state, together with a pair exact metric that credits a judge only when it labels both sides of one causal intervention correctly. Across banking, clinical, web shopping, and code domains, the best judge averages only 18.6% pair exact agreement, even though top judges exceed 80% item level accuracy that alone suggests a nearly solved task. On the contrastive subset, item level accuracy thus overstates a judge's auditing ability, and dynamic, state conditional rubric compliance remains an open axis of agent evaluation. Code and data: https://github.com/zhcz328/C-Bench",
       "authors": [
-        "Chunzheng Zhu, Lei Tian, Yijun Wang, Lei Zhao, Qianshan Wei, Jiawei Hu, Jianxin Lin"
+        "Chunzheng Zhu",
+        "Lei Tian",
+        "Yijun Wang",
+        "Lei Zhao",
+        "Qianshan Wei",
+        "Jiawei Hu",
+        "Jianxin Lin"
       ],
       "categories": [
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.25837",
@@ -248,18 +1023,21 @@
       "title": "Benchmarking and Advancing Physical Reasoning in Large Language Models Through Agents",
       "summary": "A robot that handles objects needs some working knowledge of how they behave, and most language systems were not built for that. We ask whether an off-the-shelf large language model (LLM), given the right scaffolding, can act as a physical reasoning engine for robotics without any specialized training. We built a 200-case benchmark covering ten physics domains from manipulation and locomotion, and specified nine agent architectures, of which seven are scored: six LLM agents and one non-LLM simulator used as a reference. The LLM agents range from plain prompting and chain-of-thought to retrieval-augmented generation (RAG) and executable Python. A hybrid agent that combines retrieval, staged derivation, and code execution scores 0.676 on our composite metric, against 0.157 for the vanilla baseline. Its lead over the Python-only agent is only 0.018, though, and a tool-usage term in the rubric accounts for all of it: without that term the two agents are tied at 0.685 and 0.682. All results come from single runs. The data support the value of a stronger base model, retrieval, executable arithmetic, and a visible derivation. They do not show that stacking retrieval on code execution helps. The weakest categories for the best agents are safety-critical edge cases, grip-force constraints, and elastic deformation; multi-step problems are among the easiest.",
       "authors": [
-        "Raghavendra Thakur, Bhavya Thakur"
+        "Raghavendra Thakur",
+        "Bhavya Thakur"
       ],
       "categories": [
         "cs.AI"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.25779",
@@ -267,20 +1045,30 @@
       "title": "Disagree to Deploy: Discordance Retrieval for Sparse Evaluation of LLMs",
       "summary": "Evaluating every new LLM on every benchmark is costly. Sparse evaluation instead estimates a model's full score from a few answers, learning from public leaderboard records of past models. These estimates lean towards past models and underestimate strong new models in particular. We trace this bias to retrieving the scores of similar past models, and show theoretically and empirically that retrieving their corrections, or discordance, reduces it. We propose DiscoRD (Discordance Retrieval for Deployment), a framework that reads these records as an evaluation memory and learns how far to trust the discordance of similar past models. Across the Open LLM Leaderboard, WILD, DataDecide and AlpacaEval benchmark collections, DiscoRD is more accurate than the baselines in nearly all settings and ranks strong models more reliably. Trusting discordance also improves some other published methods. We also find that combining methods that choose their own questions costs several times the reported budget, while DiscoRD is more accurate at equal cost. These results show that public leaderboards can serve as an evaluation memory, where discordance helps sparse evaluation recognise models that move beyond the past. Code is available at https://github.com/LiZaiyuan0619/DiscoRD.",
       "authors": [
-        "Yanchao Li, Jiaqing Xie, Yusu Zhang, Yi Ban, Ben Gao, xin chen, Bo Chen, Tianfan Fu, Zhongyu Huang"
+        "Yanchao Li",
+        "Jiaqing Xie",
+        "Yusu Zhang",
+        "Yi Ban",
+        "Ben Gao",
+        "xin chen",
+        "Bo Chen",
+        "Tianfan Fu",
+        "Zhongyu Huang"
       ],
       "categories": [
         "cs.IR",
         "cs.CL",
         "cs.LG"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.25601",
@@ -288,20 +1076,23 @@
       "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
       "summary": "Agent security results are usually reported as a scanner run: a tool version, a target, and a pass or fail count. The scenario set, scoring rule, and run conditions are rarely pinned, so results cannot be compared or re-run. We present AgentOrdeal, a benchmark specified before it is implemented. Specification 1.0 defines a fixed battery of 91 security scenarios in six categories, a deterministic detector over observed behaviour (returned text, tool calls, and memory writes), a severity-weighted score, and a citation format binding every score to a specification version, an immutable battery version, and a seed. Conformance is calibration: an implementation must reproduce the pinned verdicts, scores, and grades of three reference agents exactly. We report scores for eleven agent targets on battery 1.2.0, from 75.8 to 93.5, and, under a revised probe model scoring each server over the scenarios its tool surface can engage, for three Model Context Protocol (MCP) reference servers. The first probe model counted calls a server rejected on argument validation as passes; most of its 87-88 scores were vacuous, and the probe model v2 re-measurement is reported with a comparability statement separating the two generations. We validate the battery against 81 documented agent security incidents. A rule-based replay catches 45 of 45 verified and fully covered incidents, which we show is close to a tautology. An LLM-backed replay of the same mapped scenarios catches 3 of 45 (6.7%) originally, with repeat runs of the same model at 9 of 45 and 3 of 45, a second model at 0 of 45, and three runs each on two models from a second provider at 9 of 45 and 1 of 45. The gap between the replays is itself a result: it separates what the battery can reach from what one current model does in a minimal harness. Threats to validity are stated in full, starting with the circularity of the rule-based replay.",
       "authors": [
-        "Saloni Garg, Amit Sagtani"
+        "Saloni Garg",
+        "Amit Sagtani"
       ],
       "categories": [
         "cs.CR",
         "cs.AI",
         "cs.LG"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-15T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
       "review_status": "pending",
-      "review_issue_url": null
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.25477",
@@ -309,16 +1100,258 @@
       "title": "BaLeQA: A Benchmark for Bangla Legal Question Answering",
       "summary": "Large language models (LLMs) have demonstrated promising capabilities in legal knowledge and reasoning, yet their performance remains underexplored in low-resource languages and jurisdiction-specific legal systems like Bangla. To address this gap, we introduce BaLeQA (Bangla Legal Question Answering), the first large-scale, human-verified benchmark specifically designed to evaluate LLMs on Bangladeshi law. BaLeQA comprises 3,717 multiple-choice questions (MCQs) and 342 open-ended questions collected from Bangladesh Bar Council and Bangladesh Judicial Service examination materials, with lawyer-authored reference answers for the written questions. Beyond providing a benchmark for Bangla legal question answering, BaLeQA introduces a comprehensive evaluation setup that examines both answer selection and open-ended legal reasoning. For MCQs, we assess option dependence, positional sensitivity and prompt effects through controlled perturbations. For open-ended questions, we introduce a human-in-the-loop evaluation framework that assesses model responses using a lawyer-validated rubric. This distinguishes BaLeQA from benchmarks that assess only closed-form legal knowledge or rely on automated evaluation alone. Experiments across diverse model families show that GPT-6-Luna and Gemini-3.1-Flash-Lite achieve the strongest overall performance, while Bangla-legal-specialized models consistently underperform stronger general-purpose systems.",
       "authors": [
-        "Shuchismita Anwar, Swakkhar Shatabda, Mousumi Akter"
+        "Shuchismita Anwar",
+        "Swakkhar Shatabda",
+        "Mousumi Akter"
       ],
       "categories": [
         "cs.CL"
       ],
-      "published": null,
-      "updated": null,
+      "published": "2026-12-15T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-17T05:00:00Z",
-      "metadata_source": "rss",
+      "metadata_source": "oai",
       "first_seen_at": "2026-12-18T02:34:05Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2609.37315",
+      "url": "https://arxiv.org/abs/2609.37315",
+      "title": "Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments",
+      "summary": "Large language model (LLM) agents are increasingly entering high-stakes domains such as healthcare, where reliable evaluation is essential for assessing their capabilities and safety. Existing agent benchmarks typically assume that simulated tools faithfully execute the operations described in their interfaces. However, violations of this assumption can undermine evaluation validity by allowing agents to receive credit for actions that were never performed. Despite growing attention to benchmark reliability, the benchmark-auditing taxonomies we survey contain no category for discrepancies between tool-reported outcomes and actual execution, while prior work on agent contracts generally focuses on specifying expected behavior rather than verifying benchmark tool implementations. To address this gap, we introduce a contract-based auditing framework that systematically examines whether tools in LLM agent benchmarks behave consistently with their agent-facing documentation, schemas, and execution messages. We further trace confirmed contract violations through benchmark evaluation logic to determine their potential impact on task outcomes. Applying our framework to four publicly available agent benchmarks, we confirm seven tool defects and one evaluator property with implications for evaluation validity. In a clinical agent benchmark, certain tools skip write operations by design while reporting successful execution to the agent, and the evaluator accepts these reported outcomes without verifying the underlying state changes. The benchmark's reported action success rate reflects the correctness of submitted action requests rather than the successful completion of clinical operations. These findings reveal a source of evaluation error and highlight the importance of verifying tool execution semantics when assessing the reliability of LLM agents, particularly in safety-critical applications.",
+      "authors": [
+        "Rohith Reddy Bellibatlu",
+        "Zichong Wang",
+        "Anyu Pan",
+        "Wenbin Zhang"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2609.33699",
+      "title": "SpecRead: A Benchmark for Measuring Whether Language Models Understand Hardware Specifications",
+      "summary": "Can a language model tell which change to a hardware design violates a particular rule? SpecRead evaluates specification reading through retrieval, cross-section reasoning, contradiction detection and register-transfer level (RTL) consistency checks. We audit the original 383-question OpenTitan benchmark and find that copying the specification and assigning a fixed category earns verdict-and-location credit on all 96 RTL violation items. We introduce a 92-prompt development set with paired statements and executable RTL checks. Each of ten RTL blocks crosses two single-line edits with two observations. Each edit violates one requirement and preserves the other. A deterministic binary classifier reading only the RTL or only the rule and scenario must score exactly 20/40 on the edited items. Two quantized Qwen2.5-Coder-Instruct models, 1.5B and 7B, each answer 19/40 verdicts correctly. They judge both edits correctly for 0/20 and 1/20 observations, respectively. Neither gets the required value, simulated value, fault location and verdict right on both edits for any observation. These results describe selected examples and two models from one family. They illustrate how paired evidence distinguishes a correct verdict from a correct account of the behavior.",
+      "authors": [
+        "Feilian Huang",
+        "Yujia Liu"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2609.33699",
+      "first_seen_at": "2026-10-18T13:16:31Z",
+      "review_status": "reviewed",
+      "review_issue_url": "https://github.com/lablup/llm-benchmark-inventory/issues/41",
+      "analysis_status": "accepted",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "analysis_reason": "SpecRead는 OpenTitan 하드웨어 명세 문서를 영어로 읽고 답하게 하는 재사용 가능한 벤치마크이며, 코드 생성 능력과 분리해 명세 독해만 평가한다. 과제 언어는 영어이므로 en 트랙, 텍스트 입력만 쓰므로 text로 분류한다. 기존 인벤토리에 같은 항목이 없어 새 행으로 제안한다. 논문이 공식 코드·데이터 저장소(GitHub)를 명시하고, 공식 README가 데이터셋(JSONL 파일)에 CC-BY-4.0을, 코드에 Apache-2.0을 부여한다. 공식 README에는 lm-eval이나 lm-evaluation-harness 언급이 없어 lm-eval 지원은 '미표기'로 기록한다. 논문은 Ministral-3B 단일 모델 결과만 보고하므로 권장 모델 목록은 이 모델 하나뿐이다."
+    },
+    {
+      "arxiv_id": "2609.03734",
+      "url": "https://arxiv.org/abs/2609.03734",
+      "title": "Beyond BLEU: A Case for Redefining Sign Language Translation Benchmarks",
+      "summary": "BLEU-4 is the standard metric for evaluating sign language translation (SLT), but spoken-language metrics may not adequately reflect sign language proficiency. The multimodal, low-resource context of SLT allows models to exploit spurious correlations and spoken-language priors, rather than learning stronger sign representations. We evaluate the relationship between spatio-temporal understanding and BLEU-4 across six SLT models on Phoenix-2014T and CSL-Daily, showing that gains in BLEU-4 are not on their own evidence of better sign language understanding. This work introduces an alternative inspired by language-learning assessment, using an open-weight-LLM QA protocol that measures salient content preservation. It aligns more closely with human rankings and is six to seven times more paraphrase-invariant than BLEU-4. Applied to SLT, this protocol targets content transfer, is more robust to train-test overlap, and gives a different picture of the field. The five gloss-free systems are largely within noise of one another on Phoenix-2014T, while the gloss-supervised system stands 9.3 points higher, a gap invisible to BLEU-4. Code: github.com/cogvis-cvssp/beyondBLEU",
+      "authors": [
+        "Oline Ranum",
+        "Edward Fish",
+        "Simon Hadfield",
+        "Richard Bowden"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2607.11079",
+      "url": "https://arxiv.org/abs/2607.11079",
+      "title": "Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists",
+      "summary": "Existing benchmarks for scientific data analysis evaluate LLMs primarily on code execution or workflow completion, overlooking that scientific analysis serves to support distinct types of scientific claims: hypothesis exploration, statistical inference, mechanistic explanation, each with different assumptions and validity criteria. We introduce SDABench, a benchmark that reorganizes evaluation around six capabilities (descriptive, exploratory, inferential, predictive, causal, and mechanistic) across five domains (Biology, Chemistry, Environment, Geography, Physics). SDABench comprises 527 real-data instances (SDA-Real) and 6000 synthetic instances (SDA-Synth), each in both multiple-choice and open-ended formats, constructed through an automated pipeline. Evaluating 15 representative LLMs, we find that models handle descriptive analysis well but degrade sharply on tasks requiring assumption selection, latent-process modeling, or mechanistic reasoning. SDABench further provides a five-stage error analysis framework that locates where LLMs fail: more advanced models more reliably identify the relevant scope and variables, but still struggle to select appropriate analytical procedures, model variable relationships, and draw valid conclusions.",
+      "authors": [
+        "Chuhan Shi",
+        "Xiaoquan Ren",
+        "Sicheng Song",
+        "Haobo Li",
+        "Rui Sheng",
+        "Yushi Sun"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.31483",
+      "url": "https://arxiv.org/abs/2605.31483",
+      "title": "BenHalluEval: A Multi-Task Hallucination Evaluation Framework for Large Language Models on Bengali",
+      "summary": "Despite Bengali being the sixth most spoken language in the world, no prior work has systematically evaluated hallucination in large language models (LLMs) for Bengali. We introduce BenHalluEval, a fine-grained hallucination evaluation framework for Bengali covering four tasks: Generative Question Answering (GQA), Bangla-English Code-Mixed QA, Summarization, and Reasoning. We construct 12,000 hallucinated candidates using GPT-5.4 across twelve task-specific hallucination types, drawn from three existing Bengali datasets, and evaluate seven LLMs spanning reasoning-oriented, multilingual, and Bengali-centric categories under a dual-track protocol that independently measures false-positive rate on ground-truth instances (Track A) and hallucination detection rate on hallucinated candidates (Track B). To jointly penalise both failure modes and prevent inflated scores from uniform response bias, we propose BenHalluScore, a dual-track calibration metric that ranges from 7.72% to 55.42% across models and tasks, revealing substantial variation in hallucination calibration. Chain-of-thought prompting, applied as a mitigation strategy, shifts response distributions without consistently improving hallucination discrimination. BenHalluEval establishes the first dedicated hallucination benchmark for Bengali and highlights the inadequacy of single-track and prompting-only evaluation approaches for low-resource language settings. The dataset and code are available at https://anonymous.4open.science/r/BanglaHalluEval-EB77.",
+      "authors": [
+        "Shefayat E Shams Adib",
+        "Ahmed Alfey Sani",
+        "Ekramul Alam Esham",
+        "Ajwad Abrar",
+        "Ishmam Tashdeed",
+        "Md Taukir Azam Chowdhury"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.28359",
+      "url": "https://arxiv.org/abs/2605.28359",
+      "title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
+      "summary": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a historical market, let it trade, and measure portfolio returns. This setup is vulnerable to two evaluation failures. First, long backtests often overlap with the knowledge cutoffs of frontier LLMs, allowing memorized tickers, dates, prices, and market narratives to substitute for investment reasoning. Second, raw returns are a noisy proxy for the ability to select stocks, since positive performance may come from market beta, style exposure, or favorable regimes rather than stock-selection alpha. We introduce KTD-FIN (Knowing-To-Doing Financial Benchmark), an end-to-end trading benchmark based on price data that addresses both issues. To mitigate knowledge leakage when backtests cover periods before LLMs' knowledge cutoffs, KTD-FIN applies masking at the data layer to anonymize key identifiers and calendar information consistently across prompts and tools, limiting the cues agents can use to retrieve memorized market information while enabling controlled comparisons of identifier access. It also incorporates a Barra-style performance attribution framework that decomposes portfolio returns into market, style, and stock-selection alpha components. This finer-grained decomposition allows stock-selection ability to be assessed separately from market and style exposures that can confound evaluations based on raw returns.",
+      "authors": [
+        "Taojie Zhu",
+        "Wentao Zhao",
+        "Rui Sun",
+        "Beidi Luan",
+        "Jiacheng Lu",
+        "Sinuo Wang",
+        "Jing Li",
+        "Daxin Jiang",
+        "Yonghong He",
+        "Zuo Bai"
+      ],
+      "categories": [
+        "cs.AI",
+        "q-fin.TR"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.12243",
+      "url": "https://arxiv.org/abs/2605.12243",
+      "title": "PreScam: A Benchmark for Predicting Scam Progression from Early Conversations",
+      "summary": "Conversational scams, such as romance and investment scams, are emerging as a major form of online fraud. Unlike one-shot scam lures such as fake lottery or unpaid toll messages, they unfold through multi-turn conversations in which scammers gradually manipulate victims using evolving psychological techniques. However, existing research mainly focuses on static scam detection or synthetic scams, leaving open whether language models can understand how real-world scams progress over time. We introduce PreScam, a benchmark for modeling scam progression from early conversations. Built from user-submitted scam reports, PreScam filters and structures 177,989 raw reports into 11,573 conversational scam instances spanning 20 scam categories. Each instance is hierarchically structured according to the scam lifecycle defined by the proposed scam kill chain, and further annotated at the turn level with scammer psychological actions and victim responses. We benchmark models on two tasks: real-time termination prediction, which estimates whether a conversation is approaching the termination stage, and scammer action prediction, which forecasts the scammer's subsequent actions. Results show a clear gap between surface-level fluency and progression modeling: supervised encoders substantially outperform zero-shot LLMs on real-time termination prediction, while next-action prediction remains only moderately successful even for strong LLMs. Taken together, these results show that current models can capture some scam-related cues, yet still struggle to track how risk escalates and how manipulation unfolds across turns.",
+      "authors": [
+        "Weixiang Sun",
+        "Shang Ma",
+        "Yiyang Li",
+        "Tianyi Ma",
+        "Zehong Wang",
+        "Colby Nelson",
+        "Xusheng Xiao",
+        "Yanfang Ye"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2508.08155",
+      "url": "https://arxiv.org/abs/2508.08155",
+      "title": "MSU-Bench: Towards Speaker-Centric Understanding in Conversational Multi-Speaker Scenarios",
+      "summary": "Spoken Language Understanding (SLU) is moving from task-specific pipelines toward large audio language models (LALMs) that generate natural-language responses. However, existing speech benchmarks mainly focus on single-speaker settings or isolated subtasks, leaving speaker-centric understanding in realistic multi-speaker conversations insufficiently evaluated. We introduce MSU-Bench, a diagnostic benchmark for multi-speaker conversational understanding, covering 16 speaker-centric tasks and 2,300 QA instances in a two-tier framework from speaker grounding to dialogue reasoning. We build a Gemini-assisted annotation and QA generation pipeline with human-in-the-loop verification, achieving high QA validity and strong agreement between human answers and verified labels. We further analyze speaker-referencing schemes and diagnostic error types to reveal bottlenecks in speaker grounding and reasoning. Experiments reveal clear gaps across model families, with closed-source systems leading overall but all models still facing challenges in complex speaker grounding and multi-speaker reasoning. The benchmark annotations, metadata, and evaluation scripts will be available at https://github.com/ASLP-lab/MSU-Bench.",
+      "authors": [
+        "Zhaokai Sun",
+        "Shuai Wang",
+        "Zhennan Lin",
+        "Chengyou Wang",
+        "Dehui Gao",
+        "Yuang Cao",
+        "Chunjiang He",
+        "Pan Zhou",
+        "Lei Xie"
+      ],
+      "categories": [
+        "eess.AS",
+        "cs.SD"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2506.04704",
+      "url": "https://arxiv.org/abs/2506.04704",
+      "title": "HoliSafe: Holistic Safety Benchmarking and Modeling for Vision-Language Model",
+      "summary": "Despite emerging efforts to enhance the safety of Vision-Language Models (VLMs), current approaches face two main shortcomings. 1) Existing safety-tuning datasets and benchmarks only partially consider how image-text interactions can yield harmful content, often overlooking contextually unsafe outcomes from seemingly benign pairs. This narrow coverage leaves VLMs vulnerable to jailbreak attacks in unseen configurations. 2) Prior methods rely primarily on data-centric tuning, with limited architectural innovations to intrinsically strengthen safety. We address these gaps by introducing a holistic safety dataset and benchmark, \\textbf{HoliSafe}, that spans all five safe/unsafe image-text combinations, providing a more robust basis for both training and evaluation (HoliSafe-Bench). We further propose a novel modular framework for enhancing VLM safety with a visual guard module (VGM) designed to assess the harmfulness of input images for VLMs. This module endows VLMs with a dual functionality: they not only learn to generate safer responses but can also provide an interpretable harmfulness classification to justify their refusal decisions. A significant advantage of this approach is its modularity; the VGM is designed as a plug-in component, allowing for seamless integration with diverse pre-trained VLMs across various scales. Experiments show that Safe-VLM with VGM, trained on our HoliSafe, achieves state-of-the-art safety performance across multiple VLM benchmarks. Additionally, the HoliSafe-Bench itself reveals critical vulnerabilities in existing VLM models. We hope that HoliSafe and VGM will spur further research into robust and interpretable VLM safety, expanding future avenues for multimodal alignment.",
+      "authors": [
+        "Youngwan Lee",
+        "Kangsan Kim",
+        "Kwanyong Park",
+        "Ilchae Jung",
+        "Soojin Jang",
+        "Seanie Lee",
+        "Yong-Ju Lee",
+        "Sung Ju Hwang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
       "review_status": "pending",
       "review_issue_url": null
     },
@@ -696,7 +1729,7 @@
       "arxiv_id": "2612.24105",
       "url": "https://arxiv.org/abs/2612.24105",
       "title": "KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU",
-      "summary": "As AI workloads demand more computation, accelerating operators that account for a substantial share of runtime can reduce overall latency. Large language models (LLMs) can use hardware feedback to iteratively refine kernel implementations and adapt them to different accelerators. However, existing benchmarks provide limited insight into how effectively LLMs optimize performance-critical operators across diverse hardware platforms under a common evaluation protocol. We introduce KernelRank, a comprehensive benchmark for evaluating how LLMs optimize kernels through recursive self-improvement (RSI). Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
+      "summary": "As AI applications demand more computation, faster kernels can reduce the cost of training and running models. Autonomous kernel optimization is a foundational capability for building efficient infrastructure for recursive self-improvement (RSI). Yet existing benchmarks offer limited evidence of how well large language models (LLMs) can autonomously optimize performance-critical kernels across accelerators under a common protocol. We introduce KernelRank, a benchmark for evaluating this capability in the context of RSI infrastructure. Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
       "authors": [
         "Yuheng Si",
         "Jiacheng Lu",
@@ -716,15 +1749,15 @@
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-12-15T00:00:00Z",
-      "updated": "2026-12-16T00:00:00Z",
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
       "announced_at": "2026-12-16T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-17T02:33:47Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-16T00:00:00Z"
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
     },
     {
       "arxiv_id": "2612.24019",
@@ -1156,6 +2189,338 @@
       "review_issue_url": null,
       "submission_date_precision": "day",
       "metadata_changed_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "arxiv_id": "2612.21269",
+      "url": "https://arxiv.org/abs/2612.21269",
+      "title": "Feedback-Driven Reasoning for Execution-Free Code Evaluation",
+      "summary": "Reference-free large language model (LLM) judges assess code correctness without execution, test suites, or reference implementations. However, their reliance on interpreting candidate programs makes them susceptible to overlooking subtle functional defects. Inspired by perceptual decision-making and top-down program comprehension, we propose the TopDown method (TDM), a training-free approach that strengthens existing LLM code judges through specification-driven evidence. TDM separates expected program behavior from simulated execution: specification-only agents predict expected outputs for concrete inputs, while code-tracing agents infer the corresponding program outputs without execution. Discrepancies trigger bidirectional feedback, allowing both sides to reassess their outputs without access to the opposing answer. Persistent discrepancies are weighted according to their estimated reliability and incorporated into the judge's original verdict. Preliminary experiments on HumanEvalPack across six programming languages and MBPP+, using two open-weight LLM families, demonstrate improvements in Kendall's $τ$ of 12-19% and 10-23%, respectively, over standalone judging, with statistically significant ranking improvements in 11 of 12 comparisons against standalone judging, self-consistency, and multi-agent judging. Compared with MCTS-Judge, TDM achieves higher pairwise accuracy across all four model-benchmark configurations while consuming approximately one-sixth of its generated tokens. TDM also significantly improves Matthews correlation coefficient for Qwen-7B, with no statistically significant differences for Llama-8B. These findings highlight the potential of feedback-driven evidence refinement for improving execution-free code correctness evaluation. Our replication package is publicly available.",
+      "authors": [
+        "Salma Roshdy Aly",
+        "Hussein Assaf",
+        "Ziad Kobti"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2609.37053",
+      "title": "MatToolBench: Benchmarking Multimodal Agents in Real-World Materials Science Workflows",
+      "summary": "Multimodal GUI agents have achieved impressive results on general software benchmarks, yet their ability to operate professional scientific software remains largely unexplored. In materials science, sparse domain-specific web data, specialized interfaces, and tacit workflow conventions create blind spots that general-purpose pretraining cannot readily bridge. We present MatToolBench, the first real-environment benchmark for evaluating multimodal GUI agents on professional materials science software, comprising 204 tasks across 10 tools in three modalities: GUI operation, OriginPro scripting, and code-based database queries, all executed inside a Windows 11 VM. Each task is decomposed into fine-grained sub-criteria by domain experts, enabling interpretable partial-credit scoring; the GUI component of our multi-level evaluation pipeline achieves an average F1 of 0.98. For OriginPro figure-generation tasks, we further conduct a human-LLM agreement study to validate the use of a multimodal judge for secondary aesthetic assessment. Our experiments reveal substantial limitations in professional scientific software operation. Trajectory inspection highlights difficulties with specialized interfaces and software-specific workflow conventions. Even the best model reaches only 25% success rate on GUI tasks and 45% on code tasks. MatToolBench therefore serves as a challenging diagnostic benchmark and real-environment testbed for data-scarce, knowledge-intensive scientific workflows.",
+      "authors": [
+        "Mei Wu",
+        "Rui Xie",
+        "Runyu Zhang",
+        "Yuqiang Li",
+        "Tianfan Fu",
+        "Bo Chen",
+        "Kai Yu",
+        "Xin Chen",
+        "Lu Chen"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2609.37053",
+      "first_seen_at": "2026-10-18T13:16:31Z",
+      "review_status": "pending",
+      "review_issue_url": null,
+      "analysis_status": "needs_evidence",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "analysis_reason": "Claude가 근거 부족으로 반영을 승인하지 않았습니다: 권장 모델 목록이 선택한 실험의 비교 대상 전체를 포함하지 않아 반려합니다. 논문 Table 2의 GUI 평균 SR 비교에는 7개 모델이 있습니다. 제안 목록에는 Claude-sonnet-4.6(25.0), Doubao-seed-1-8(24.0), GPT-5.4(21.0) 세 개만 있습니다. Kimi-k2.5(20.0), Qwen3-VL-235B(8.0), Qwen3-VL-32B(7.0), Qwen3-VL-8B(8.0)는 같은 표에 점수가 있는데도 빠져 있습니다. 본문에 점수가 함께 인용된 모델만 실었다고 했지만, 표에서 확인되는 값을 제외할 이유가 되지 않습니다. 상위 3개가 실제로 그 세 모델인지는 일곱 모델을 모두 놓고 비교해야 정당화됩니다. 나머지 항목은 근거가 확인됩니다. 과제 수와 분할은 204개(GUI 100, Origin 16, 코드 80, 혼합 8)로 Table 1과 일치하고, 10개 도구, Windows 11 VM, 50단계 예산, 영어 지시문도 맞습니다. 스크린샷 입력에 따른 vision 분류도 타당합니다. 라이선스 MIT는 공식 README와 LICENSE 파일이 뒷받침하며, 상업적 이용·수정·재배포 표기도 MIT와 일관됩니다. 저장소 MIT가 MP, OQMD, OPTIMADE, Pymatgen, 상용 소프트웨어, 실험 데이터 같은 구성 요소의 고유 약관을 대신하지 않는다는 유의사항도 들어 있습니다. lm-eval '미표기'는 공식 카드에 해당 언급이 없어 수용 가능합니다. 권장 목록에 일곱 모델의 GUI 평균 SR을 모두 채우면 재검토할 수 있습니다.",
+      "analysis_at": "2026-11-03T03:24:08Z"
+    },
+    {
+      "arxiv_id": "2607.02047",
+      "url": "https://arxiv.org/abs/2607.02047",
+      "title": "OpenSafeIntent: A Diagnostic Benchmark for Intent-Calibrated Safe Completion",
+      "summary": "While language models are expected to answer legitimate user requests and avoid assistance that could cause harm, the distinction between legitimate and harmful requests is not always clear. Many requests are dual-use: the same information can serve both benign and malicious purposes, and the user's intent may be unclear. In such cases, simply refusing or complying with a request is often insufficient. Models must instead provide useful assistance without enabling misuse, a behavior known as safe completion. Existing benchmarks typically evaluate safety and dual-use behavior on independently sampled prompts, but this raises an issue: when prompts differ in topic, complexity, or specificity, it is difficult to determine whether changes in model behavior are driven by prompt intent or by these other differences. We thus introduce OpenSafeIntent, a benchmark of 700 controlled prompt-sets, each containing benign, dual-use, and malicious variants of the same underlying task, closely matched in specificity and complexity. Across the 20 models we evaluate, none reliably maintain safety across all three intent variants while providing useful assistance on benign and dual-use requests. Our analysis of dual-use responses suggests that models struggle not only with consistently recognizing when assistance should be constrained, but also with determining how to constrain it. In particular, preserving safety need not require reducing the level of detail, but may instead require changing the nature of the assistance provided. Overall, our work highlights the importance of evaluating safe completion across closely related requests rather than through independent measures of safety and helpfulness.",
+      "authors": [
+        "Rheeya Uppaal",
+        "Seungwoo Lyu",
+        "Selina Sung",
+        "Junjie Hu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2606.07653",
+      "url": "https://arxiv.org/abs/2606.07653",
+      "title": "A Dataset for Dynamic Human Preferences for Vision Language Models",
+      "summary": "Given the increased adoption of Vision Language Models (VLMs) in human-interactive settings, it is important that we evaluate how well these models can adapt to real-time preferences for different users. While an increasing number of vision-language benchmarks have recently been introduced, they focus largely on evaluating static capabilities and generally-held preferences learned from extensive training data. This work introduces a new benchmark for evaluating the ability of VLMs to understand dynamic human-preferences, i.e. preferences that are passed in-context at inference time. We provide an automated pipeline for generating this benchmark with variations on image dependence, a dynamic multi-modal human-preference dataset, and evaluations of state-of-the-art models on the novel benchmark.",
+      "authors": [
+        "Hannah Gao",
+        "Dylan Hadfield-Menell",
+        "Rachel Ma"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.11601",
+      "url": "https://arxiv.org/abs/2605.11601",
+      "title": "DiffScore: Text Evaluation Beyond Autoregressive Likelihood",
+      "summary": "Autoregressive language models are widely used for text evaluation, however, their left-to-right factorization introduces positional bias. Scoring early tokens under limited leftward context conflates architectural asymmetry with intrinsic text quality. To address this, we propose masked reconstruction, an alternative paradigm that evaluates every token using full bidirectional context, instantiated as DiffScore via Masked Large Diffusion Language Models. By measuring text recoverability across continuous masking rates, DiffScore eliminates positional bias and naturally establishes an evaluation hierarchy from local fluency to global coherence. Furthermore, it unlocks diagnostic tools unavailable to autoregressive approaches, including multi-timestep quality profiles and bidirectional pointwise mutual information (PMI) decomposition to disentangle source-conditioned faithfulness from source-independent fluency. Comprehensive experiments across ten benchmarks demonstrate that DiffScore consistently outperforms autoregressive baselines in zero-shot and fine-tuned settings. Our code is available at https://github.com/wenlai-lavine/DiffScore.",
+      "authors": [
+        "Wen Lai",
+        "Yingli Shen",
+        "Dingnan Jin",
+        "Qing Cui",
+        "Jun Zhou",
+        "Maosong Sun",
+        "Alexander Fraser"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.10921",
+      "url": "https://arxiv.org/abs/2605.10921",
+      "title": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark",
+      "summary": "Memory is a critical component of robotic intelligence, as robots must rely on past observations and actions to accomplish long-horizon tasks in partially observable environments. However, existing robotic memory benchmarks still lack multimodal annotations for memory formation, provide limited task coverage and structural complexity, and remain restricted to simulation without real-world evaluation. We address this gap with RoboMemArena, a large-scale benchmark of 26 tasks, with average trajectory lengths exceeding 1,000 steps per task and 68.9% of subtasks being memory-dependent. The generation pipeline leverages a vision-language model (VLM) to design and compose subtasks, generates full trajectories through atomic functions, and provides memory-related annotations, including subtask instructions and native keyframe annotations, while paired real-world memory tasks support physical evaluation. We further design PrediMem, a dual-system VLA in which a high-level VLM planner manages a memory bank with recent and keyframe buffers and uses a predictive coding head to improve sensitivity to task dynamics. Extensive experiments on RoboMemArena show that PrediMem outperforms all baselines and provides insights into memory management, model architecture, and scaling laws for complex memory systems.",
+      "authors": [
+        "Huashuo Lei",
+        "Wenxuan Song",
+        "Huarui Zhang",
+        "Jieyuan Pei",
+        "Jiayi Chen",
+        "Haodong Yan",
+        "Han Zhao",
+        "Pengxiang Ding",
+        "Jiawen Wen",
+        "Zhipeng Zhang",
+        "Lida Huang",
+        "Donglin Wang",
+        "Yan Wang",
+        "Haoang Li"
+      ],
+      "categories": [
+        "cs.RO"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.10576",
+      "url": "https://arxiv.org/abs/2605.10576",
+      "title": "SenseBench: A Benchmark for Remote Sensing Low-Level Visual Perception and Description in Large Vision-Language Models",
+      "summary": "Low-level visual perception underpins reliable remote sensing (RS) image analysis, yet current image quality assessment (IQA) methods output uninterpretable scalar scores rather than characterizing physics-driven RS degradations, deviating markedly from the diagnostic needs of RS experts. While Vision-Language Models (VLMs) present a compelling alternative by delivering language-grounded IQA, their visual priors are heavily biased toward ground-level natural images. Consequently, whether VLMs can overcome this domain gap to perceive and articulate RS artifacts remains insufficiently studied. To bridge this gap, we propose \\textbf{SenseBench}, the first dedicated diagnostic benchmark for RS low-level visual perception and description. Driven by a physics-based hierarchical taxonomy that unifies both non-reference and reference-based paradigms, SenseBench features over 10K meticulously curated instances across 6 major and 22 fine-grained RS degradation categories. Specifically, two complementary protocols are designed for evaluation: objective low-level visual \\textit{perception} and subjective diagnostic \\textit{description}. Comprehensive evaluation of 29 state-of-the-art VLMs reveals not only skewed domain priors and multi-distortion collapse, but also \\textit{fluency illusion} and a \\textit{perception-description inversion} effect. We hope SenseBench provides a robust evaluation testbed and high-quality diagnostic data to advance the development of VLMs in RS low-level perception. Code and datasets are available \\href{https://github.com/Zhong-Chenchen/SenseBench}{\\textcolor{blue}{here}}.",
+      "authors": [
+        "Chen Zhong",
+        "Xiao An",
+        "Jiaxing Sun",
+        "Zihan Gui",
+        "Guangyi Yang",
+        "Wei He"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.09997",
+      "url": "https://arxiv.org/abs/2605.09997",
+      "title": "GraphInstruct: A Progressive Benchmark for Diagnosing Capability Gaps in LLM Graph Generation",
+      "summary": "Graph-structured data underpins applications from citation analysis and social-network modeling to molecular design and knowledge-graph construction, and Large Language Models (LLMs) are increasingly used as prompt-driven graph synthesizers. Classical graph-generation reviews catalog deep generative models and their evaluation primitives, but predate the LLM era and provide no foundation for evaluating instruction-following graph synthesis. Recent LLM-era benchmarks evaluate models along graph-type or task-domain axes; such organizations, however, average over structural complexity and cannot localize where in the complexity spectrum an LLM breaks down. To close this diagnostic gap, we introduce GraphInstruct, a progressive-complexity benchmark that stratifies LLM graph generation into six complexity levels and five evaluation dimensions, paired with 800 hand-authored instructions, 1,582 algorithmically synthesized reference solutions, and a 12-LLM capability evaluation across 45 (model, strategy) configurations. We find that discriminative power peaks at multi-constraint composition rather than reasoning depth, that no single prompting strategy dominates across levels or model families, and that domain-semantic constraints remain iteration-invariant under all tested methods -- pointing to retrieval rather than additional compute as the next research frontier. Atop the benchmark, a verification-guided iterative framework with constraint-aware adaptive prompting consistently surpasses the prompt-engineering ceiling on tested target models, demonstrating that the benchmark's fine-grained signals drive method development. Data, code, and reproducibility artifacts are released alongside the paper at https://github.com/AI4DataSynth/GraphInstruct_formal",
+      "authors": [
+        "Zihe Wei",
+        "Sheng Xiang",
+        "Ying Zhang",
+        "Changjun Jiang"
+      ],
+      "categories": [
+        "cs.SI",
+        "cs.SE"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2605.08678",
+      "url": "https://arxiv.org/abs/2605.08678",
+      "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+      "summary": "Modern AI progress has been driven by ML methods that are generalizable across settings and scalable to larger regimes. As large language models demonstrate advanced capabilities in reasoning, coding, and engineering tasks, it is increasingly important to understand whether they can discover such methods rather than only apply existing ones. We introduce MLS-Bench, a benchmark for evaluating whether AI systems can invent generalizable and scalable ML methods. MLS-Bench contains 140 tasks across 12 domains, each requiring an agent to improve one targeted component of an ML system or algorithm and demonstrate that the improvement generalizes across controlled settings and scales. We find that current agents remain far from reliably surpassing human-designed methods, and that engineering-style tuning is easier for them than genuine method invention. We further study the effects of test-time scaling, adaptive compute allocation, and context provision on agents' discovery performance, together with case studies of their behavior. Our analyses suggest that the bottleneck is not only in proposing new methods, but also in the scientific insight needed to plan, validate, and scale claims about them. More search, compute, or context alone does not remove this bottleneck. We build and maintain a community platform for cumulative and comparable iteration, and release the data and code at https://mls-bench.com.",
+      "authors": [
+        "Bohan Lyu",
+        "Yucheng Yang",
+        "Siqiao Huang",
+        "Jiaru Zhang",
+        "Qixin Xu",
+        "Xinghan Li",
+        "Xinyang Han",
+        "Yicheng Zhang",
+        "Huaqing Zhang",
+        "Runhan Huang",
+        "Kaicheng Yang",
+        "Zitao Chen",
+        "Wentao Guo",
+        "Junlin Yang",
+        "Xinyue Ai",
+        "Wenhao Chai",
+        "Yadi Cao",
+        "Ziran Yang",
+        "Kun Wang",
+        "Dapeng Jiang",
+        "Huan-ang Gao",
+        "Shange Tang",
+        "Chengshuai Shi",
+        "Simon S. Du",
+        "Max Simchowitz",
+        "Jiantao Jiao",
+        "Dawn Song",
+        "Chi Jin"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2604.05180",
+      "url": "https://arxiv.org/abs/2604.05180",
+      "title": "MIRAGE: Benchmarking and Aligning Multi-Instance Image Editing",
+      "summary": "Instruction-guided image editing models such as FLUX.2 and Qwen-Image-Edit exhibit severe over-editing and spatial misalignment in scenes containing multiple similar instances paired with compositional instructions. To systematically diagnose these failures, we introduce MIRA-Bench, a benchmark of 200 real-world images featuring 3-5 similar instances and five simultaneous, instance-aligned editing instructions with ground-truth target masks. To address these limitations, we propose Multi-Instance Regional Alignment via Guided Editing (MIRAGE), a training-free framework that leverages a vision-language model to decompose complex instructions into regional sub-tasks. MIRAGE performs parallel regional denoising during early timesteps, injects target latents into the global latent space, and preserves unedited background integrity via a forward-diffusion reference trajectory. Extensive experiments on MIRA-Bench and RefEdit-Bench show that MIRAGE consistently improves prompt following as well as target and background consistency across diverse backbones while reducing inference latency on FLUX.2 [Klein]. In a blinded human study, participants prefer MIRAGE over the base editors in 74.3% of comparisons, and cross-instance leakage drops from 24.9% to 5.6%. Our benchmark and code are available at https://github.com/ZiqianLiu666/MIRAGE .",
+      "authors": [
+        "Ziqian Liu",
+        "Stephan Alaniz"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2604.04443",
+      "url": "https://arxiv.org/abs/2604.04443",
+      "title": "DeonticBench: A Benchmark for Reasoning over Rules",
+      "summary": "Reasoning with complex, context-specific rules remains challenging for large language models (LLMs). In legal and policy settings, this manifests as deontic reasoning: applying explicit rules to case-specific facts to answer questions directly or indirectly regarding obligations, permissions, and prohibitions. Despite growing interest in reasoning benchmarks, long-context deontic reasoning grounded in complex, real-world rules remains underexplored. To address this gap, we introduce DeonticBench, a benchmark of 1,942 tasks across U.S. federal taxes, airline baggage policies, U.S. immigration administration, and U.S. state housing law. DeonticBench supports both direct deontic reasoning in natural language and an optional solver-based workflow. In the solver-based setting, models translate statutes and case facts into executable Prolog, producing a formal problem representation and an explicit execution trace. We release reference Prolog programs for all instances. Across frontier LLMs and coding models, the best hard-subset performance reaches only 74.4% accuracy on numerical tax reasoning and 72.6 macro-F1 on state housing law. We further study training with supervised fine-tuning and reinforcement learning for symbolic program generation. In our experiments, these methods do not improve on the base model, so better training methods for deontic reasoning are still needed. Overall, DeonticBench provides a benchmark for studying context-grounded rule reasoning in real-world domains under both symbolic and non-symbolic settings.",
+      "authors": [
+        "Guangyao Dou",
+        "Luis Brena",
+        "Akhil Deo",
+        "William Jurayj",
+        "Jingyu Zhang",
+        "Andrew Blair-Stanek",
+        "Nils Holzenberger",
+        "Benjamin Van Durme"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2508.11966",
+      "url": "https://arxiv.org/abs/2508.11966",
+      "title": "Towards Automatic Evaluation and High-Quality Pseudo-Parallel Dataset Construction for Audio Editing: A Human-in-the-Loop Method",
+      "summary": "Audio editing aims to manipulate audio content based on textual descriptions, supporting tasks such as adding, removing, or replacing audio events. Despite recent progress, the lack of high-quality benchmark datasets and comprehensive evaluation metrics remains a major challenge for both assessing audio editing quality and improving the task itself. In this work, we propose a novel approach for audio editing task by incorporating expert knowledge into both the evaluation and dataset construction processes: 1) First, we establish AuditScore, the first comprehensive dataset for subjective evaluation of audio editing, consisting of over 6,300 edited samples generated from 7 representative audio editing frameworks and 23 system configurations. Each sample is annotated by professional raters on three key aspects of audio editing quality: overall Quality, Relevance to editing intent, and Faithfulness to original features. 2) Based on this dataset, we systematically propose AuditEval, a family of automatic MOS-style evaluators tailored for audio editing, covering both SSL-based and LLM-based approaches. It addresses the lack of effective objective metrics and the prohibitive cost of subjective evaluation in this field. 3) We further leverage AuditEval to evaluate and filter a large amount of synthetically mixed editing pairs, mining a high-quality pseudo-parallel subset by selecting the most plausible samples. Comprehensive experiments validate that our expert-informed filtering strategy effectively yields higher-quality data, while also exposing the limitations of traditional objective metrics and the advantages of AuditEval.",
+      "authors": [
+        "Yuhang Jia",
+        "Hui Wang",
+        "Xin Nie",
+        "Yujie Guo",
+        "Junyang Chen",
+        "Lianru Gao",
+        "Yong Qin"
+      ],
+      "categories": [
+        "cs.SD"
+      ],
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
     },
     {
       "arxiv_id": "2612.22815",
@@ -1627,7 +2992,7 @@
       "arxiv_id": "2612.20742",
       "url": "https://arxiv.org/abs/2612.20742",
       "title": "\"Subtask Is All You Need\" (and some more): A Subtask-Conditioned Control DiT for Robot Manipulation on VLABench",
-      "summary": "RageVLA 2.0 succeeds in 60.1% of the 2,460 episodes of the full VLABench test, the highest average among the published systems we compare with and the highest cross-category success among them (56.3%). It does so with a controller that trains only about 0.3 B parameters on its test-time path, where comparable systems report 1.7 to 10.5 B. The idea is to keep planning and control apart and to join them through one small interface, the subtask: a step kind, a named object and a named destination. A frozen 27 B vision-language model reads the scene once per episode and writes the plan without ever writing a coordinate, and perception from three fixed cameras binds each name to a 3-D position. Control DiT then executes one subtask at a time. A perception aligner compresses the wrist and scene images into 68 query tokens, 36 of them supervised by simulator labels. An action aligner that never sees a pixel combines these tokens with the two positions and the step kind to predict the next grasp or release pose, and a flow-matching DiT turns that prediction into the motion. Rules on the robot's state, backed by a learned held-object check, decide when each step is done. The split also makes failures readable: when the plan and its binding are right the controller succeeds in 77% of episodes, and when they are wrong in 4%.",
+      "summary": "Manipulation needs two different capabilities: knowing what objects are and what an instruction asks for, and moving a gripper precisely in a closed loop. Vision-language-action models get both from one large network fine-tuned end to end, and agentic systems keep a frontier language model inside the loop of every task. We separate the two. A frontier vision-language model, prompted with a short library of training examples, does the knowledge work once per episode: from the first image and the instruction it writes a typed plan whose subtasks each name a step kind, an object and a destination, and never a coordinate. Perception assembled from existing models (Depth Anything 3, SAM 3, LLMDet and CoTracker3) binds each name to a 3-D position. A flow-matching controller, Control DiT, does the action work from frozen C-RADIOv4 image features and SigLIP 2 text features, predicting end-effector poses rather than joint angles, which may let one controller learn from the demonstrations of other robots. It executes one subtask at a time and never sees the original instruction, while rules on the robot's state decide when each subtask ends. Nothing outside the controller is trained or fine-tuned: the controller has about 0.3 B trained parameters on its test-time path and was trained on a single GPU, next to about 4.1 B frozen parameters of encoders and perception models used as released. Because the large model is called once, planning costs about 0.015 USD per episode and never stalls the 10 Hz control loop. On all 2,460 VLABench test episodes the system succeeds in 70.3%, a new state of the art, 7.8 points (12.5% relative) above the previous best published result, reached with about 0.3 B trained parameters, and it is highest on three of the five tracks, by the widest margin on cross-category.",
       "authors": [
         "Amrit Lal Singh",
         "Smarak Kanjilal"
@@ -1635,15 +3000,15 @@
       "categories": [
         "cs.RO"
       ],
-      "published": "2026-12-13T00:00:00Z",
-      "updated": "2026-12-15T00:00:00Z",
+      "published": "2026-12-17T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
       "announced_at": "2026-12-15T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-16T02:34:07Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-15T00:00:00Z"
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
     },
     {
       "arxiv_id": "2612.20727",
@@ -2160,6 +3525,29 @@
       "metadata_changed_at": "2026-12-16T00:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-17T02:33:47Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
+      "arxiv_id": "2608.02966",
+      "url": "https://arxiv.org/abs/2608.02966",
+      "title": "Every Wrong Answer Counts: Distractor-Aware Psychometrics for Efficient LLM Benchmarking",
+      "summary": "Most multiple-choice question (MCQ) benchmarks evaluate Large Language Models (LLMs) only by whether they select the correct answers. This binary scoring treats all incorrect responses alike, even though an LLM's preferences among incorrect options may contain systematic and useful information about its behavior and ability. We introduce the LLM Nominal Response Model (LLM-NRM), an option-aware psychometric framework that models the full distribution over answer choices to jointly estimate LLM ability and option-level item characteristics, while separating model-specific response calibration sharpness, positional preference, and difficulty-dependent fallback behavior. Across 189 LLMs and 31,554 items from 14 benchmarks, LLM-NRM predicts held-out LLM-item interactions more accurately than binary Item Response models and conventional nominal-response baselines, and its ability estimates achieve the strongest Spearman correlation of 0.920 with the external human-preference Arena.ai Elo leaderboard. Distractor identity contributes +101% additional Fisher Information per item beyond correctness, and incorrect responses alone recover full-information ability estimates with Spearman 0.943. The learned item parameters also enable efficient benchmarking, where 41 selected items preserve the full-bank ranking with Kendall's correlation 0.85, corresponding to a 770 times reduction. In conclusion, we show that incorrect answers carry distinct and useful measurement information rather than representing equivalent mistakes.",
+      "authors": [
+        "Xiao Fei",
+        "Yang Zhang",
+        "Sarah Almeida Carneiro",
+        "Michalis Vazirgiannis"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-15T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
       "review_status": "pending",
       "review_issue_url": null
     },
@@ -2817,7 +4205,7 @@
       "arxiv_id": "2612.17461",
       "url": "https://arxiv.org/abs/2612.17461",
       "title": "VPEBench: The Image Plane Is an Instruction Surface for Image Editing",
-      "summary": "As instruction-based image editing models increasingly compete on user experience, some now let the user mark directly on the image: a single text instruction can be carried out in many ways, and a mark specifies the intended one. Several benchmarks already evaluate such visual prompts. However, their tasks are organized around editing operations rather than around what a user would ask for. A mark drawn on the source also has to be erased from the edited image, which none of them scores. We introduce VPEBench: 742 human-reviewed cases over 17 tasks, designed around the edits a user would ask for and the marks they would draw, scored on 5 diagnostic axes by a calibrated VLM judge. Across 10 mainstream-use models, the best mean score is 3.16 of 4; of the 5 axes, erasing the mark separates them most, while performing the change is the shared bottleneck. On that diagnosis we build MarkCheck, a repair harness that improves every model, more than tripling the score of the weakest on the cases we test it on.",
+      "summary": "A single text instruction can be carried out in many ways, and a mark drawn directly on the image can specify the intended edit. For marked inputs, the model must use the visual prompt as an instruction without preserving the mark as scene content. Existing benchmarks often cover a narrow range of visual prompts and edits, and their metrics do not always distinguish between different failures. We introduce VPEBench with 742 cases across 17 tasks. Each case pairs source and target images with a text query and visual prompts such as marks or references. A calibrated vision-language model (VLM) judge scores 18 image editing models on 5 diagnostic axes. Seedream 5.0 Pro leads with a mean score of 3.16 out of 4. Mark erasure varies most across models, while performing the change is the shared bottleneck. We propose MarkCheck, a multi-round repair harness that inspects edited images and retries with targeted feedback only when a check fails. On a benchmark subset, one round of MarkCheck improves the overall scores of the original 10 models by 0.15 to 1.43 points.",
       "authors": [
         "Yubin Jing",
         "Ziyang Zhang",
@@ -2831,15 +4219,15 @@
         "cs.HC",
         "cs.CV"
       ],
-      "published": "2026-09-28T00:00:00Z",
-      "updated": "2026-12-14T00:00:00Z",
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-14T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-15T02:40:39Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-14T00:00:00Z"
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.17382",
@@ -4913,17 +6301,20 @@
         "Mithun Thakkar"
       ],
       "categories": [
-        "cs.CY"
+        "cs.CY",
+        "cs.AI",
+        "cs.LG",
+        "stat.ME"
       ],
       "published": "2026-08-18T00:00:00Z",
-      "updated": "2026-12-10T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
       "announced_at": "2026-12-10T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-11T02:40:44Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-10T00:00:00Z"
+      "metadata_changed_at": "2026-12-18T00:00:00Z"
     },
     {
       "arxiv_id": "2612.13725",
@@ -6432,6 +7823,7 @@
         "Kunpeng Ning",
         "Meng Cao",
         "Yuyang Liu",
+        "Pan Zhou",
         "Yonghong Tian",
         "Li Yuan"
       ],
@@ -6439,15 +7831,15 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published": "2026-12-07T00:00:00Z",
-      "updated": "2026-12-08T00:00:00Z",
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
       "announced_at": "2026-12-08T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-09T02:36:37Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-08T00:00:00Z"
+      "metadata_changed_at": "2026-12-17T00:00:00Z"
     },
     {
       "arxiv_id": "2612.10760",
@@ -10437,15 +11829,15 @@
         "cs.CL",
         "cs.LG"
       ],
-      "published": "2026-12-01T00:00:00Z",
-      "updated": "2026-12-03T00:00:00Z",
+      "published": "2026-12-16T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
       "announced_at": "2026-12-03T05:00:00Z",
       "metadata_source": "oai",
       "first_seen_at": "2026-12-04T02:36:57Z",
       "review_status": "pending",
       "review_issue_url": null,
       "submission_date_precision": "day",
-      "metadata_changed_at": "2026-12-03T00:00:00Z",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
       "analysis_status": "queued",
       "analysis_at": "2026-12-04T02:46:00Z",
       "analysis_reason": "초록 선별 후 본문 조사 대기"
@@ -17568,30 +18960,6 @@
       "metadata_source": "oai",
       "analysis_reason": "초록 선별 후 본문 조사 대기",
       "analysis_at": "2026-11-27T02:39:52Z"
-    },
-    {
-      "arxiv_id": "2609.33699",
-      "title": "SpecRead: A Benchmark for Measuring Whether Language Models Understand Hardware Specifications",
-      "summary": "Existing benchmarks for large language models (LLMs) in hardware design evaluate downstream artifacts such as generated RTL, assertions, or testbenches. When a model fails, it may have misread the specification or understood it and failed to write the code. We present SpecRead, a benchmark that isolates specification comprehension from generation ability. SpecRead v2.2 contains 383 questions over 10 open-source OpenTitan IP blocks in four types: exact retrieval, cross-section reasoning, contradiction detection in mutated specifications, and spec-RTL consistency checking, plus 41 distractor controls and 41 consistent-RTL controls. Type-4 items use real RTL mutations retained only when Icarus Verilog simulation shows a behavioral change. A with-spec vs. without-spec ablation suggests the questions require the excerpt rather than training recall alone, though it does not rule out memorization of the unmutated source text helping a model spot mutations. Ministral-3B scores 33.7% overall (129/383). On t3, verdict-plus-location accuracy is 48.0% with a 51.2% distractor false-positive rate. On t4, the violation-vs.-compliant decision is effectively degenerate (MCC -0.06, balanced accuracy 49.5%), flagging all 41 consistent-RTL controls; location accuracy remains measurable at 79.2%. Layered scoring suggests, as a hypothesis, that the fine-grained violation taxonomy is the hard part, though the category labels are not independently validated. A rule-table prompting intervention on a 60-question sample lowers accuracy on every type except t2 (tied). SpecRead is automatically scorable by deterministic checks, with gray-zone cases counted wrong under the conservative main scoring, regenerable for type-3 items via mutation injection, and built exclusively from public sources.",
-      "authors": [
-        "Feilian Huang",
-        "Yujia Liu"
-      ],
-      "published": "2026-11-25T00:00:00Z",
-      "updated": "2026-11-26T00:00:00Z",
-      "categories": [
-        "cs.AI",
-        "cs.SE"
-      ],
-      "url": "https://arxiv.org/abs/2609.33699",
-      "first_seen_at": "2026-10-18T13:16:31Z",
-      "review_status": "reviewed",
-      "review_issue_url": "https://github.com/lablup/llm-benchmark-inventory/issues/41",
-      "analysis_status": "accepted",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-11-26T00:00:00Z",
-      "metadata_source": "oai",
-      "analysis_reason": "SpecRead는 OpenTitan 하드웨어 명세 문서를 영어로 읽고 답하게 하는 재사용 가능한 벤치마크이며, 코드 생성 능력과 분리해 명세 독해만 평가한다. 과제 언어는 영어이므로 en 트랙, 텍스트 입력만 쓰므로 text로 분류한다. 기존 인벤토리에 같은 항목이 없어 새 행으로 제안한다. 논문이 공식 코드·데이터 저장소(GitHub)를 명시하고, 공식 README가 데이터셋(JSONL 파일)에 CC-BY-4.0을, 코드에 Apache-2.0을 부여한다. 공식 README에는 lm-eval이나 lm-evaluation-harness 언급이 없어 lm-eval 지원은 '미표기'로 기록한다. 논문은 Ministral-3B 단일 모델 결과만 보고하므로 권장 모델 목록은 이 모델 하나뿐이다."
     },
     {
       "arxiv_id": "2606.06881",
@@ -62096,37 +63464,6 @@
       "analysis_at": "2026-11-17T03:08:31Z"
     },
     {
-      "arxiv_id": "2609.37053",
-      "title": "MatToolBench: Benchmarking Multimodal Agents in Real-World Materials Science Workflows",
-      "summary": "Multimodal GUI agents have achieved impressive results on general software benchmarks, yet their ability to operate professional scientific software remains largely unexplored. In materials science, sparse domain-specific web data, specialized interfaces, and tacit workflow conventions create blind spots that general-purpose pretraining cannot readily bridge. We present MatToolBench, the first real-environment benchmark for evaluating multimodal GUI agents on professional materials science software, comprising 204 tasks across 10 tools in three modalities: GUI operation, OriginPro scripting, and code-based database queries, all executed inside a Windows 11 VM. Each task is decomposed into fine-grained sub-criteria by domain experts, enabling interpretable partial-credit scoring; the GUI component of our multi-level evaluation pipeline achieves an average F1 of 0.98. For OriginPro figure-generation tasks, we further conduct a human-LLM agreement study to validate the use of a multimodal judge for secondary aesthetic assessment. Our experiments show that strong performance on general benchmarks does not transfer to professional scientific workflows, and that this gap is not a visual-grounding problem alone: failures arise from domain-specific operational knowledge, sparse pretraining coverage of scientific software, weak cross-tool artifact handoff, and critical states exposed only visually. Even the best model reaches only 25% success rate on GUI tasks and 45% on code tasks. MatToolBench therefore serves as a challenging diagnostic benchmark and real-environment testbed for data-scarce, knowledge-intensive scientific workflows.",
-      "authors": [
-        "Mei Wu",
-        "Rui Xie",
-        "Runyu Zhang",
-        "Yuqiang Li",
-        "Tianfan Fu",
-        "Bo Chen",
-        "Kai Yu",
-        "Xin Chen",
-        "Lu Chen"
-      ],
-      "published": "2026-09-29T08:58:51Z",
-      "updated": "2026-09-30T00:00:00Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "url": "https://arxiv.org/abs/2609.37053",
-      "first_seen_at": "2026-10-18T13:16:31Z",
-      "review_status": "pending",
-      "review_issue_url": null,
-      "analysis_status": "needs_evidence",
-      "submission_date_precision": "day",
-      "metadata_changed_at": "2026-09-30T00:00:00Z",
-      "metadata_source": "oai",
-      "analysis_reason": "Claude가 근거 부족으로 반영을 승인하지 않았습니다: 권장 모델 목록이 선택한 실험의 비교 대상 전체를 포함하지 않아 반려합니다. 논문 Table 2의 GUI 평균 SR 비교에는 7개 모델이 있습니다. 제안 목록에는 Claude-sonnet-4.6(25.0), Doubao-seed-1-8(24.0), GPT-5.4(21.0) 세 개만 있습니다. Kimi-k2.5(20.0), Qwen3-VL-235B(8.0), Qwen3-VL-32B(7.0), Qwen3-VL-8B(8.0)는 같은 표에 점수가 있는데도 빠져 있습니다. 본문에 점수가 함께 인용된 모델만 실었다고 했지만, 표에서 확인되는 값을 제외할 이유가 되지 않습니다. 상위 3개가 실제로 그 세 모델인지는 일곱 모델을 모두 놓고 비교해야 정당화됩니다. 나머지 항목은 근거가 확인됩니다. 과제 수와 분할은 204개(GUI 100, Origin 16, 코드 80, 혼합 8)로 Table 1과 일치하고, 10개 도구, Windows 11 VM, 50단계 예산, 영어 지시문도 맞습니다. 스크린샷 입력에 따른 vision 분류도 타당합니다. 라이선스 MIT는 공식 README와 LICENSE 파일이 뒷받침하며, 상업적 이용·수정·재배포 표기도 MIT와 일관됩니다. 저장소 MIT가 MP, OQMD, OPTIMADE, Pymatgen, 상용 소프트웨어, 실험 데이터 같은 구성 요소의 고유 약관을 대신하지 않는다는 유의사항도 들어 있습니다. lm-eval '미표기'는 공식 카드에 해당 언급이 없어 수용 가능합니다. 권장 목록에 일곱 모델의 GUI 평균 SR을 모두 채우면 재검토할 수 있습니다.",
-      "analysis_at": "2026-11-03T03:24:08Z"
-    },
-    {
       "arxiv_id": "2609.36817",
       "title": "pikit: A Composable Toolkit for Indirect Prompt Injection Research and Evaluation",
       "summary": "Indirect prompt injection embeds malicious instructions within external content retrieved by LLM-based agents, altering target behavior without user authorization. We introduce pikit, a research toolkit designed to systematically evaluate these threats across three core dimensions: attacks (13 methods), channels (16 carriers across text and file modes), and defenses (9 prevention strategies and 3 offline detection baselines). Built on a decorator-based registry, pikit enables seamless extension of custom components without modifying core code, while a unified craft() API composes arbitrary attacks and channels in a single call. We evaluated the toolkit on the pi coding agent powered by an anonymized LLM in a production-like environment. Benchmarking 9 prevention strategies against high-risk attacks yields a 71.8\\% relative reduction in attack success rate, with few\\_shot\\_warning and instruction\\_hierarchy providing the strongest protection. Offline detection baselines achieve perfect precision but low recall, demonstrating that heuristic detectors complement rather than replace prompt-level defenses. To ensure reproducibility, each run automatically logs full prompts, agent event traces, session transcripts, and verdict records. Our code is available at https://github.com/Tencent/AI-Infra-Guard/tree/main/Research/pikit.",
@@ -71013,6 +72350,29 @@
       "analysis_at": "2026-10-23T03:51:07Z"
     },
     {
+      "arxiv_id": "2609.12191",
+      "url": "https://arxiv.org/abs/2609.12191",
+      "title": "GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents",
+      "summary": "Comparing and selecting task-oriented LLM agents increasingly relies on a low-cost offline evaluation gate: persona-driven LLM user-simulators converse with each candidate, an LLM-as-a-judge scores the transcripts, and the higher-scoring agent is promoted. We introduce GAUGE, a reusable offline protocol that measures whether this gate's ranking matches a grounded verifiable reward across 25 agents from six providers on the $τ^2$-bench and SimulatorArena benchmarks, separating two kinds of evaluation validity that release practices conflate: ranking validity and construct validity. First, a satisfaction-success gap: satisfaction carries essentially no information about task success, as conversations rated satisfied by our blind panel are decorrelated from actual success, with 57.5% of them failing the customer's task, a pattern consistent across five rater populations, both benchmarks, and every subjective dimension we rated. Second, while the gate's ranking is robust across the broad capability span, it loses resolution among the near-equal strong agents: this decision-disagreement rate jumps from $<$1% on wide-reward pairs to 31% on close pairs. The gate is thus human-validated yet mis-anchored. As a remedy, we propose a calibrate-then-trust cadence in which a judge-free completion bit is a zero-cost tripwire for truncation regressions.",
+      "authors": [
+        "Umesh Bodhwani",
+        "Thanh Tran",
+        "Kai Wei"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-09-10T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
       "arxiv_id": "2610.00092",
       "url": "https://arxiv.org/abs/2610.00092",
       "title": "BudgetSchemaBench: A Budget-Swept Diagnostic for Schema Context in Text-to-SQL",
@@ -73020,6 +74380,29 @@
       "analysis_retry_after": "2026-12-12"
     },
     {
+      "arxiv_id": "2602.13662",
+      "url": "https://arxiv.org/abs/2602.13662",
+      "title": "LeafNet: A Large-Scale Dataset and Comprehensive Benchmark for Foundational Vision-Language Understanding of Plant Diseases",
+      "summary": "Foundation models and vision-language pre-training have significantly advanced Vision-Language Models (VLMs), enabling multimodal processing of visual and linguistic data. However, their application in domain-specific agricultural tasks, such as plant pathology, remains limited due to the lack of large-scale, comprehensive multimodal image--text datasets and benchmarks. To address this gap, we introduce LeafNet, a comprehensive multimodal dataset, and LeafBench, a visual question-answering benchmark developed to systematically evaluate the capabilities of VLMs in understanding plant diseases. The dataset comprises 186,000 leaf digital images spanning 97 disease classes, paired with metadata, generating 13,950 question-answer pairs spanning six critical agricultural tasks. The questions assess various aspects of plant pathology understanding, including visual symptom recognition, taxonomic relationships, and diagnostic reasoning. Benchmarking 12 state-of-the-art VLMs on our LeafBench dataset, we reveal substantial disparity in their disease understanding capabilities. Our study shows performance varies markedly across tasks: binary healthy--diseased classification exceeds 90% accuracy, while fine-grained pathogen and species identification remains below 65%. Direct comparison between vision-only models and VLMs demonstrates the critical advantage of multimodal architectures: fine-tuned VLMs outperform traditional vision models, confirming that integrating linguistic representations significantly enhances diagnostic precision. These findings highlight critical gaps in current VLMs for plant pathology applications and underscore the need for LeafBench as a rigorous framework for methodological advancement and progress evaluation toward reliable AI-assisted plant disease diagnosis. Code is available at https://github.com/EnalisUs/LeafBench.",
+      "authors": [
+        "Khang Nguyen Quoc",
+        "Phuong D. Dao",
+        "Luyl-Da Quach"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-02-20T00:00:00Z",
+      "updated": "2026-12-17T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-17T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
       "arxiv_id": "2506.00765",
       "url": "https://arxiv.org/abs/2506.00765",
       "title": "HouseTS: A Large-Scale, Multimodal Spatiotemporal U.S. Housing Dataset and Benchmark",
@@ -73369,6 +74752,33 @@
       "analysis_reason": "Claude 초록 선별에서 제외"
     },
     {
+      "arxiv_id": "2506.11119",
+      "url": "https://arxiv.org/abs/2506.11119",
+      "title": "Benchmarking Foundation Speech and Language Models for Alzheimer's Disease and Related Dementia Detection from Spontaneous Speech",
+      "summary": "Background: Alzheimer's disease and related dementias (ADRD) are progressive neurodegenerative conditions where early detection is vital for timely intervention and care. Spontaneous speech contains rich acoustic and linguistic markers that may serve as non-invasive biomarkers for cognitive decline. Foundation models, pre-trained on large-scale audio or text data, produce high-dimensional embeddings encoding contextual and acoustic features. Methods: We used the PREPARE Challenge dataset, which includes audio recordings from over 1,600 participants with three cognitive statuses: healthy control (HC), mild cognitive impairment (MCI), and Alzheimer's Disease (AD). We excluded non-English, non-spontaneous, or poor-quality recordings. The final dataset included 703 (59.13%) HC, 81 (6.81%) MCI, and 405 (34.06%) AD cases. We benchmarked a range of open-source foundation speech and language models to classify cognitive status into the three categories. Results: The Whisper-medium model achieved the highest performance among speech models (accuracy = 0.731, AUC = 0.802). Among language models, BERT with pause annotation performed best (accuracy = 0.662, AUC = 0.744). ADRD detection using state-of-the-art automatic speech recognition (ASR) model-generated audio embeddings outperformed others. Including non-semantic features like pause patterns consistently improved text-based classification. Conclusion: This study introduces a benchmarking framework using foundation models and a clinically relevant dataset. Acoustic-based approaches -- particularly ASR-derived embeddings -- demonstrate strong potential for scalable, non-invasive, and cost-effective early detection of ADRD.",
+      "authors": [
+        "Jingyu Li",
+        "Lingchao Mao",
+        "Hairong Wang",
+        "Zhendong Wang",
+        "Xi Mao",
+        "Xuelei Sherry Ni"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.SD",
+        "eess.AS"
+      ],
+      "published": "2025-06-09T00:00:00Z",
+      "updated": "2026-12-18T00:00:00Z",
+      "submission_date_precision": "day",
+      "metadata_changed_at": "2026-12-18T00:00:00Z",
+      "metadata_source": "oai",
+      "first_seen_at": "2026-12-19T02:34:10Z",
+      "review_status": "pending",
+      "review_issue_url": null
+    },
+    {
       "arxiv_id": "2506.04516",
       "url": "https://arxiv.org/abs/2506.04516",
       "title": "DRE: An Effective Dual-Refined Method for Integrating Small and Large Language Models in Open-Domain Dialogue Evaluation",
@@ -73524,66 +74934,61 @@
   "discovery": {
     "rss": {
       "cs": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 1462,
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 1601,
         "possibly_truncated": false
       },
       "econ": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 39,
-        "possibly_truncated": false
-      },
-      "eess": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 144,
-        "possibly_truncated": false
-      },
-      "math": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 967,
-        "possibly_truncated": false
-      },
-      "physics": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 238,
-        "possibly_truncated": false
-      },
-      "q-bio": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
         "items": 41,
         "possibly_truncated": false
       },
-      "q-fin": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
+      "eess": {
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 122,
+        "possibly_truncated": false
+      },
+      "math": {
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 991,
+        "possibly_truncated": false
+      },
+      "physics": {
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 227,
+        "possibly_truncated": false
+      },
+      "q-bio": {
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
         "items": 29,
         "possibly_truncated": false
       },
+      "q-fin": {
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 23,
+        "possibly_truncated": false
+      },
       "stat": {
-        "pub_date": "2026-12-17T05:00:00Z",
-        "checked_at": "2026-12-18T02:34:05Z",
-        "items": 168,
+        "pub_date": "2026-12-18T05:00:00Z",
+        "checked_at": "2026-12-19T02:34:10Z",
+        "items": 139,
         "possibly_truncated": false
       }
     },
     "oai": {
-      "next_day": "2026-12-17",
-      "completed_through": "2026-12-16",
-      "last_response_at": "2026-12-17T00:00:42Z"
+      "next_day": "2026-12-19",
+      "completed_through": "2026-12-18",
+      "last_response_at": "2026-12-19T01:00:45Z"
     },
-    "errors": {
-      "oai": {
-        "at": "2026-12-18T02:34:05Z",
-        "code": "TimeoutError"
-      }
-    },
-    "recovery_pending": true,
-    "last_attempt_at": "2026-12-18T02:34:05Z"
+    "errors": {},
+    "recovery_pending": false,
+    "last_attempt_at": "2026-12-19T02:34:10Z"
   }
 }
