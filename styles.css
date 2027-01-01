@@ -166,6 +166,64 @@ a:focus-visible, button:focus-visible {
 .track-switcher--tiered .switch-group:last-child a { padding-block: 7px; border: 0; background: transparent; }
 .track-switcher--tiered .switch-group:last-child a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .controls { display: grid; grid-template-columns: 1fr 220px 190px; gap: 12px; margin-top: 46px; }
+.controls--inventory { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.controls--inventory .search { grid-column: 1 / -1; }
+.keyword-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.keyword-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--site-line, var(--line));
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.keyword-chip span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.keyword-chip:hover { border-color: var(--ink); background: #f5f5f7; }
+.keyword-chip.is-active { border-color: var(--ink); color: #fff; background: var(--ink); }
+.keyword-chip.is-active span { color: rgba(255, 255, 255, .75); }
+.scope-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+.scope-hint-action, .empty-expand {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--site-blue, #0066cc);
+  font-size: 13px;
+  font-weight: 500;
+}
+.scope-hint-action:hover, .empty-expand:hover { background: var(--site-blue-hover, #0055aa); }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; }
+.empty-state .empty-reset { color: var(--muted); text-decoration: underline; }
+.roadmap-keywords { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.roadmap-keywords a {
+  padding: 6px 12px;
+  border: 1px solid #e2e2e7;
+  border-radius: 999px;
+  color: var(--site-muted, #6e6e73);
+  background: #fff;
+  font-size: 12px;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.roadmap-keywords a:hover { border-color: var(--site-blue, #0066cc); color: var(--site-blue, #0066cc); background: #f5f9ff; }
 .controls label { display: flex; align-items: center; height: 54px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .controls label:focus-within { border-color: #0a84ff; box-shadow: 0 0 0 3px rgba(10, 132, 255, .24); }
 .controls .search { gap: 10px; padding-left: 18px; }
@@ -260,7 +318,7 @@ footer a { color: var(--cyan); }
   .track-grid { grid-template-columns: 1fr; }
   .track-card { min-height: 300px; }
   .track-card > div { margin-top: 45px; }
-  .controls { grid-template-columns: 1fr 1fr; }
+  .controls, .controls--inventory { grid-template-columns: 1fr 1fr; }
   .search { grid-column: 1 / -1; }
   .list-head, .list-row { grid-template-columns: minmax(210px, 1.5fr) minmax(105px, .75fr) minmax(130px, 1fr); }
   .list-head span:last-child, .lmeval { display: none; }
@@ -301,7 +359,7 @@ footer a { color: var(--cyan); }
   .track-switcher a { flex: 1; text-align: center; }
   .track-switcher--tiered { align-items: stretch; }
   .track-switcher--tiered .switch-group { width: 100%; }
-  .controls { grid-template-columns: 1fr; }
+  .controls, .controls--inventory { grid-template-columns: 1fr; }
   .search { grid-column: auto; }
   .results-meta { align-items: flex-start; gap: 18px; }
   .data-links { align-items: flex-end; flex-direction: column; gap: 8px; }
@@ -367,7 +425,7 @@ footer a { color: var(--cyan); }
 .roadmap-intro { padding-top: 76px; text-align: center; }
 .roadmap-heading > p { margin: 0 0 20px; color: var(--site-muted); font-size: 14px; font-weight: 500; }
 .roadmap-heading h1 { margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 650; line-height: 1.2; letter-spacing: -.05em; word-break: keep-all; }
-.roadmap-tools { width: min(100%, 440px); margin: 32px auto 0; }
+.roadmap-tools { width: min(100%, 520px); margin: 32px auto 0; }
 .roadmap-search { display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 20px; border: 1px solid transparent; border-radius: 12px; background: var(--site-paper); }
 .roadmap-search > span { color: var(--site-muted); font-size: 25px; }
 .roadmap-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--site-ink); background: transparent; font-size: 15px; }

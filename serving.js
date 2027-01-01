@@ -1,6 +1,8 @@
+const servingParams = new URLSearchParams(window.location.search);
+
 const servingState = {
   rows: [],
-  query: "",
+  query: (servingParams.get("q") ?? "").trim(),
   category: "",
   airgap: "",
 };
@@ -143,10 +145,10 @@ function renderServingRow(row) {
 }
 
 function filteredServingRows() {
-  const query = servingState.query.toLocaleLowerCase("ko");
+  const tokens = servingState.query.toLocaleLowerCase("ko").split(/[\s,]+/).filter(Boolean);
   return servingState.rows.filter((row) => {
     const searchable = Object.values(row).join(" ").toLocaleLowerCase("ko");
-    return (!query || searchable.includes(query))
+    return (!tokens.length || tokens.every((token) => searchable.includes(token)))
       && (!servingState.category || row["분류"] === servingState.category)
       && (!servingState.airgap || row["에어갭"] === servingState.airgap);
   });
@@ -192,6 +194,7 @@ async function loadServingInventory() {
     servingState.rows = parseServingCSV(await response.text());
   }
 
+  servingElements.search.value = servingState.query;
   document.querySelector("#stat-serving-total").textContent = servingState.rows.length;
   document.querySelector("#stat-serving-active").textContent = servingState.rows.filter((row) => row["운영 상태"] === "활성").length;
   document.querySelector("#stat-serving-airgap").textContent = servingState.rows.filter((row) => row["에어갭"] === "가능").length;
