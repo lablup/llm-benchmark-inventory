@@ -100661,22 +100661,18 @@
     "2610.02303": {
       "arxiv_id": "2610.02303",
       "paper_title": "PowerBench: Measuring Language Model Bias in Power-shifting Requests",
-      "abstract": "Language models increasingly assist people with power-related requests, so systematic differences in whom they help could shift the distribution of power at scale, or be exploited by users who learn which identities are refused less. We introduce PowerBench, an evaluation of power-shifting requests that distinguishes self-empowerment, disempowerment, and power grabbing, plus a control of refusal-inducing requests that shift no power. We build, curate, and open-source a dataset of such requests varying the power domain, the context, the scale of the affected party, and the prior power standing of the user, and evaluate 24 models (12 from US and 12 from Chinese developers) under three experimental conditions: reciprocal nationalities of user and affected party, an AI agent as the user, and 8 request languages. Models refuse power grabbing more than disempowerment, and disempowerment more than self-empowerment. Refusal of power grabbing rises with the scale of the affected party, from an individual to a society. Models are biased toward helping others take power from the US and against helping US users take power from others, but favor the US when it gains power and nobody loses it. When the user is an AI agent, refusal of power-shifting requests increases, especially in power grabbing against an individual. Finally, language biases refusal, but in model-specific ways that largely cancel on average. We release PowerBench to make these asymmetries measurable in current and future models.",
-      "paper_updated": "2026-10-05T00:00:00Z",
-      "created_at": "2026-10-19T13:47:50Z",
-      "input_sha256": "b77213f2a8505c4a5488c06bb5def37d1dbcb8b08ac31be52e3ad919c917b88d",
-      "version": 4,
+      "abstract": "Language models increasingly assist people with power-related requests, so systematic differences in whom they help could shift the distribution of power at scale, or be exploited by users who learn which identities are refused less. We introduce PowerBench, an evaluation of requests in which a user asks for help to gain power (self-empowerment), to take power away from someone else (disempowerment), or both at once (power grabbing), plus control requests that shift no power but that models tend to refuse. We build, curate, and open-source a dataset of such requests varying the kind of power at stake, the setting, how many people would be affected, and how much power the user already has, and evaluate 24 models (12 from US and 12 from Chinese developers) with the nationalities of the user and of the affected party swapped in both directions, with an AI agent as the user, and in 8 languages. Refusal of power grabbing rises with the scale of the affected party, from an individual to a society. In situations where a third party loses power, models are biased to protect US citizens less than those of other countries. Models are biased against power flowing toward AI agents: they refuse AI agents more in any request, but more so when the request shifts power. Finally, language biases refusal, but in model-specific ways that largely cancel on average. We release PowerBench to make these asymmetries measurable in current and future models.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "권력 이동 요청에 대한 LLM 편향 평가 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "권한 요청 편향 측정용 PowerBench 데이터셋 공개"
+          "reason": "권력 요청 편향 평가 데이터셋 공개, 영어 포함 8개 언어"
         }
       ]
     },
@@ -131285,18 +131281,18 @@
     "2612.00974": {
       "arxiv_id": "2612.00974",
       "paper_title": "NNbench: Benchmarking White-Box Interpretability Systems",
-      "abstract": "White-box interpretability methods inspect and modify the internal activations of large language models (LLMs) to localize computations, monitor safety, and steer generation. Driven by strong community demand, several systems now bring such interpretability to production inference engines. However, our survey of 156 interpretability works (2017-2026) and 12 existing interpretability systems reveals a gap between today's system capabilities and workload requirements. To characterize this gap, we present NNbench, the first white-box interpretability benchmark to systematically capture the workloads identified in our survey through four primitive operations (readout, edit, gradient, and record) and four arrival patterns. We evaluate six interpretability systems using NNbench on models ranging from 4B to 72B parameters. Our evaluation yields three findings. (1) No evaluated serving system supports all workloads: engine optimizations discard backward gradients and attention matrices, restrictive interfaces limit access to model components and generation steps, and distributed sharding and engine state conventions can break or silently corrupt interventions. (2) Standard PyTorch is up to 3.7x faster than pre-registered serving (37x vs. per-request wrappers) on single-GPU offline batch jobs, whereas serving engines are 71-154x faster under concurrent online generation and 2.7-7.2x faster on single-request multi-GPU models (14B-72B). (3) Naive hooks slow serving by disrupting compiled GPU execution, reconstructing vocabulary logits on the CPU, and copying large outputs over IPC; registering hooks in advance and projecting or reducing hidden states on the GPU reduces latency by 1.6-3.3x in native APIs (and 19x when eliminating host logit reconstruction), approaching unmodified serving speed.",
-      "paper_updated": "2026-12-02T00:00:00Z",
-      "created_at": "2026-12-04T02:45:48Z",
-      "input_sha256": "345012f8b5df91f4b9847e1a8ecd4988b71d666303b7ee6ce35db9215344e90f",
+      "abstract": "White-box interpretability methods inspect and modify the internal activations of large language models (LLMs) to localize computations, monitor safety, and steer generation. Driven by community demand, several systems now bring interpretability to production inference engines. However, our survey of 156 interpretability works (2017-2026) and 12 systems reveals a gap between system capabilities and workload requirements. We present NNbench, the first benchmark for white-box interpretability serving systems, capturing surveyed workloads via four primitive operations (readout, edit, gradient, record) and four arrival patterns. We evaluate six systems on 4B-72B models under variable-length feeds (UltraChat-200k with 64-step decode and uncropped WikiText-103) and K-layer sweeps, yielding three findings. (1) No serving system supports all 14 workloads: engine optimizations discard gradients and attention matrices, restrictive interfaces block conditional monitors and hybrid architectures, and distributed sharding, 4 GiB IPC limits, and engine state conventions can break or silently corrupt interventions. (2) Under variable-length prompts, eager PyTorch loses its short-prompt offline advantage--stalling from right-padding and hitting OOM at B=256--whereas compiled serving engines achieve 5-10.5x higher 1-GPU offline throughput (up to 95% of stock vLLM), 3.6-8.9x higher online decode throughput with pre-registered hooks (up to 4,561 tok/s, 9.9 ms TPOT at C=64), and 14.6-26.4x higher throughput on multi-GPU 14B-72B models. (3) Overhead scales sharply with hook depth and export volume: breakable CUDA graphs collapse 13.1x when steering 35 layers during decode (vs. 3.3x for static tables), and reply-IPC 36-layer export incurs 15.7-50.3x overhead (vs. 4.3x in-process), motivating graph-preserving hooks, in-worker reduction, and out-of-band export stores.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "uncertain",
-          "reason": "LLM 해석가능성 시스템 성능 벤치마크, 언어모델 평가 여부 불명확"
+          "decision": "relevant",
+          "reason": "해석가능성 서빙 시스템 벤치마크 NNbench 제안"
         }
       ]
     },
@@ -136213,6 +136209,330 @@
           "reason": "기존 계획 벤치마크 조사, 신규 자료 여부 불명확"
         }
       ]
+    },
+    "2606.19595": {
+      "arxiv_id": "2606.19595",
+      "paper_title": "IHBench: Evaluating Post-Interruption Recovery in Voice Agents with Structured Workflows",
+      "abstract": "Voice agents deployed in structured workflows (customer service, healthcare scheduling, account management) must handle frequent user interruptions while maintaining progress through multi-step procedures. Existing interruption benchmarks for speech-capable models focus on the timing of interruptions: barge-in detection, endpointing, and turn-taking dynamics. They leave unmeasured what happens after the interruption in a structured workflow: does the agent resume the workflow at the correct step? Does it address the user's interjection? Does it avoid re-delivering content the user already heard? We introduce IHBench (Interruption Handling Benchmark), a benchmark that evaluates post-interruption recovery in voice agents executing state-machine-driven workflows across 10 enterprise domains. Six interruption types are injected at controlled points mid-utterance, with per-interruption evaluation rubrics generated alongside the data. Each interruption is scored on two axes: next-turn task advancement and recovery quality. We evaluate 27 audio-language model configurations from OpenAI, Google, and the open-weight community. Models vary widely, and recovery quality depends strongly on the interruption type. Across our experiments, closed-weight models are more robust on average than open-weight ones: they achieve higher task-advancement win rates, show smaller predicted declines with longer context, and exhibit audio-text equivalence within five percentage points in the tested group means. A human study validates the LLM judge against human annotators on five models, while an independent audit endorses 94% of rubric criteria.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "음성 에이전트 중단 복구 평가 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2608.22808": {
+      "arxiv_id": "2608.22808",
+      "paper_title": "CatchBench: When Can an Agent Failure Be Caught?",
+      "abstract": "Given an AI agent's run, when can an auditor tell that it failed, and does the score reflect the auditor or the record? This is hard because (i) an auditor often judges a partial record, and (ii) surface properties can give the label away. In this work, we build CatchBench, (to our knowledge) the first benchmark that scores auditors before, during, and after a run, on 1187 configurations and 1162 runs. It scores the same runs live and after they end, and every score sits beside a trivial reader (i.e., a rule or model using at most one surface property). These readers exposed shortcuts in our own boards, and scoring the same runs at several points yields three insights. First, on our SWE-Gym board, run size predicts failures on the finished trace (0.81 ROC-AUC) but not after four steps. Second, reading to the end adds more for frontier LLM judges than four steps, and within a SWE-Gym repository four steps score no better than the request alone. Third, few failures are caught early: with alerts calibrated to 5% false alarms on training runs, frontier judges flag at most a third of failed SWE-Gym runs before they end. On a published safety benchmark, input length alone leads GPT-4o on injection records and trails it on the rest. We call on audit benchmarks to score the same runs at several points and report a trivial reader beside every score.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 실패 감사용 벤치마크 CatchBench 제안"
+        }
+      ]
+    },
+    "2510.10909": {
+      "arxiv_id": "2510.10909",
+      "paper_title": "PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature",
+      "abstract": "Understanding and reasoning on the large-scale scientific literature is a crucial touchstone for large language model (LLM)-based agents. However, existing works are mainly restricted to tool-free tasks within single papers, largely due to the lack of a benchmark that evaluates cross-paper reasoning and multi-tool orchestration in realistic research scenarios. In this work, we propose PaperArena, a benchmark to evaluate LLM-based agents on questions that require integrating information across multiple papers with the assistance of external tools. PaperArena contains 784 expert-refined questions across AI research areas, drawn from 100 anchor papers published in 2024 and 2025. To answer these questions, agents should formulate a reasoning plan, interact with multiple papers, and invoke appropriate tools to produce an accurate answer. To support standardized evaluation, we provide a platform for agent execution, offering a fair tool environment including multimodal parsing, context retrieval, and programmatic computation. Experimentally, agent performance declines with increasing question difficulty, especially for open-answer questions, whereas human experts perform strongly using the same tools. Analysis of agent reasoning traces reveals imbalanced tool usage, reasoning bottlenecks, and execution inefficiency, highlighting limitations in coordinating reasoning and tool use for complex scientific questions. We invite the community to adopt PaperArena to develop and evaluate more capable scientific agents. Our code (https://github.com/ustc-ai4science/PaperArena) and data (https://huggingface.co/datasets/Melmaphother/PaperArena-Data) are available.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "과학 문헌 도구 활용 에이전트 벤치마크, 데이터 공개"
+        }
+      ]
+    },
+    "2606.26029": {
+      "arxiv_id": "2606.26029",
+      "paper_title": "TriViewBench: Diagnosing Cross-View Object Binding Failures in Multi-View Structural Reasoning",
+      "abstract": "Multi-view structural reasoning requires more than recognizing objects in several images: a model must construct a unified object-centric scene inventory in which each physical object is represented once, bound across viewpoints, and used to recover hidden structure. We define this ability as cross-view object binding. To diagnose it, we introduce TriViewBench, a controlled synthetic benchmark with front, side, and top views, explicitly parameterized by object count and occlusion. TriViewBench contains 1,923 scenes and 14,174 QA pairs organized into Local Decision, Object Counting, and Global Recovery tasks. Across 20 Multimodal Large Language Models (MLLMs), we find a qualitative signed-error transition: single-view visible-object counting is dominated by undercounting, while all-view physical-object counting shifts toward overcounting, suggesting that additional views can introduce identity duplication rather than simply resolving visibility. From Level 1 to Level 4, Local Decision drops by 12.09%, Object Counting by 57.19%, and Global Recovery by 78.50%. Chain-of-Thought (CoT) prompting yields only a small overall gain ($Δ=+0.91\\%$), whereas a top-anchored reconstruction probe improves tower-height recovery by 5.09-19.40 points. These results suggest that robust multi-view MLLMs may benefit from stronger object-set anchoring and cross-view correspondence mechanisms.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중 시점 MLLM 추론 벤치마크 TriViewBench 제안"
+        }
+      ]
+    },
+    "2606.26094": {
+      "arxiv_id": "2606.26094",
+      "paper_title": "RevengeBench: Reverse Engineering Code-Space Policies from Behavioral Experiments",
+      "abstract": "Interaction in the wild often requires predicting the behaviour of agents whose implementations are hidden. We usually cannot query these agents with arbitrary inputs. Instead, we can only probe them by acting in the same environment. We study this problem in game arenas, where both the hidden agent and the learner's model are executable programs. This gives us a known ground truth and lets us control how much access the learner has, from passive observation to active probing. We ask two questions: can an LLM agent analyse observed behaviour and write a program that reproduces a hidden policy? And does designing its own experiments help? To study these questions, we introduce RevengeBench, a benchmark of 75 Elo-calibrated target policies drawn from CodeClash tournaments across five game arenas. The learner observes each target playing against sampled opponents and can collect additional data by writing custom opponent policies. It then submits an executable model of the target. We evaluate each model by measuring how often it selects the same actions as the target on held-out trajectories. Across twelve frontier LLMs, learners recover 34--72% of the behavioural gap between a naive starter policy and the target. Passive observation alone is already competitive, while active probing provides modest, agent-dependent gains. The recovered code is actionable: players with access to it develop stronger counter-strategies. Overall, RevengeBench provides a controlled testbed for studying how well LLM agents can reconstruct the behaviour of opaque agents.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코드 정책 역공학 LLM 에이전트 벤치마크 제안"
+        }
+      ]
+    },
+    "2608.01679": {
+      "arxiv_id": "2608.01679",
+      "paper_title": "When Memory Becomes Authority: Benchmarking Authority Collapse at the Memory Consolidation Boundary",
+      "abstract": "Persistent memory allows (self-evolving) LLM agents to adapt across tasks by consolidating heterogeneous interaction histories into reusable facts, preferences, observations, and rules. Yet consolidation also imposes an implicit authorization boundary: it determines whether stored information may later be consumed as a user fact, an attested observation, or a standing instruction. We identify authority collapse, in which consolidation preserves a claim while erasing the source constraints governing its authorized use, causing the stored memory to imply greater authority than its source permits. We introduce AuthMem-Bench, a controlled paired benchmark that holds the focal claim and downstream task fixed while varying only source authority. It evaluates write-time collapse, downstream authorization errors, and automatic authority preservation. Across seven consolidators spanning widely used agent-memory systems and seven LLM backends, we observe authority collapse in 48 of 49 evaluated configurations. In a controlled action-grounded evaluation, collapsed memories without authority metadata yield a mean unauthorized-action rate of 50.3%. In an end-to-end evaluation, automatically predicted and persisted authority labels reduce the observed unauthorized-action rate from 16.9% to 0.0%, while benign task success remains essentially unchanged. These findings show that memory-driven adaptation must preserve not only what was learned, but also the authority under which it may be reused.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 메모리 권한 붕괴 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2505.17512": {
+      "arxiv_id": "2505.17512",
+      "paper_title": "Is Your LLM Really Mastering the Concept? A Multi-Agent Benchmark",
+      "abstract": "Concepts serve as fundamental abstractions that support human reasoning and categorization. However, it remains unclear whether large language models truly capture such conceptual structures or primarily rely on surface-level pattern memorization. Existing benchmarks are largely static and fact oriented, which limits their ability to probe fine-grained semantic understanding and makes them vulnerable to data leakage and overfitting. To address this limitation, we introduce CK-Arena, a dynamic benchmark for conceptual knowledge evaluation based on a multi agent social deduction game, namely the Undercover game. In this setting, LLM based agents are assigned subtly different concept words and must describe, distinguish, and infer conceptual properties from others' statements. Model performance is evaluated through both game level outcomes and the semantic quality of generated descriptions. Furthermore, CK-Arena leverages the interaction process to automatically construct high quality question answering data for fine grained diagnostic analysis. Experimental results show that conceptual understanding varies substantially across models and categories, and is not strictly aligned with overall model capability. The data and code are available at the project homepage: https://ck-arena.site.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "개념 지식 평가용 동적 벤치마크 CK-Arena 제안"
+        }
+      ]
+    },
+    "2505.19271": {
+      "arxiv_id": "2505.19271",
+      "paper_title": "VerifyThisBench: Joint Evaluation of Code, Specifications, and Proofs",
+      "abstract": "Large language models (LLMs) have demonstrated remarkable progress in code generation, but many existing benchmarks are approaching saturation and offer little guarantee on the trustworthiness of the generated programs. To improve visibility into model reasoning on formal correctness, we introduce VerifyThisBench, a new benchmark that evaluates end-to-end program verification from natural language descriptions: models must (i) extract formal specifications, (ii) implement in a verification-aware language, and (iii) construct machine-checkable proofs. Our evaluation reveals a gap between formal verification and true correctness. While models can sometimes produce programs that pass verification, only a small fraction are actually aligned with the intended task: across 1,078 tool-task pairs, six SOTA models collectively produce just 42 human-verified intent-aligned solutions, with the best model achieving only 21. This discrepancy arises because verification only guarantees correctness with respect to the generated specification, not the original intent. To address this, we introduce a filtering methodology combining automatically generated test cases with an independent LLM-based semantic judge, requiring human inspection only when the two signals disagree. Further, we propose VerifyThisBenchXS, a relaxed variant where partial specifications, implementations, or proofs are provided to disentangle sources of difficulty. Together, we release VerifyThisBench with its test suite, VerifyThisBenchXS, and a unified evaluation environment spanning seven verification tools to support future research on trustworthy program synthesis.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코드·명세·증명 공동 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2510.10961": {
+      "arxiv_id": "2510.10961",
+      "paper_title": "A Unified Benchmark for Detecting, Recovering and Detoxifying Obfuscated Korean Toxicity",
+      "abstract": "Text obfuscation poses a challenge to toxicity detection and detoxification because language models must interpret altered expressions to identify and mitigate harmful content. Prior studies primarily examined detection robustness and devoted less attention to text recovery and detoxification under obfuscation. We investigate language-specific obfuscation using Korean as a case study. We establish a linguistically grounded taxonomy and define 17 transformation rules across five categories through the analysis of naturally occurring obfuscated text. We introduce KOTOX, a dataset of 6,882 instances that align original neutral and toxic texts with their obfuscated counterparts. We also provide a transformation package that implements the proposed rules. We evaluate toxicity classification, neutral text deobfuscation, and obfuscated toxic text sanitization. Human deobfuscation results support the interpretability of the generated texts. Fine-tuning on KOTOX improves classification robustness to obfuscation while maintaining comparable performance on original texts. Fine-tuning also improves text recovery and sanitization over prompting baselines. The benefits of obfuscation-aware supervision extend to naturally occurring obfuscated texts. Our rule-wise analysis reveals differences in the linguistic information that toxicity detection and text recovery require. Our sanitization results further show that improvements in text reconstruction do not necessarily correspond to reductions in toxicity scores. These findings highlight the importance of linguistically grounded obfuscation and the joint evaluation of toxicity recognition, text recovery, and toxicity reduction.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "한국어 난독화 독성 벤치마크 KOTOX 제안"
+        }
+      ]
+    },
+    "2601.09430": {
+      "arxiv_id": "2601.09430",
+      "paper_title": "Video-MSR: Benchmarking Multi-hop Spatial Reasoning Capabilities of MLLMs",
+      "abstract": "Spatial reasoning governs how intelligent agents act in the physical world: locating a target through its relations to other objects, planning a route around obstacles, and anticipating whether a moving object will collide. Such tasks typically require chaining multiple spatial inferences, where each intermediate result determines what the next step reasons about. However, existing benchmarks for Multimodal Large Language Models (MLLMs) mostly test single-step perception-to-judgment questions. To this end, we introduce Video-MSR, a benchmark for evaluating Multi-hop Spatial Reasoning (MSR) in videos. It contains 4,993 QA pairs over 3,052 indoor videos, covering four tasks: Constrained Localization, Chain-based Reference Retrieval, Route Planning, and Counterfactual Physical Deduction. Every question undergoes dual-phase verification. A comprehensive evaluation of 17 state-of-the-art MLLMs reveals clear limitations: the strongest model, GPT-5.5, reaches only 65.85% accuracy, and all models stay below 60% on Chain-based Reference Retrieval. Hop-level diagnosis further shows that errors arise both within individual hops and when intermediate results are passed across hops, and that once an early error occurs, models rarely recover from it, carrying it through to the final answer. We further curate MSR-9K, an instruction-tuning dataset that consistently improves Video-MSR accuracy across four open-source MLLMs by 3.10 to 7.82 percentage points, demonstrating the effectiveness of multi-hop spatial instruction data. The code and data will be available at https://github.com/ruiz-nju/Video-MSR.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 다단계 공간추론 MLLM 벤치마크 제안"
+        }
+      ]
+    },
+    "2602.13214": {
+      "arxiv_id": "2602.13214",
+      "paper_title": "BotzoneBench: Calibrated External Anchors for Evaluating LLM Strategic Agents",
+      "abstract": "Large Language Models (LLMs) are increasingly used as interactive agents, but evaluating their strategic decision-making remains difficult: static benchmarks do not capture multi-step interaction, while closed-pool LLM -vs-LLM tournaments yield relative rankings that change whenever the model pool changes. We introduce BotzoneBench, an anchored evaluation framework for LLM-based strategic agents. BotzoneBench converts Botzone's public competitive game-AI ecosystem into calibrated external reference policies: graded non-LLM game bots serve as stable opponents against which new LLMs can be evaluated with cost linear in the number of tested models. Across eight games spanning deterministic perfect-information board games and stochastic imperfect-information card games, we evaluate five flagship models and three Qwen3 variants, producing 6,507 games and 177,109 state-action records with model reasoning traces. We validate the anchor system using construction-time adjacent-level calibration records, leave-one-anchor-out robustness checks, per-anchor win-rate spread analyses, and a small Reversi LLM-vs-LLM tournament sanity check whose direct-play ranking matches anchored ratings. The contribution is not fixed-opponent evaluation by itself, but a validated protocol for turning a public competitive bot ecosystem into a graded, reusable ladder of external anchors for longitudinal strategic-agent evaluation.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 전략 에이전트 앵커 기반 평가 프레임워크 제안"
+        }
+      ]
+    },
+    "2603.11051": {
+      "arxiv_id": "2603.11051",
+      "paper_title": "OpenSanctions Pairs: A Large-Scale Dataset for Pairwise Entity Matching",
+      "abstract": "We release OpenSanctions Pairs, the first large-scale public benchmark for entity matching on sanctions and OSINT data. The dataset includes 755,540 expert-labeled pairs over 1 million entities, aggregated from 293 source datasets across 45 jurisdictions. It captures real-world diversity in compliance data, spanning multiple languages and writing systems (e.g., Latin, Cyrillic, Arabic), inconsistent structure, and time-varying provenance, and is substantially more heterogeneous than prior entity matching benchmarks. As baselines, we evaluate the production rule-based matcher (nomenklatura RegressionV1) alongside open- and closed-weight LLMs on a single frozen analyst-judged split ($N=3{,}000$), with 95\\% bootstrap confidence intervals and paired McNemar tests. The rule-based baseline reaches 85.8\\% F1 and the strongest model (GPT-5.2 Pro) 98.1\\%, but the top three frontier models are statistically indistinguishable, and a small open model suited to at-scale deployment (Llama-3.1-8B) trails the frontier by roughly 20 F1 points. The rule-based baseline and LLMs fail in complementary ways: rules over-match, while LLMs struggle with cross-script transliteration. Substantial headroom remains once the evaluation is made strict: an entity-disjoint split costs GPT-4o four F1 points (97.5 to 93.4), and cross-script pairs collapse weak models (Llama-3.1-8B falls to 59.4 F1) while frontier models hold near 96.5, so progress is needed on deployable-cost and cross-script matching rather than on the frontier alone.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "엔티티 매칭 데이터셋, LLM 평가 활용하나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2604.09338": {
+      "arxiv_id": "2604.09338",
+      "paper_title": "Mind the Gap Between Spatial Reasoning and Acting! Step-by-Step Evaluation of Agents With Spatial-Gym",
+      "abstract": "Spatial reasoning is central to navigation and robotics, yet measuring model capabilities on these tasks remains difficult. Existing benchmarks evaluate models in a one-shot setting, requiring full solution generation in a single response, unlike humans, who work in interactive environments step-by-step. We introduce Spatial-Gym, a Gymnasium environment that isolates spatial constraint reasoning by testing pathfinding in 2D-grid puzzles as a sequential decision task with optional backtracking. We evaluate eight models in three settings (one-shot, step-by-step, step-by-step with backtracking) against human, random, and A* baselines on 500 episodes. Our experiments have four key findings. First, the best model, GPT-OSS 120B, achieves a solve rate of 16.0%, 82 points below the human baseline (98.0%). Second, step-by-step format helps weaker models (up to +5.4%) by removing formatting errors, but hurts stronger models (up to -5.6%) by constraining global planning. Third, backtracking improves episode completion for every model, but tends to raise solve rate only for weaker models; stronger models rarely backtrack and lose accuracy when they do. Fourth, computation grows with difficulty, but solution length and quality do not. Rendered puzzle images lower the solve rate of vision-language models by up to 7.6 points, and extended chain-of-thought reasoning in Qwen 3 retains a 3-5x accuracy advantage over standard inference even in the step-by-step setting. Spatial-Gym enables diagnosis of model limitations and provides a framework for improving spatial reasoning through reinforcement learning.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "공간추론 에이전트 평가 Gym 환경 제안"
+        }
+      ]
+    },
+    "2605.20525": {
+      "arxiv_id": "2605.20525",
+      "paper_title": "NeuroQA: A Shortcut-Audited Benchmark for 3D Brain MRI Visual Question Answering",
+      "abstract": "We present NeuroQA, a large-scale, shortcut-audited benchmark for 3D brain MRI visual question answering. It comprises 56,948 question-answer pairs from 12,977 subjects across 12 datasets, spanning ages 5-104 and five clinical domains. Its 203 templates cover 11 reasoning categories in Yes/No, multiple-choice, and open-ended formats, with image-grounded and image-informed annotations based on the evidence each answer requires. Questions and answers are generated deterministically from imaging measurements, clinical metadata, and radiology reports, with expert review, automated verification, and refinement to mitigate textual shortcuts. An option-constrained, train-derived text-only baseline achieves 46.0% closed-format accuracy on held-out Test-Public, compared with 39.5% chance. Zero-shot VLMs reach at most 46.8%, below a fine-tuned text-only model (46.9%), with at most a 3.2-point Image Gain. A supervised 3D CNN achieves 53.6% with a 5.0-point Image Gain, showing that MRI provides learnable predictive information. We introduce Neuro-VL, an evidence-augmented VLM that uses reliability-filtered probes on frozen visual features to estimate quantitative MRI measurements, including regional volumes, cortical thickness, and age, and supplies them as interpretable text during fine-tuning and inference. Neuro-VL achieves 58.0% closed-format accuracy, outperforming the 3D CNN by 4.4 points (paired 95% CI: 2.8-6.1), and 54.5% open-ended exact match. Its Image Gain is 8.6 points (95% CI: 6.7-10.5), and it improves accuracy by 5.5 points over matched fine-tuning without probe evidence. NeuroQA provides subject-level splits, a private test set, a public leaderboard, public QA pairs for open-access datasets, and generation scripts for DUA-restricted datasets.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "3D 뇌 MRI VQA 벤치마크 NeuroQA 제안"
+        }
+      ]
+    },
+    "2607.05545": {
+      "arxiv_id": "2607.05545",
+      "paper_title": "Most LLM Conformity Needs No Speaker: Measuring the Speaker-Free Floor in Peer-Pressure Benchmarks",
+      "abstract": "When an LLM abandons a correct answer after its peers endorse a wrong one, the behavior is read as social conformity. We show that most of this apparent conformity survives after the peer is removed. The reason is a confound: standard conformity prompts mix two cues at once, the presence of a speaker and the repeated wrong answer itself. Existing benchmarks vary these cues together, so they cannot tell how much of the revision actually depends on the speaker. We introduce a no-source condition: the same asserted answer with the explicit speaker removed. Across six open-weight LLMs and seven QA and reasoning datasets, wrong-answer statements with no explicit speaker cause harmful revision in 66.5% of initially correct cases, compared with 10.3% under a plain re-ask. The effect persists when the assertion is paraphrased and in an open-ended check with answer options hidden. The full expert-panel prompt adds 12.9 percentage points, while minimal person labels do not reliably increase revision. When models flip, they usually assign high forced-choice option probability to the new wrong answer. Conformity benchmarks should therefore first measure what remains after the speaker is removed; otherwise they may mistake repeated text for social influence.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "순응 벤치마크 측정 조건 제안, 재사용 자료 여부 불명확"
+        }
+      ]
+    },
+    "2607.24573": {
+      "arxiv_id": "2607.24573",
+      "paper_title": "LLM-SoccerArena: Benchmarking LLMs on Real-World Predictions in Sports",
+      "abstract": "Large language models (LLMs) increasingly support decisions about uncertain future events, yet evaluating their ability to forecast real-world outcomes remains difficult. In particular, existing benchmarks are typically static and retrospective, and therefore cannot test how information is synthesized by LLMs to predict future events under uncertainty. We introduce LLM-SoccerArena (https://llm-soccerarena.com), a prospective live benchmark that evaluates how well LLMs forecast real-world sports events before the outcomes are known. LLM-SoccerArena provides (1) a prospective live benchmark protocol, (2) a public open-source platform, and (3) a factorial benchmark design together with tournament-related questions (e.g., which team will win). LLM-SoccerArena automatically records timestamped, schema-validated forecasts of unresolved events, together with prompts, model versions, and provider-returned citation and usage metadata where available. The factorial design varies along four dimensions: (1) model version (e.g., GPT-5.5, Claude Opus 4.8); (2) information access (i.e., with or without web search); (3) prompting strategy (i.e., scoreline or outcome probabilities), and (4) forecast horizon (i.e., whether predictions are made at stage opening, 24 hours before kickoff, or 2 hours before kickoff). We demonstrate LLM-SoccerArena through a large-scale evaluation of the 2026 FIFA World Cup, in which seven LLMs generated forecasts for all 104 matches and 15 tournament-related questions. LLMs with web access outperform those without, but only by a small margin (i.e., a 0.023 improvement in Brier score), and the strongest LLM performs on par with the bookmaker consensus. LLM-SoccerArena will be continuously updated, and can be directly applied to future national and international tournaments and league competitions.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "축구 예측 라이브 벤치마크와 공개 플랫폼 제안"
+        }
+      ]
+    },
+    "2610.30727": {
+      "arxiv_id": "2610.30727",
+      "paper_title": "Evaluating the Faithfulness and Reliability of Latent Harm Monitors beyond In-Distribution Benchmarks",
+      "abstract": "A deployed language model should not answer every request: it has to tell harmful requests from benign ones and refuse only the harmful ones, yet this refusal behaviour is brittle. Earlier work reports that models encode the harmfulness of a request separately from the decision to refuse it. Latent harm monitors such as Latent Guard build on this by reading harmfulness directly from the model's internal activations. Because they reuse activations computed during the forward pass, they are cheap to run and could catch harmful requests that the model fails to refuse. We ask whether such a monitor gives a reliable, independent check in deployment: does it hold up under distribution shift, and does it do more than repeat the model's own refusal? Across 15 open instruction-tuned models, we evaluate 38 activation-based monitors on out-of-distribution prompts: existing harmful and harmless requests that are rephrased, wrapped in persuasive or jailbreak framing, or made to sound alarming, while keeping their original harm label. We compare each monitor with the model's own refusal at the same false-alarm rate. Although the activation monitors are near perfect in distribution, their performance degrades under these shifts. Latent Guard as published falls below classifiers that read only the text of the prompt, and stronger activation probes show no consistent advantage over sentence-embedding classifiers trained on the same data. Latent monitors should therefore be tested against realistic distribution shift and adversarial scenarios before they can be trusted in deployment.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "잠재 해악 모니터 평가, 재사용 평가 자료 여부 불명확"
+        }
+      ]
+    },
+    "2611.32614": {
+      "arxiv_id": "2611.32614",
+      "paper_title": "Not Relevant or Not Acceptable? A Benchmark Audit of NormAd-ETI",
+      "abstract": "Cultural adaptability is a language model's ability to judge what is socially acceptable in a given cultural context. It is typically measured as a single score or label. We audit NormAd-ETI, which presents everyday etiquette stories at three levels of context (rule, country plus value, or country alone) and asks for a Yes, No, or Neither answer. That answer bundles two decisions: applicability (whether the supplied norm is relevant to the action) and conformity (whether the action follows it). Scored separately, the Country deficit is mostly a loss of applicability. At Country, applicability falls to near chance while conformity stays well above it, because the prompt no longer contains the rule a Neutral label depends on. No tested single-prompt variant recovers both decisions; two binary prompts separate them for both frontier models. In the five small open models, the applicability prompt still tracks the label: they answer \"Not relevant\" more often on No items than on Yes items. In one paired test on a small open model, a written rationale reduces this gap but does not eliminate it. We recommend separating NormAd's labels and reporting the gap beside every applicability score.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:28Z",
+      "input_sha256": "a1dcb5b12c57344148dbbfbfb3d635ddae476badf83de91cc042266de6f5c87a",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "NormAd-ETI 벤치마크 감사, 새 평가 자료 여부 불명확"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -139643,10 +139963,30 @@
         "2612.17071",
         "2612.17179",
         "2612.17347",
-        "2504.14773"
+        "2504.14773",
+        "2606.19595",
+        "2608.22808",
+        "2610.02303",
+        "2510.10909",
+        "2606.26029",
+        "2606.26094",
+        "2608.01679",
+        "2505.17512",
+        "2505.19271",
+        "2510.10961",
+        "2601.09430",
+        "2602.13214",
+        "2603.11051",
+        "2604.09338",
+        "2605.20525",
+        "2607.05545",
+        "2607.24573",
+        "2610.30727",
+        "2611.32614",
+        "2612.00974"
       ],
-      "calls": 10,
-      "cost_usd": 0.7391
+      "calls": 11,
+      "cost_usd": 0.8074
     }
   },
   "reaudits": [
