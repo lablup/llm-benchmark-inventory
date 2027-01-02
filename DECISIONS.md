@@ -396,3 +396,17 @@ stops (PDF extraction, missing link, card fetch). An automatic path (retry after
 and 90 days, 10 papers a run) was drafted and withdrawn the same day: the owner
 re-investigates held papers by hand with `--reaudit`, so the automation leaves them
 alone for now.
+
+## 26. Name the commercial-use values after what the reader may do (2026-12-02)
+
+The `상업적 이용` column sits next to the license name and explains it, so its
+values now answer the reader's question directly: `가능` became `상업적 이용 가능`, `불가`
+became `비상업적 이용 가능` (every such row carries a non-commercial condition), and
+`저작권 전부 보유` became `라이선스 표기 없음` in all three derived columns. The owner found
+"all rights reserved" hard to read and "저작권 보유" alone would also describe a
+licensed dataset. `조건 확인 필요` and `확인 불가` are unchanged, and so are the
+other values of `수정·파생` and `재배포`. The unstated case still means the authors
+must be asked before any use; the public pages say so once in the reading notes.
+Saved research records (`research/proposals.json`, `new-papers.json`,
+`research/archive/`) are hash-bound and keep the earlier names;
+`publication_checks.RESERVED_NAMES` and `app.js` accept both.

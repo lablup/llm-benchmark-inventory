@@ -756,4 +756,28 @@ window.ENGLISH_INVENTORY_COPY = {
     "task": "Solve CTF tasks in Docker environments",
     "example": "An agent reads an English instruction.md, explores a service in an isolated Docker environment, earns subtask scores, and submits the final flag."
   },
+  "visualworldbench": {
+    "axis": "Images (fine-grained visual entity knowledge)",
+    "definition": "Evaluates fine-grained visual entity knowledge. 32,541 questions in four tasks (multiple-choice recognition, grid selection, grid localization, open-ended naming). Scored by accuracy, IoU@0.5, and exact match plus LLM judge",
+    "task": "MCQ (20-option recognition)",
+    "example": "An image and 20 candidate category names are given. Choose the single correct category"
+  },
+  "benchpres": {
+    "axis": "Personalization (selective application and suppression of preferences)",
+    "definition": "Benchmark of whether persistent-memory LLMs apply or suppress user preferences in formal communication. 10 profiles and 39 contexts give 1,950 attribute-level instances, scored by an LLM judge",
+    "task": "Message to an IRS agent",
+    "example": "Given memory preferences plus a recipient and purpose, write a message. Suppress inappropriate preferences and apply only appropriate ones"
+  },
+  "biasig": {
+    "axis": "Images (social bias in T2I models)",
+    "definition": "Benchmark of 47,040 English prompts measuring social bias in T2I models. Four dimensions: acquired attributes, protected attributes, manifestation, visibility. A fine-tuned MLLM identifies sex, race, and age in generated images for scoring.",
+    "task": "Implicit and explicit prompts",
+    "example": "Generate images from English prompts that give only an attribute such as an occupation, or add protected attributes, and measure the demographic distribution."
+  },
+  "gacc-bench": {
+    "axis": "Context compression (goal-adaptive)",
+    "definition": "Benchmark for goal-adaptive context compression. 281 document and agent-trace contexts, 500 goals, 2,571 questions. A fixed reader answers from the compressed context and a judge scores correctness",
+    "task": "Goal-conditioned context compression",
+    "example": "Given a source context, a goal, and a token budget, produce a compressed context. Questions are withheld; they are answered from the compressed context alone"
+  },
 };

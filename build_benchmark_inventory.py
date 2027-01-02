@@ -15,7 +15,9 @@ LICENSE_CHECKED_ON = "2026-09-26"
 # 라이선스 열 어휘: 미표기 = 확인했는데 표기가 없음(all rights reserved로 간주), 확인 불가 = 확인하지 못함.
 UNSTATED_LICENSE_PATTERN = re.compile(r"미표기|미기재|미선언")
 UNCHECKED_LICENSE_PATTERN = re.compile(r"확인\s*불가|미확인|미확정")
-ALL_RIGHTS_RESERVED = "저작권 전부 보유"
+ALL_RIGHTS_RESERVED = "라이선스 표기 없음"  # no license stated: ask the authors before any use
+COMMERCIAL_OK = "상업적 이용 가능"
+NONCOMMERCIAL_ONLY = "비상업적 이용 가능"
 UNCHECKED = "확인 불가"
 REVIEW_LICENSE_PATTERN = re.compile(r"충돌|확인 필요|비공개|공식 사이트|커스텀|AI-Hub|약정|카드 'cc'|LGPL-3\.0 태그")
 KNOWN_LICENSE_PATTERN = re.compile(r"MIT|Apache-2\.0|CC-BY|CC BY|CC-BY-SA|CC BY-SA|CC-BY-ND|CC BY-ND")
@@ -66,9 +68,9 @@ def license_fields(row_id: str, license_text: str, caution: str) -> tuple[str, s
         else:
             modification = "가능(조건 준수)"
         redistribution = "원본 그대로만" if ND_PATTERN.search(text) else "조건부 가능"
-        return license_text, "불가", modification, redistribution
+        return license_text, NONCOMMERCIAL_ONLY, modification, redistribution
     if ND_PATTERN.search(text):
-        commercial = "가능" if KNOWN_LICENSE_PATTERN.search(license_text) else "조건 확인 필요"
+        commercial = COMMERCIAL_OK if KNOWN_LICENSE_PATTERN.search(license_text) else "조건 확인 필요"
         return license_text, commercial, "불가", "원본 그대로만"
     if UNSTATED_LICENSE_PATTERN.search(license_text):
         return license_text, ALL_RIGHTS_RESERVED, ALL_RIGHTS_RESERVED, ALL_RIGHTS_RESERVED
@@ -78,7 +80,7 @@ def license_fields(row_id: str, license_text: str, caution: str) -> tuple[str, s
         return license_text, "조건 확인 필요", "조건 확인 필요", "조건 확인 필요"
     if KNOWN_LICENSE_PATTERN.search(license_text):
         modification = "가능(동일조건)" if SA_PATTERN.search(text) else "가능(조건 준수)"
-        return license_text, "가능", modification, "조건부 가능"
+        return license_text, COMMERCIAL_OK, modification, "조건부 가능"
     return license_text, "조건 확인 필요", "조건 확인 필요", "조건 확인 필요"
 
 
@@ -235,7 +237,7 @@ README_TAIL = """## 데이터 열
 | `대표 예시·설명` | 과제 예시와 그 번역·요약 |
 | `예시 표기` | 한국어 예시·요약, 한국어 번역·요약, 영문 예시(한국어 주석), 과제 설명 가운데 하나 |
 | `라이선스` | 데이터 카드 또는 원 출처에 표시된 라이선스와 조사 메모 |
-| `상업적 이용` | 라이선스를 기준으로 가능, 불가, 조건 확인 필요, 저작권 전부 보유, 확인 불가 가운데 하나 |
+| `상업적 이용` | 라이선스를 기준으로 상업적 이용 가능, 비상업적 이용 가능, 조건 확인 필요, 라이선스 표기 없음, 확인 불가 가운데 하나. `라이선스 표기 없음`은 이용 전에 저자 확인이 필요함 |
 | `수정·파생` | 번역, 변형 및 파생 데이터 제작 가능 여부 |
 | `재배포` | 원본 또는 변형본 재배포 가능 여부 |
 | `이용 시 유의사항` | 게이트 접근, 원저작권, 실행 환경 및 평가상 주의점 |
