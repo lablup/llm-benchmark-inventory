@@ -120014,19 +120014,19 @@
     },
     "2507.19684": {
       "arxiv_id": "2507.19684",
-      "paper_title": "CoMPAS3D: A Dataset and Benchmark for Interactive Motion",
+      "paper_title": "CoMPAS3D: A Dataset and Benchmark for Interactive Dance",
       "abstract": "Socially interactive humanoids aim to interact with humans through their bodies, adapting in real time to a partner's movement, intent, and abilities. This requires models that understand both how bodies move and what their movements mean. Yet, existing evaluation frameworks for interactive motion generation do not assess whether generated reactive motions are valid or appropriate within a shared movement vocabulary. Existing frameworks rely on kinematic metrics such as FID and beat alignment that cannot capture this semantic property, while improvised interaction datasets lack fine-grained move annotations. Inspired by computational evaluations of games such as Go and Chess, we propose Salsa as an embodied interaction evaluation domain. Salsa is interactive, dyadic, and governed by a move vocabulary and community-validated judging criteria covering timing, musicality, technique, difficulty, partnering, and originality. We present CoMPAS3D, a motion capture dataset of improvised partner salsa dance and an evaluation framework covering kinematic quality, two objective metrics (move legibility and proficiency appropriateness), and six competition-based subjective dimensions. The dataset comprises 3 hours of improvisation by 18 dancers spanning beginner, intermediate, and professional skill levels, with over 2,800 expert-annotated segments covering move types, execution errors, and stylistic elements. We define three benchmark tasks: move classification, proficiency estimation, and follower generation. Fine-tuned vision-language models perform well on ground-truth sequences and correlate with subjective expert judgments, suggesting their promise as measurement tools. Applied to Duolando and InterGen, our objective metrics reveal a large gap between ground-truth and generated dances, corroborated by expert human evaluations across six judging dimensions.",
-      "paper_updated": "2026-11-06T00:00:00Z",
-      "created_at": "2026-11-07T02:41:14Z",
-      "input_sha256": "97f029e0eeab30ebefead53b829d26b694d5ca062fdddefc415687bc442a69e1",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
       "version": "claude-v1",
       "policy": "claude_only",
-      "status": "excluded",
+      "status": "passed",
       "votes": [
         {
           "model": "claude-sonnet-5-5",
-          "decision": "irrelevant",
-          "reason": "살사 댄스 모션 데이터셋으로 언어모델 평가와 무관"
+          "decision": "uncertain",
+          "reason": "댄스 모션 데이터셋, 언어모델 평가 범위 불명확"
         }
       ]
     },
@@ -123920,11 +123920,11 @@
     },
     "2503.08823": {
       "arxiv_id": "2503.08823",
-      "paper_title": "ResBench: Benchmarking LLM-Generated FPGA Designs with Resource Awareness",
+      "paper_title": "ResBench: A Resource-Aware Benchmark for LLM-Generated FPGA Designs",
       "abstract": "Field-Programmable Gate Arrays (FPGAs) are widely used in modern hardware design, yet writing Hardware Description Language (HDL) code for FPGA implementation remains a complex and time-consuming task. Large Language Models (LLMs) have emerged as a promising tool for HDL generation, but existing benchmarks for LLM-based code generation primarily focus on functional correctness while overlooking hardware resource usage. Furthermore, current benchmarks offer limited diversity and do not fully represent the wide range of real-world FPGA applications. To address these shortcomings, we introduce ResBench, the first resource-focused benchmark explicitly designed to distinguish between resource-optimized and inefficient LLM-generated HDL code. ResBench consists of 56 problems across 12 categories, covering applications from finite state machines to financial computing. Our open-source evaluation framework automatically tests LLMs by generating Verilog code, verifying correctness, and measuring resource usage. The experiments, which primarily analyze Lookup Table (LUT) usage, reveal significant differences among LLMs, demonstrating ResBench's capability to identify models that generate more resource-optimized FPGA designs.",
-      "paper_updated": "2026-11-17T00:00:00Z",
-      "created_at": "2026-11-18T02:40:24Z",
-      "input_sha256": "84559489e6dfdc5237640031894004d81e2520f4ea71c93d598cc4bb24e8115c",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -123932,7 +123932,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "FPGA HDL 생성 자원 인식 벤치마크 ResBench"
+          "reason": "ResBench: LLM FPGA HDL 생성 벤치마크 제안"
         }
       ]
     },
@@ -140765,6 +140765,330 @@
           "reason": "코딩 에이전트 시각 생성 벤치마크 VS-Code Bench"
         }
       ]
+    },
+    "2612.34275": {
+      "arxiv_id": "2612.34275",
+      "paper_title": "Paradigm Bias in Code Generation: Diagnosing and Mitigating the Iterative-Recursive Asymmetry in LLMs with LRLBench",
+      "abstract": "Most non-trivial programming tasks admit multiple solution paradigms, such as recursion and iteration, yet whether LLMs command them equally is largely uncharacterized; we study iteration versus recursion, where the CS education literature establishes recursion as the harder paradigm for humans. A model that silently favors one paradigm ignores refactoring requests and violates codebase conventions. Existing benchmarks score pass@k without constraining the generated paradigm, leaving any asymmetry invisible. We introduce LRLBench, containing 3,000 competitive-programming problems each paired with an execution-verified iterative and recursive reference solution. We separate program comprehension (output tracing) from production (paradigm-conditioned generation). Across three open-weight models from 4B to 31B, tracing accuracy agrees within 3pp, but during code generation pass@1 on a 1,000 problem held-out split trails by 6.9-10.1pp under recursion, including for GLM 5.1 (generation). Therefore, we identify a comprehension-production dissociation in LLMs. We use abstract syntax tree (AST) checks on two models' outputs and find about 29% full adherence to recursion versus 86-93% to iteration. On Fine-tuning Qwen3-4B-Instruct with GRPO on paradigm-conditioned correctness rewards, a recursion-specialized run recovers +4.6pp recursive pass@1 at a 1.1pp iterative cost (deficit 9.9$\\rightarrow$4.2pp), while a matched iteration run produces no measurable change (+0.3pp).",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LRLBench: 반복/재귀 패러다임 코드 생성 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.34281": {
+      "arxiv_id": "2612.34281",
+      "paper_title": "Seeing Is Not Judging: Evidence-Grounded Evaluation of Multimodal Models for Professional Preschool Environment Assessment",
+      "abstract": "Can multimodal models assess a real environment like a trained professional? Professional visual assessment asks a model to decide, from a site's complete visual record, whether each written criterion of a rating scale holds and justify every decision with evidence. This requires locating relevant views among roughly a hundred photographs and applying conditions of quantity, accessibility, and relation. Existing benchmarks supply the relevant views or leave criteria implicit, obscuring whether errors arise from seeing or judging. We introduce PEVA-Bench (Preschool Environment Visual Assessment), built on a professional rating scale: 6,450 expert decisions on 50 criteria across complete photographic records of 129 classrooms, agreeing with independent onsite ratings on 91.0% of decisions. Expert evidence and facts that replace a model's own, together with criterion pairs differing only in strictness, test how evidence and criterion requirements affect assessment. Models fail at seeing and judging differently. First, criterion-relevant facts narrow model gaps: label-blind facts reduce Qwen3.5-4B's gap to GPT-5.5 from 16.99 to 3.94 Macro-F1 points on 135 matched instances. Second, criterion application remains difficult: 80% of GPT-5.5's Full-Image errors involve criterion application, and 98% of these assign Satisfied to an Unsatisfied reference. None of fifteen models separates a looser criterion from its stricter version in more than 37.72% of boundary cases across the 129 classrooms. PAJ (Perceive, Aggregate, Judge) structures visual evidence and criterion application, improving twelve of thirteen models on ten additional classrooms with unchanged prompts by 8.31 Macro-F1 points on average. These controls show the complementary roles of evidence interpretation and criterion application. Code: https://github.com/KINDY-Lab/PEVA-Bench.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "PEVA-Bench: 멀티모달 모델 전문 평가 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.34382": {
+      "arxiv_id": "2612.34382",
+      "paper_title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
+      "abstract": "LLM judges are increasingly used to rank systems and validate claimed improvements, but their validation often reduces to a single question: how well do judge scores correlate with aggregated human ratings? We argue that this question is too fragile. A judge can correlate with human averages while collapsing the rating scale, compressing meaningful margins, or confidently separating systems that humans do not distinguish. Furthermore, a correlation-based workflow always returns a leaderboard, even when the human benchmark cannot support one. We propose a benchmark-conditional measurement framework for LLM-judge validation. Stage 1 audits the human benchmark as a reference ruler using a many-facet ordered Rasch-style model, estimating rater/item fit, conditional precision, and supported pairwise resolution. Stage 2 calibrates each judge as a linked measurement instrument with judge-specific ordinal thresholds. Stage 3 evaluates out-of-sample system-level fidelity using normalized signed-margin fidelity, false-separation diagnostics, empirical transfer intervals, and distributional EMD. On SummEval, HiTZ-BASSE, and HANNA, the framework yields four outcomes: selection, warning, refusal, and abstention, depending on the ruler and judge pool. Calibrated predictions improve observable human-score distribution EMD in 111/135 judge--dimension cases, while the remaining failures are concentrated in the regions flagged by the ruler or judge-instrument audits. Together, these results instantiate benchmark-conditional LLM-judge validation as a protocol for deciding when judge-based claims are warranted, uncertain, or unsupported, addressing a central blind spot of correlation-based judge evaluation.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "LLM 판사 검증 프레임워크, 재사용 평가자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.34399": {
+      "arxiv_id": "2612.34399",
+      "paper_title": "Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions",
+      "abstract": "Cameras are a primary perception source in autonomous driving (AD), yet their physical limitations can produce degraded images that compromise the robustness of downstream decision-making and planning. This paper studies the robustness of Vision-Language Models (VLMs) to realistic camera degradations in AD. To this end, we propose a novel data collection methodology based on a synchronized double-rig camera system that records the same scene simultaneously with a clean and a degraded camera, the latter subject to controlled vibration and exposure changes. With this system, we gather 4481 pairs of clean and degraded driving clips, labelled by large-capacity VLMs through a pipeline aligned with human annotation, which constitute our \\textbf{MEIGA} dataset, covering 10 driving tasks ranging from object existence to hazard detection. Using MEIGA, we benchmark 16 VLMs, from small models to large-capacity ones, and show that all of them degrade on corrupted inputs. Finally, we show that small VLMs finetuned on MEIGA match or surpass large VLMs, and that training on a mixture of clean, synthetic and real degraded data yields the best results on degraded clips. Code and dataset at https://cidautai.github.io/MEIGA.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MEIGA: 자율주행 VLM 강건성 데이터셋 및 벤치마크"
+        }
+      ]
+    },
+    "2612.34617": {
+      "arxiv_id": "2612.34617",
+      "paper_title": "Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul",
+      "abstract": "Southeast Asian Islamic textual heritage, spanning unvocalized Classical Arabic (Kitab Kuning Gundul), Javanese/Sundanese/Madurese Aksara Pegon, Malay Aksara Jawi, and Pesantren interlinear grammatical glosses (Makna Gandul / rumuz), remains severely underserved by modern large language models (LLMs). Existing benchmarks fragment this ecosystem into disconnected silos: indigenous script benchmarks evaluate OCR and transliteration without Classical Arabic diacritization (Auto-Tashkeel) or Makna Gandul parsing, while Arabic diacritizers silently corrupt Pegon and Jawi codepoints (collapsing Pegon ga U+06AE vs. DBP Jawi U+0762, Pegon nya U+06D1 vs. Jawi U+06BD, or stripping the official Unicode 16.0 Pegon pepet U+0897). We introduce Turath-Nusantara v0.2, a clean-room Apache-2.0 benchmark of 240 balanced items across 4 tracks paired with a zero-dependency deterministic symbolic toolkit (turath_nusantara.py, 34/34 unit tests, 240/240 oracle self-test PASS) and a Neuro-Symbolic Guarded Auto-Tashkeel pipeline. Evaluating 4-bit open-weight models across NVIDIA L4 (aisingapore/Qwen-SEA-LION-v5-9B, NF4) and Apple M4 (mlx-community/Qwen3-8B-4bit, MLX) on v0.2 (n=240) exposes severe pure-LLM failure modes: zero-shot overall exact accuracy reaches only 23.75% (SEA-LION) and 9.17% (Qwen3), with 5.00% Unicode 16.0 script normalization and base consonant hallucination on 23.3%-31.7% of Auto-Tashkeel items. Integrating our Neuro-Symbolic Guard raises overall exact accuracy to 82.08% (+58.33 pp) and 77.50% (+68.33 pp), enforces 100.00% consonant integrity, and cuts Auto-Tashkeel DER by 21.4% relative overall (0.2215 to 0.1742) and 32.6% relative on Arabic-Pegon/Jawi code-switched lines (0.4222 to 0.2847).",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "Pegon/Jawi/아랍어 벤치마크, 과제 언어가 한국어/영어인지 불명확"
+        }
+      ]
+    },
+    "2612.34691": {
+      "arxiv_id": "2612.34691",
+      "paper_title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations is central to genomic medicine and drug target discovery. Autonomous AI agents powered by LLMs have advanced across coding, mathematics, and research workflows, yet we lack a rigorous test of whether they can conduct full scientific discovery in human genetics. We introduce LiveGeneBench, an extensible benchmark comprising 71 tasks from experimental and clinical discoveries (2022-2026), together with a 40 GB research environment. Curated from the ongoing literature stream rather than static exams, LiveGeneBench evaluates agents inside a unified sandbox restricting multiomics reference knowledge and literature search to before 2022, supporting local code execution and blinded, anonymized GWAS summary statistics on polygenic diseases. It spans Open-Discovery (Hard), covering genome-wide nomination of novel clinical disease genes, and Perturbation-V2F (Medium), covering coding and noncoding functional variant prioritization with decoupled contrastive mechanism probes. Across both tracks, tasks pair deterministic target ranking with mechanistic verification grounded in agents' own data analyses and admissible literature. Among 16 agent systems spanning frontier and compact open-weight models, the strongest agent (GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations, despite supporting evidence in the provided sandbox for most tasks. Temporal splits, closed-book controls, and non-LLM baselines show clear tool gains, yet frontier agents still struggle to prove mechanisms from raw data, reason over noncoding assays, abstain under ambiguity, and avoid unproductive compute loops, while compact or earlier open models (3B-31B active parameters) trail a classical bioinformatics baseline on variant prioritization.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LiveGeneBench: 유전학 AI 에이전트 평가 벤치마크"
+        }
+      ]
+    },
+    "2612.34946": {
+      "arxiv_id": "2612.34946",
+      "paper_title": "ImmunoGraphBench: A Large-Scale Context Graph Benchmark for Biomedical Graph Reasoning",
+      "abstract": "Biomedical knowledge is recorded as conditional claims: a relation between two entities is observed under particular conditions, supported by specific evidence, and associated with particular measurements. A graph interface that exposes only context-free triples can make distinct candidate hypotheses observationally equivalent: they satisfy the same topology, while the observation that distinguishes them is absent. This is an identifiability problem at the reasoning interface, not merely a reduction in text. ImmunoGraphBench makes the problem testable by constructing structurally underdetermined questions where relation-level context breaks the symmetry. We build a biomedical KG of 1.62M triples, 75% of which carry textual evidence or structured metadata, and vary structure and context independently on the same QA instances. Across seven LLMs, adding context to explicit candidate paths raises Medium-level accuracy from 61.35% to 89.56% (+28.20 pp), and the gain persists when the graph is retrieved from the question alone (+14.83 pp). Controls show that the gain depends on relation-matched content, survives evidence-count debiasing, and partially compensates for missing structural support. The results identify relation-level context as the interface signal that restores candidate identifiability beyond topology. Data and code are available at https://huggingface.co/datasets/ImmunoGraph-Bench/ImmunoGraphBench2027",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "ImmunoGraphBench: 생의학 그래프 추론 LLM 벤치마크"
+        }
+      ]
+    },
+    "2612.35089": {
+      "arxiv_id": "2612.35089",
+      "paper_title": "PhysCAD: physics-grounded text-to-CAD benchmarking and preference optimization",
+      "abstract": "Large language models have enabled Text-to-CAD systems that generate editable parametric models from natural-language descriptions. However, these systems are evaluated mainly in terms of program executability, geometric similarity, or visual plausibility. It therefore remains unclear whether a generated model can enter a simulation workflow and remain structurally reliable under load. We present PhysCAD, a framework in which a single pipeline, comprising program execution, volumetric meshing, and static finite-element analysis, serves as both the evaluation criterion and the source of the training signal. As the evaluation criterion, the pipeline underlies PhysCAD-Bench, a benchmark that pairs a simulation-screened corpus of text descriptions, CadQuery programs, and reference models with a unified evaluation protocol. The protocol measures pipeline reachability, geometry consistency, and Strict Static Pass, a static reliability criterion that combines solver completion, safety factors, and a displacement limit. As the source of the training signal, the same pipeline is run offline, and the outcomes are converted into preference pairs. Supervised fine-tuning first establishes an executable CadQuery prior, and Direct Preference Optimization then enables a discrete program generator to learn from non-differentiable finite-element feedback without any simulator calls during gradient updates. On 1,200 test prompts, the resulting model, PhysCAD-DPO, achieves a Strict Static Pass rate of 78.5%, compared with 60.0% after supervised fine-tuning. The proportion of outputs satisfying both the static and geometric criteria increases from 35.0% to 50.8%. PhysCAD provides a reproducible basis for evaluating and improving simulation-compatible Text-to-CAD generation under a controlled static-analysis protocol.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "PhysCAD-Bench: Text-to-CAD 물리 기반 평가 벤치마크"
+        }
+      ]
+    },
+    "2612.35119": {
+      "arxiv_id": "2612.35119",
+      "paper_title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+      "abstract": "Coding agents are expected to perform like senior engineers: they are tasked with building features from underspecified requirements, investigating and fixing bugs from user-reported symptoms, and writing high-quality code that meets broader codebase standards. However, popular benchmarks evaluate agents like \"junior\" software engineers, with highly specified instructions and a focus on behavioral correctness alone. This gap is a consequence of standard grading approaches: pre-written verifiers require full interface specification while LLM-as-a-judge approaches give up the reliability of executing code. Neither can reliably grade senior-level work, which admits many valid solutions that differ in quality. We close the gap with two mechanisms: a verification agent that writes verifier tests adapted to each solution, and a taste judge that assesses code quality in a grounded manner. Using these techniques, we built Senior SWE-bench, a benchmark of 100 tasks (50 public and 50 held-out to resist contamination) drawn from real senior engineering work. Tasks are \"design-and-build\" (e.g., new features addressing user stories) or \"investigate-and-fix\" (e.g., diagnosing and solving complex bugs), and instructions are naturally underspecified (on average, 26% of the median length of those in SWE-Bench Pro). Evaluating 46 frontier agent configurations with these grading mechanisms, we find that the best behavioral-correctness avg@3 is 60.7%, while the best overall avg@3 (which also considers taste) is only 34.6%. More broadly, we show that for frontier agents, correctness and taste rankings often diverge, and that Senior SWE-bench tasks can reveal trends in model behavior.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "Senior SWE-bench: 코딩 에이전트 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.35160": {
+      "arxiv_id": "2612.35160",
+      "paper_title": "SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing",
+      "abstract": "In academic writing, researchers use large language models to draft new passages and revise existing prose. These diverse uses blur the boundary between human and AI writing, complicating the detection of AI-generated academic text. Despite extensive research on AI-generated text detection, existing evaluations offer limited insight into how different writing practices and subsequent revisions affect detectability. To address this gap, we introduce SciDet-Bench, a benchmark in which eight generators perform four academic writing tasks on the same 1,000 human-written paragraphs, and six humanizers independently rewrite the resulting AI-generated passages. Our evaluation reveals that only 3 of 27 detectors achieve an overall recall above 50% at a 5% false-positive rate. A closer look at recall across writing tasks shows that detection is particularly challenging when LLMs revise existing prose or expand technical notes. This disparity extends beyond lexical overlap to differences in syntactic and discourse structure. Moreover, different humanizers exhibit complementary evasion patterns, making performance against individual attacks an unreliable indicator of overall robustness. These findings provide practical guidance for developing more robust AI-generated text detectors and designing more reliable evaluation protocols for academic writing across the publication process.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "SciDet-Bench: AI 생성 학술 텍스트 탐지 벤치마크"
+        }
+      ]
+    },
+    "2612.35195": {
+      "arxiv_id": "2612.35195",
+      "paper_title": "Program Search Optimizes the Evaluator: Benchmark Scores Must Be Proper Before They Serve as Rewards",
+      "abstract": "LLM-guided program search, such as FunSearch and AlphaEvolve, automates the search for new methods: it queries an automated evaluator thousands of times and reports gains over expert methods on scientific benchmarks. A benchmark score designed as a measure for comparing a few human-designed methods thereby becomes the optimization target; being fixed, public and computed on held-out data, it is trusted as a reward, but nothing ensures that it is proper, that is, optimized at the truth. In single-cell RNA-seq denoising, for example, the Open Problems benchmark's primary metric omits the depth rescaling that molecular cross-validation, the method it rests on, requires; we prove that its optimum is the truth shrunk toward zero, and derive two proper criteria, one of which restores the rescaling. Several systems' reported gains are mostly this shrinkage and reverse under these criteria and against downsampled ground truth; changing only the reward, the same searches, parametric and LLM-guided, find programs closer to the truth, and on a benchmark with a proper score, higher-scoring programs are closer to the truth. Two other tasks on the platform also score other outputs above the truth: in batch integration, the program found by The Station mostly beats ComBat on the platform score and is further from the truth wherever it does; in cell-cell communication, a constant beats every method. Under strong optimization, what search finds is set by the score's optimum. We give four checks, none of which requires search or a solution to the task, that show whether a benchmark score rewards something other than the truth; a scientific benchmark should pass them before it serves as a reward.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "벤치마크 점수의 보상 적절성 분석, 신규 평가자원 아님"
+        }
+      ]
+    },
+    "2612.35202": {
+      "arxiv_id": "2612.35202",
+      "paper_title": "Recovery Misread as Relapse: Benchmarking Temporal Trajectory Blindness in Social Media Mental Health Screening",
+      "abstract": "Automated social media screening is increasingly explored to identify people needing mental health support. Consider this post: \"Last year I was depressed and hopeless, crying every night and pushing everyone away. These days I'm doing much better.\" Despite several signs of distress, the writer describes improvement. A model relying on such signs may flag this person while missing others still struggling. To our knowledge, there is hardly any dataset in the literature that records whether a narrative moves toward or away from distress, so such errors are rarely measured. We introduce EmoCorpus, 30,192 Reddit posts annotated for seven conditions aligned with the Diagnostic and Statistical Manual of Mental Disorders, recovery stage and narrative direction. We used a large language model to produce the labels, and about one-third were manually reviewed. Then, we propose EmoBeat, a hierarchical transformer that reads up to 960 tokens, supervises tense per region, up-weights present-tense regions and penalizes depression predictions on recovering posts. We then compare two versions of EmoBeat with nine other classifiers, from word-based models to transformers. On improving or recovered posts, every model underperforms relative to its overall results. Models incorrectly identify depression in 12% to 30% of posts without it and miss it in 20% to 38% of posts with it. The proposed EmoBeat shifts this balance toward fewer false alarms, with the lowest false positive rate of all models (12%, against 20% for a standard transformer). Removing either the present-tense weighting or the depression penalty raises it to 17%.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "EmoCorpus 데이터셋 제안, LLM 평가용 여부 불명확"
+        }
+      ]
+    },
+    "2612.35346": {
+      "arxiv_id": "2612.35346",
+      "paper_title": "Agentic AI in System Identification: An Extensive Benchmark Study",
+      "abstract": "Agents based on large language models are increasingly used to automate scientific workflows, from literature review to experimentation and data analysis. In system identification, the recently developed Autonomous System Identification Agent (ASIA) has shown promise in automating the design and training of dynamical models. This paper assesses the versatility of ASIA across ten benchmark problems from the Nonlinear Benchmark repository using a fixed search protocol and computational budget. For each benchmark, ASIA adapts its search strategy, proposing architectures and training procedures that range from physics-informed and grey-box models to black-box neural networks. The resulting models achieve performance competitive with the state of the art on nearly all benchmarks, demonstrating ASIA's ability to address heterogeneous nonlinear system identification problems.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "기존 벤치마크에서 에이전트 성능만 평가, 신규 자원 없음"
+        }
+      ]
+    },
+    "2503.03750": {
+      "arxiv_id": "2503.03750",
+      "paper_title": "The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems",
+      "abstract": "As large language models (LLMs) become more capable and agentic, the requirement for trust in their outputs grows significantly, yet at the same time concerns have been mounting that models may learn to lie in pursuit of their goals. To address these concerns, a body of work has emerged around the notion of \"honesty\" in LLMs, along with interventions aimed at mitigating deceptive behaviors. However, some benchmarks claiming to measure honesty in fact simply measure accuracy--the correctness of a model's beliefs--in disguise. Moreover, no benchmarks currently exist for directly measuring whether language models contradict a robustly elicited belief under pressure. In this work, we introduce a realistic, large-scale human-curated dataset for directly measuring lies of commission, allowing us to disentangle accuracy from honesty. Across a diverse set of LLMs, we find that while larger models obtain higher accuracy on our benchmark, they do not become more honest. Surprisingly, most frontier LLMs obtain high scores on truthfulness benchmarks yet exhibit a substantial propensity to lie under pressure, resulting in low scores on our benchmark. We find that simple methods, such as representation engineering interventions, can improve honesty. These results underscore the growing need for robust evaluations and effective interventions to ensure LLMs remain trustworthy.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MASK: LLM 정직성 측정 벤치마크 데이터셋 제안"
+        }
+      ]
+    },
+    "2604.09678": {
+      "arxiv_id": "2604.09678",
+      "paper_title": "NetAgentBench: A State-Centric Benchmark for Evaluating Agentic Network Configuration",
+      "abstract": "Network configuration as a task involves the evolution of network state with respect to the configurer's actions, gradually until the final network state is achieved. Current methods such as one shot testing, terminal-only scoring, static benchmarking and golden configuration matching are insufficient to evaluate the correctness of final state as well as the process of network configuration by autonomous agents. We introduce NetAgentBench, a dynamic benchmark that evaluates agent interactions through a Finite State Machine (FSM) formalization guaranteeing determinism, and bounded execution. This ensures that each configuration episode is reproducible, each episode's step traceable, and each evaluation is deterministic after bounded convergence despite agent stochasticity. We demonstrate the utility of NetAgentBench by evaluating eight LLM agents on five tasks, showing that it resolves full, partial, and absent task achievement beyond a binary mark, separates configuration efforts with the same score via trajectory analysis, and exposes the temporal structure of configuration progress. NetAgentBench therefore treats the evaluation of evolving network state as a necessary step toward trustworthy autonomous networks.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "NetAgentBench: 네트워크 설정 LLM 에이전트 벤치마크"
+        }
+      ]
+    },
+    "2604.25361": {
+      "arxiv_id": "2604.25361",
+      "paper_title": "HuM-Eval: A Coarse-to-Fine Framework for Human-Centric Video Evaluation",
+      "abstract": "Video generation models have developed rapidly in recent years, where generating natural human motion plays a pivotal role. However, accurately evaluating the quality of generated human motion video remains a significant challenge. Existing evaluation metrics primarily focus on global scene statistics, often overlooking fine-grained human details and consequently failing to align with human subjective preference. To bridge this gap, we propose HuM-Eval, a novel human-centric evaluation framework that adopts a coarse-to-fine strategy. Specifically, our framework first utilizes a Vision Language Model to perform a coarse assessment of global video quality. It then proceeds to a fine-grained analysis, using 2D pose to verify anatomical correctness and 3D human motion to evaluate motion stability. Extensive experiments demonstrate that HuM-Eval achieves an average human correlation of 58.2%, outperforming state-of-the-art baselines. Furthermore, we introduce HuM-Bench, a comprehensive benchmark comprising 1,000 diverse prompts, and conduct a detailed evaluation of existing text-to-video models, paving the way for next-generation human motion generation.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "HuM-Bench: 인간 중심 비디오 생성 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2606.28049": {
+      "arxiv_id": "2606.28049",
+      "paper_title": "AirGroundBench: How Well Do Multimodal Large Language Models Perceive, Align, Reason, and Act in Air-Ground Embodied Environments?",
+      "abstract": "Air-ground embodied systems combine global aerial coverage with local ground-level sensing and interaction, providing complementary information for search and rescue, disaster response, infrastructure inspection, and autonomous navigation. However, integrating heterogeneous observations under large viewpoint changes, scale gaps, asymmetric occlusions, and inconsistent reference frames remains challenging for MLLMs. Existing benchmarks often evaluate platforms, views, or capabilities in isolation. To address this gap, we introduce AirGroundBench, a dataset and benchmark for evaluating perception, cross-agent alignment, spatial reasoning, and embodied action in heterogeneous air-ground environments. It contains 13 simulated and real-world scenarios, 20 collaboration configurations, 1,221 synchronized aerial-ground observations, over 46K VQA questions, and 115 closed-loop VLN trajectories across 10 tasks. Structured object identities, coordinates, and geometric annotations support fine-grained analysis. Evaluations of over 20 proprietary, open-source, and spatial reasoning-oriented MLLMs reveal substantial challenges in alignment, reasoning, and action. Fine-tuning Qwen3.5 and LLaVA-OneVision improves in-domain performance and shows promising transfer to external benchmarks and real-world observations, highlighting the value of AirGroundBench for evaluation and capability learning.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "AirGroundBench: MLLM 공중-지상 임베디드 벤치마크"
+        }
+      ]
+    },
+    "2607.25219": {
+      "arxiv_id": "2607.25219",
+      "paper_title": "SONG: A Scenario-Driven Benchmark for Visual Social Navigation",
+      "abstract": "Visual navigation in populated environments requires robots to give way to pedestrians and respect their social space. Yet existing benchmarks cannot adequately measure this capability: many simplify scenes into 2D planes, while their 3D counterparts often lack moving human avatars or offer limited visual realism and little variation in pedestrian behavior. To address this gap, we introduce SONG, a scenario-driven benchmark for visual social navigation. SONG features 203 indoor scenes and 247 human avatars represented using 3D Gaussian splatting (3DGS), along with a library of 20 common social motions. These assets are composed into diverse social scenarios through pedestrian activity sequences generated by a vision-language model conditioned on scene semantics. Of the 1,029 test episodes, 629 isolate pedestrian encounters, bottleneck passage, or group navigation. The other 400 evaluate crowd navigation on longer routes with background pedestrians. Across five policies, fine-tuning on expert demonstrations from both populated and pedestrian-free scenes yields absolute gains of 5.6% to 25.4% in overall success rate over fine-tuning on pedestrian-free demonstrations alone. The strongest of the five policies we evaluate succeeds in 64.6% of isolated encounters but only 12.5% of crowd navigation episodes. Across nine scenarios at three physical sites, the robot's success rate rises from 11.1% before fine-tuning to 75.6% afterward. Consistent gains in simulation and physical trials position SONG as a benchmark for advancing real-world social navigation.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:22Z",
+      "input_sha256": "01f7c8a7854271c5d4abe4edf613aef6efe3ee366497e0bf9c5803fa5bbd08a1",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "시각 사회적 내비게이션 벤치마크, LLM 평가 여부 불명확"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -144455,10 +144779,30 @@
         "2612.34004",
         "2612.34210",
         "2612.34231",
-        "2612.34255"
+        "2612.34255",
+        "2612.34275",
+        "2612.34281",
+        "2612.34382",
+        "2612.34399",
+        "2612.34617",
+        "2612.34691",
+        "2612.34946",
+        "2612.35089",
+        "2612.35119",
+        "2612.35160",
+        "2612.35195",
+        "2612.35202",
+        "2612.35346",
+        "2503.03750",
+        "2503.08823",
+        "2507.19684",
+        "2604.09678",
+        "2604.25361",
+        "2606.28049",
+        "2607.25219"
       ],
-      "calls": 23,
-      "cost_usd": 1.661
+      "calls": 24,
+      "cost_usd": 1.7307
     }
   },
   "reaudits": [
