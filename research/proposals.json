@@ -96242,22 +96242,18 @@
     "2609.32413": {
       "arxiv_id": "2609.32413",
       "paper_title": "IChart2Code: Benchmarking Multimodal Large Language Models for Interactive Chart Code Generation",
-      "abstract": "Interactive chart code generation requires models to reproduce a reference chart's appearance and underlying data and correctly implement the state changes triggered by specified user interactions. Existing chart-to-code benchmarks focus on static outputs and lack task representations or evaluation protocols for interaction specification, browser execution, and post-interaction verification. We introduce IChart2Code, a benchmark comprising 377 tasks across 20 chart forms and 13 data families, with 1209 interaction requirements in six families. Each task provides a reference screenshot, task-local data, and natural-language interaction requirements, with executable HTML/JavaScript code as the target output. We further develop a browser-based evaluation protocol with an Executability gate and three rubric-guided dimensions: Data Fidelity, Static Visual Correctness, and Interaction Correctness. The protocol tests runtime viability, consistency with task-local data, fidelity of the initial rendering to the reference screenshot, and interaction-induced state changes in a sandboxed browser. A rubric-guided MLLM judge evaluates task-specific items for the three scored dimensions using the collected browser observations and achieves an overall item-level F1 score of 0.8844 against adjudicated human labels. We also propose TRAIL, a trajectory-guided dual-agent framework for interactive chart code generation. An Inspector derives task-specific inspection checks, executes them in the browser, and uses the resulting trajectories to diagnose failures and produce structured repair feedback. Averaged across four MLLMs, TRAIL improves the four evaluation dimensions over direct prompting by 7.89, 4.98, 3.45, and 4.47 percentage points, respectively.",
-      "paper_updated": "2026-09-29T00:00:00Z",
-      "created_at": "2026-10-19T13:45:34Z",
-      "input_sha256": "45e37191f3a24009df404d862085599d8410790d9ca18a32c11c1511b7311b5c",
-      "version": 4,
+      "abstract": "Interactive chart code generation requires models to reproduce a reference chart's appearance and underlying data and correctly implement the state changes triggered by specified user interactions. Existing chart-to-code benchmarks focus on static outputs and lack task representations or evaluation protocols for interaction specification, browser execution, and post-interaction verification. We introduce IChart2Code, a benchmark comprising 377 tasks across 20 chart forms and 13 data families, with 1209 interaction requirements in six families. Each task provides a reference screenshot, task-local data, and natural-language interaction requirements, with executable HTML/JavaScript code as the target output. We further develop a browser-based evaluation protocol with an Executability gate and three rubric-guided dimensions: Data Fidelity, Static Visual Correctness, and Interaction Correctness. The protocol tests runtime viability, consistency with task-local data, fidelity of the initial rendering to the reference screenshot, and interaction-induced state changes in a sandboxed browser. A rubric-guided MLLM judge evaluates task-specific items for the three scored dimensions using the collected browser observations and achieves an overall item-level F1 score of 0.8926 against adjudicated human labels. We also propose TRAIL, a trajectory-guided dual-agent framework for interactive chart code generation. An Inspector derives task-specific inspection checks, executes them in the browser, and uses the resulting trajectories to diagnose failures and produce structured repair feedback. Averaged across four MLLMs, TRAIL improves the four evaluation dimensions over direct prompting by 7.89, 4.97, 3.45, and 4.47 percentage points, respectively.",
+      "paper_updated": "2026-12-23T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "차트 코드 생성 MLLM 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "대화형 차트 코드 생성 벤치마크·평가 프로토콜 제안"
+          "reason": "인터랙티브 차트 코드 생성 MLLM 벤치마크 제안"
         }
       ]
     },
@@ -140067,6 +140063,348 @@
           "reason": "딥서치 명확화 평가 벤치마크 DISCOBench 신규 제안"
         }
       ]
+    },
+    "2608.25377": {
+      "arxiv_id": "2608.25377",
+      "paper_title": "CompanionHarm: A Multi-Turn Benchmark for Detecting Harms in Real-World AI Companion Conversations",
+      "abstract": "As AI companions become increasingly embedded in everyday life, there is an urgent need to detect risky model behaviors that emerge in social and emotional human-AI interactions. Yet research in this area is constrained by the lack of real-world, multi-turn conversational datasets for operationalizing and evaluating relational and contextual harms. In this work, we introduce CompanionHarm, a publicly available benchmark dataset comprising 2,111 real-world, multi-turn conversations between users and the AI companion Replika. 7,016 AI utterances were annotated independently by three annotators across 13 harmful AI behavior categories grounded in a taxonomy of AI companion harms. The dataset includes both aggregated and annotator-level labels to support model evaluation and systematic disagreement analysis. Evaluations of seven large language models (LLMs) show that harm detection remains challenging; for full-codebook GPT-5.5, preceding context improves macro-F1 and macro recall over target-only classification, while reducing accuracy. We also find substantial annotator disagreement regarding context-dependent harmful behaviors, with disagreement varying by annotators' political affiliation, utterance length, and the utterance's position in a conversation. Together, CompanionHarm provides a foundation for detecting socio-emotional harms in multi-turn human-AI conversations and for rigorously examining how such harms are interpreted by both humans and LLMs.",
+      "paper_updated": "2026-12-23T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "AI 동반자 대화 유해 행동 탐지용 공개 벤치마크 데이터셋 제안"
+        }
+      ]
+    },
+    "2612.31455": {
+      "arxiv_id": "2612.31455",
+      "paper_title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+      "abstract": "Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation generation exemplifies this challenge, yet its evaluation remains difficult. Existing benchmarks assess multiple quality dimensions, but aggregate scores can obscure capability-specific failures, while basic validity checks offer limited differentiation among stronger systems. We introduce DeskEval-Slides, a production-aligned benchmark comprising 192 full-deck generation tasks across eight application domains, balancing alignment with real-world request distributions and diverse capability coverage. To enable fine-grained diagnosis, we develop an evidence-grounded evaluation hierarchy. Following an initial validity gate (L0), it assesses structural quality (L1), content reliability (L2), and visual quality (L3). The levels represent progressively demanding criteria rather than strict sequential filters. The evaluation draws on editable structures, rendered layouts, source materials, and visual judgments. Traceable diagnostics, severity-aware penalties, and deduplication support interpretable capability scores. Experiments across twelve agent configurations reveal distinct strengths across evaluation levels, including visual differences among systems with complete file validity. Across all valid presentations, cumulative coverage of evaluator-reported quality issues increases from 50.4% at L1 to 98.4% across all levels. Expert annotations and controlled content perturbations further support the evaluator's utility. DeskEval-Slides thus establishes a production-aligned benchmark for fine-grained capability profiling and actionable failure analysis beyond basic file validity. Project page: https://workbuddybench.com/deskeval-slides.html",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "프레젠테이션 생성 에이전트 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.31466": {
+      "arxiv_id": "2612.31466",
+      "paper_title": "AI Harms: Taxonomy, Dataset and Real-World Map",
+      "abstract": "Artificial intelligence (AI) harms are increasingly reported worldwide, yet evidence remains scattered across news reports. Existing resources largely rely on manual curation, focus on incidents rather than harms, and do not systematically map their locations. We present the first automated AI Harm Map, a public global map that geolocates reported AI harms by country of reporting, not necessarily where they occur. It is built on a harm-centered taxonomy anchored to 56 cases collected and verified by the Ethical AI Alliance and 1,162 human-annotated harm reports. Automated retrieval, keyword-based filtering, and LLM classification over a 2021-2026 news corpus yield 2,470 AI harm cases. We also introduce PHTKG, a provenance-aware Hypergraph Temporal Knowledge Graph that models multi-role relationships, temporal dynamics, and evidence reliability. On a chronological held-out benchmark of 174 events, PHTKG outperforms the strongest of seven graph and hypergraph baselines by 7.4 AUC points. Its enriched output powers the interactive map, which geolocates 2,325 cases across 80 countries; 145 cases cannot be assigned to a single country. The map reveals substantial geographic variation: weapons-related harms are the least US-centered category (30% US, compared with 51-65% for other categories) and cluster in conflict-affected regions, including Iran, Palestine, Russia, and Ukraine. These patterns persist when considering only locations explicitly named in reports. The research project is available at https://basiralab.github.io/AI-Harm-Map/, and the interactive map at https://ethicalaialliance.org/ai-harm-map.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "AI 피해 분류·데이터셋이나 LLM 평가 벤치마크 여부 불명확"
+        }
+      ]
+    },
+    "2612.31527": {
+      "arxiv_id": "2612.31527",
+      "paper_title": "Advances in Visual Document Retrieval: Architectures, Benchmarks, and Challenges",
+      "abstract": "Visually rich documents, such as annual reports or scientific papers, encode meaning not only in text, but also in layout, tables, and figures, whose information is not completely extracted with OCR (Optical Character Recognition) inclusive pipelines. Traditional retrieval pipelines that depend on OCR, layout detection, and text chunking are inherently lossy, discarding or distorting exactly the visual evidence that users need. This book chapter discusses the emerging field of Visual Document Retrieval (VDR), which bypasses OCR entirely by embedding document page images directly through vision-language models. We trace the progression from text embeddings through layout-aware models (LayoutLM), contrastive vision-language alignment (CLIP), OCR-free document understanding (Donut), and few-shot multimodal reasoning (Flamingo). We then present a detailed analysis of three architectural approaches that define the current design space. Multi-vector late interaction (ColPali and derivatives) retains per-patch embeddings for fine-grained matching. Dense single-vector embedding (DSE family) compresses each page into a single vector, and unified dual-mode retrieval (jina-embeddings-v4) supports both from a single model. We compare these models on the different benchmarks. We identify persistent challenges, including limited sub-page grounding, multilingual degradation, and a significant gap between visual and textual reranking effectiveness. We conclude by surveying six research frontiers likely to shape the next generation of visual document retrieval.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "시각 문서 검색 서베이, 새 벤치마크 제안 아님"
+        }
+      ]
+    },
+    "2612.31592": {
+      "arxiv_id": "2612.31592",
+      "paper_title": "ParaGen-Bench: A Benchmark for Neural Network Parameter Generation",
+      "abstract": "Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development. To close this gap, we introduce ParaGen-Bench, the first benchmark for neural network parameter generation, covering image classification, text classification, image segmentation, reasoning, coding, multimodal understanding, and reinforcement learning. It comprises 44,000 trained checkpoints across 41 architectures and 29 datasets, each paired with 50 paraphrased prompts and structured metadata capturing training trajectories and hyperparameters. We conduct a comprehensive evaluation of eleven representative methods spanning three paradigms: diffusion-based, hypernetwork-based, and large language model (LLM)-conditioned approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective LLM-instructed parameter generation (LPG), a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "파라미터 생성 벤치마크, LLM 평가 대상 여부 불명확"
+        }
+      ]
+    },
+    "2612.31653": {
+      "arxiv_id": "2612.31653",
+      "paper_title": "Can LLMs Translate What Words Don't Say? A Difficulty-Stratified Evaluation of Bangla Idiom Translation",
+      "abstract": "Idiomatic expressions pose a persistent challenge in machine translation due to their non-compositional semantics, cultural grounding and contextual dependence. Despite recent advances in large language models (LLMs), idiomatic translation remains underexplored in under-resourced languages such as Bangla. We introduce the Bangla Idiom Translation Corpus (BIT-Corpus), a human-centered, difficulty-stratified benchmark for Bangla-to-English idiom translation, comprising 2,023 contextualized entries with 12,138 human annotations, including 6,069 independent English translations and 6,069 difficulty judgments, complemented by 2,023 human-written Romanized Bangla sentences and 2,023 native-speaker-verified Chittagonian dialect sentences. We evaluate eight LLMs across eight prompting strategies alongside two neural machine translation baselines using thirteen automatic metrics, complemented by 6,000 human evaluation ratings spanning figurative adequacy, fluency, hallucination and omission. Our results reveal that even with explicit idiomatic knowledge, Hard idioms score 0.078-0.084 COMET points below Easy idioms across linguistic representations. Prompting effectiveness varies across input representations and difficulty levels. Furthermore, COMET reverses human translation preferences in 10.7% of within-context comparisons, compared with 19.7% for BLEU, highlighting the limitations of automatic evaluation. BIT-Corpus provides a human-grounded foundation for investigating figurative meaning preservation across linguistic variations.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "벵골어-영어 관용구 번역 벤치마크, 영어 포함"
+        }
+      ]
+    },
+    "2612.32039": {
+      "arxiv_id": "2612.32039",
+      "paper_title": "SMG-QA: A Benchmark for Fine-Grained Micro-Gesture Evolution Understanding with Large Vision-Language Models",
+      "abstract": "Micro-gestures (MGs) are essential for decoding subtle emotional cues. MG semantics are largely embedded in their evolution. Despite recent advances in large Vision-Language Models (VLMs), their applications to MG analysis are predominantly confined to coarse action recognition. Without tailored benchmarks, it remains unclear whether VLMs can understand fine-grained MG evolution. To address this gap, we introduce SMG-QA, a benchmark specifically designed to evaluate fine-grained MG evolution understanding with VLMs. SMG-QA includes a dataset, SMG 2.0, which decomposes each MG into seven semantic dimensions that jointly specify its complete motion process, covering both macro-level motion attributes and micro-level hand details. SMG-QA contains 14,220 question-answer pairs and 3,365 single-choice questions, supporting both instruction-based fine-tuning and systematic evaluation. To enhance VLMs' sensitivity, we propose a SpatioTemporal Dynamic Cue-Guided fine-tuning framework that injects skeleton-derived motion intensity cues into visual tokens, guiding the model toward informative body regions and temporal changes, and also examine how each semantic dimension responds to dynamic cues. Extensive experiments on representative VLMs show that current models still struggle with fine-grained MG evolution understanding, while fine-tuning with SMG-QA and the proposed cue-guided framework improves overall performance. Source code and the dataset will be made available.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 미세 제스처 이해 벤치마크, 언어 제한 없음"
+        }
+      ]
+    },
+    "2612.32087": {
+      "arxiv_id": "2612.32087",
+      "paper_title": "MedBiasBench: Medical Question Benchmark for LLM Bias Estimation",
+      "abstract": "Large language models (LLMs) are rapidly integrated into clinical workflows, but biases inherited from their training data can lead to inequitable medical recommendations. Existing bias evaluations are model-specific or single-axis, and cannot automatically assess newly released LLMs. We introduce MedBiasBench, a medical benchmark for automatically estimating demographic and social bias in LLMs, comprising 261 clinical prompts written by experts across six bias categories (including gender, age, race, disability, occupation, and other). Two clinical experts labeled five responses per prompt from four LLMs as biased, unbiased or inconclusive, yielding 5,220 annotated instances. We frame bias detection as three-way classification and benchmark automated detectors under a leave-one-LLM-out protocol that measures generalization to unseen LLMs. A stacking meta-classifier performs best (macro-F1 0.74), which is enough to detect generic bias trends in unseen LLMs. Applied to GPT-5 and Gemini 2.5 Flash, the automated bias detector yields bias profiles at no additional manual annotation cost. Our benchmark and code is publicly available at https://github.com/raduionescu/MedBiasBench/.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "의료 LLM 편향 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.32104": {
+      "arxiv_id": "2612.32104",
+      "paper_title": "Unifying Medical Vision-Language Learning Across Imaging Modalities in Vietnamese: A Multimodal Dataset and Benchmark",
+      "abstract": "Medical report generation has advanced rapidly with Vision-Language Models (VLMs), yet progress remains constrained by the scarcity of high-quality paired medical image-report data, particularly for low-resource languages. Existing datasets are largely modality-specific, covering X-ray, CT, or MRI individually rather than jointly, while PET/CT remains underrepresented. Many are also assembled from figure screenshots rather than native DICOM studies from routine clinical practice, limiting their clinical fidelity. To address these limitations, we introduce ViMed-Rad, a large-scale multimodal radiology dataset jointly covering four imaging modalities: X-ray, CT, MRI, and PET/CT. ViMed-Rad comprises 93,781 clinical studies paired with Vietnamese reports authored by radiologists, including 62,148 X-ray, 13,247 CT, 12,010 MRI, and 6,376 whole-body PET/CT studies. All studies are native DICOM acquisitions exported from hospital PACS archives, retaining acquisition metadata and spanning diverse anatomical regions and imaging protocols. Building on ViMed-Rad, we establish ViMed-Bench, a unified benchmark coupling clinical report generation and report-grounded VQA with a framework integrating modality-specific visual representations into a shared language generation space, so a single model serves all four modalities. Benchmarking existing medical VLMs reveals substantial performance gaps across imaging types, particularly for underrepresented modalities, and consistent degradation when reports are generated in Vietnamese. Experiments show the proposed framework accommodates heterogeneous planar, volumetric, and functional-anatomical imaging within one model, outperforming baselines across all four modalities while retaining most of the accuracy of modality-specific counterparts, providing a scalable foundation for multi-modality medical VLMs.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "베트남어 보고서 중심 벤치마크, 한국어/영어 아님"
+        }
+      ]
+    },
+    "2612.32301": {
+      "arxiv_id": "2612.32301",
+      "paper_title": "Can MLLMs Read What Humans Can? Benchmarking Human-Aligned Chinese Text Recovery in AI-Generated Visual Content",
+      "abstract": "Text-to-image generation models are increasingly used to create text-rich visual content such as posters, advertisements, and promotional materials. However, rendered text in these images often exhibits generation-induced visual corruption, such as distorted strokes, fused components, and malformed or non-standard glyphs. Although many imperfect Chinese text regions remain readable to humans despite deviating from standard written forms, the same corruptions can trigger three representative MLLM failure modes: glyph confusion, language-prior over-guessing, and structure-matched confusion. This creates an underexplored evaluation gap: whether multimodal large language models (MLLMs) can recover human-readable intended text from imperfectly generated visual text. We introduce GenRead-CN, a benchmark for human-aligned Chinese text recovery in AI-generated visual content. It contains 5,563 human-calibrated text regions from AI-generated posters, each paired with a local crop, full poster, bounding box, and corrected transcription. We design three tasks: open-ended text recovery, controlled text selection, and feedback robustness, assessing direct transcription, fine-grained candidate discrimination, and stability under user-guided revision. Human evaluation results show that the corrupted text regions remain highly readable to human participants, while current MLLMs still lag behind humans on sampled subsets. Experiments further show that both MLLMs and OCR-oriented baselines struggle with generation-corrupted Chinese text. Poster context improves open-ended recovery for all evaluated MLLMs, but can hurt controlled selection when candidate answers differ in subtle character-level details. Feedback robustness experiments further reveal unstable revision behavior. These findings reveal a gap between human readability and current model visual reading ability.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "중국어 텍스트 복원 과제로 한정된 벤치마크"
+        }
+      ]
+    },
+    "2612.32316": {
+      "arxiv_id": "2612.32316",
+      "paper_title": "MarketChartBench: Evaluating Complete Numerical Claim Extraction from Market Reports",
+      "abstract": "Reliable reuse of numerical information from market reports requires keeping the reported value together with its context, such as its measure, unit and period. We introduce MarketChartBench, an open-ended numerical extraction benchmark of 40 pages from venture capital and institutional reports, with 523 human-reviewed reference records. Eight multimodal models extract complete records: value, scale, unit, period, qualifier and claim type. On average, the eight models find 98% of the reference values, but complete-record F1, which counts an answer only if every field is correct, averages 0.73 (range 0.67 to 0.78). Period errors are the main source of incorrect or incomplete matched answers: 77% of them have a wrong or missing period. Under the benchmark's scoring categories, unsupported answers are rare. A more detailed period instruction reduced the share of answers with no period for all eight models, but did not consistently improve complete-record recall. Higher API costs were not consistently associated with higher scores. Cloud OCR finds slightly more of the reference values, yet two models given its text returned fewer complete records than when they read the page image. These results separate locating a number from extracting a complete numerical claim, with implications for automated financial and market research workflows.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "시장 보고서 수치 추출 멀티모달 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.32435": {
+      "arxiv_id": "2612.32435",
+      "paper_title": "A Concept-Based Interpretability Benchmark for Pathology Foundation Models",
+      "abstract": "Pathology foundation models are usually compared by downstream accuracy, which can hide differences in what their representations encode and what downstream predictors use. Existing concept-based methods often use concepts or explanations that depend on the model being analysed, which makes direct cross-model comparison difficult. We introduce a model-independent framework that compares foundation models using the same predefined pathology concepts. We derive 23 morphology factors from structured pathology reporting standards and ground them in 9,672 caption-asserted factor-panel examples from 4,586 open-access articles. Using factor-specific probes on 21 frozen encoders, comparing vision-only and vision-language models, we measure factor accessibility, or how well each factor can be linearly recovered from a representation. Encoders differ in both overall accessibility and their factor-level profiles, and models with similar overall accessibility can differ substantially in which factors are most accessible. We then remove factor-associated information using the corresponding factor directions and measure factor sensitivity, or how much downstream performance changes after removal. Across nine melanoma and colorectal prediction settings, accessibility is only weakly related to sensitivity, and sensitivity patterns are consistent across retraining but differ across encoders and tasks. Finally, we build a factor concept bottleneck that predicts from the 23 factor scores alone, allowing each prediction to be inspected as a sum of named factor contributions. Our framework therefore provides a common concept space for comparing both what foundation models represent and what factor-associated information downstream predictors are sensitive to, turning concept-based interpretability into a tool for comparative foundation-model analysis.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "병리 파운데이션 모델 해석성 벤치마크, 언어 모델 해당 불명"
+        }
+      ]
+    },
+    "2612.32481": {
+      "arxiv_id": "2612.32481",
+      "paper_title": "Where Preference Signals Vanish: A Difficulty-Aware Diagnosis of Visual Preference Evaluation",
+      "abstract": "Visual preference evaluation is a key component in aligning text-to-image models with human preferences. However, dataset-level aggregate scores can conceal performance differences across image-pair difficulty levels and the availability of definite reference preferences. To address this limitation, we propose VisPrefDiag, an instance-level, difficulty-aware diagnostic framework that analyzes visual preference evaluation in terms of instance difficulty, evaluator performance, and challenging cases. It comprises three components: (1) VisPrefDiag-Stratify, which first defines operational Hard/Mid/Easy regions using benchmark rank gaps and then examines difficulty under explicit annotations in two source subsets, retaining their respective difficulty criteria; (2) VisPrefDiag-Eval, which compares evaluators, judging strategies, and model scales across difficulty levels, while reporting the coverage of resolved reference preferences; and (3) VisPrefDiag-Probe, which examines annotator-reported reasons for unresolved judgments and how evaluator output margins and held-out probability prediction quality vary with difficulty.We analyze 6,399 ImageReward pairs, 4,453 human-annotated units, and 1,500 Pick-a-Pic pairs. HPSv2 accuracy drops from 76.96% (Easy) to 60.56% (Hard). Easy exceeds Hard across all 15 human-subset and 11 Pick-a-Pic VLM configurations. Resolved A/B coverage falls from 87.2% (Easy) to 30.1% (Hard) in the human subset. Among raw unresolved judgments, 89.2% report visible differences without a clear winner, comparable flaws, or cross-dimensional trade-offs. One evaluator shows higher Brier score and log loss on Hard than Easy pairs. These results support reporting stratified performance, reference coverage, and probability prediction quality.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "시각 선호 평가 진단 프레임워크, 재사용 자원 불명확"
+        }
+      ]
+    },
+    "2612.32646": {
+      "arxiv_id": "2612.32646",
+      "paper_title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+      "abstract": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that people have forgotten. Yet everyday life is full of familiar routines whose details change from day to day. An assistant must distinguish these similar experiences and recall the right one when needed. Existing benchmarks rely on recorded histories, whose routines are fixed and which are costly to extend, leaving a key question open: can memory methods recognize daily routines and detect deviations as similar days accumulate? To answer it, we present EgoSandbox, a scalable framework that composes multi-day egocentric histories from existing recordings according to configurable schedules and automatically generates grounded question-answer pairs. With it, we build EgoDays, a benchmark that follows five profiles for 28 days each and contains 1,000 questions. Experiments show that the best memory method reaches only 43.4% accuracy, versus 77.7% with the evidence frames given. Further analysis reveals that memory methods struggle to identify the right day among many similar ones, even when relevant evidence is retained. We hope EgoSandbox and EgoDays open a path toward assistants that remember not only what happens every day, but also what makes each day different.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에고센트릭 어시스턴트 메모리 벤치마크 EgoDays 제안"
+        }
+      ]
+    },
+    "2612.32716": {
+      "arxiv_id": "2612.32716",
+      "paper_title": "AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?",
+      "abstract": "Auditing agent traces poses a fundamental disclosure dilemma: full traces expose sensitive user and operational data, whereas generic sanitization can strip the exact evidence needed to verify a specific claim. We introduce AuditTraceBench, a benchmark studying what trace evidence an external auditor needs. For each audit question, the trace owner releases a selected trace view, and the auditor returns a cited verdict or abstains. A scorer grades each response against hidden ground-truth references that neither the selector nor the auditor can see. AuditTraceBench compiles six public trace sources into 518 claims across seven disclosure views. Evaluating frontier models reveals three findings. First, selecting evidence for the specific question releases less than half as much trace data as keeping only generic trace metadata (such as tool names and timing), yet yields more supported answers with no unsupported guesses. Second, even without hand-written rules, a general LLM selector outperforms keyword-matching and fixed-priority baselines under the same disclosure limits. Third, in counterfactual robustness tests where trace edits flip ground-truth verdicts, an auditor reverses every verdict accurately yet still fails citation requirements on a third of responses. Effective agent-trace audits must therefore tailor disclosure to the audit question and evaluate citation support, abstention, and disclosure size jointly.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 트레이스 감사 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.32905": {
+      "arxiv_id": "2612.32905",
+      "paper_title": "Mind the Space: Benchmarking Spatial State Evolution in Video World Models",
+      "abstract": "A generated video can depict the requested action while failing to realize its spatial consequences. We introduce MTS-Bench (Mind the Space Benchmark), which evaluates this distinction through interventions whose task-supported spatial consequences are not fully narrated in the prompt. Its 337 curated cases pair image-to-video (I2V) and text-to-video (T2V) formulations across scene, view, and coupled motion. Case-specific rubrics assess initial-state fidelity, instruction execution, consequence prediction, temporal consistency, and endpoint completion. We evaluate nine I2V and eight T2V generators on a fixed 150-case subset, using a VLM scorer audited against blinded human ratings and selectively calibrated by dimension. The highest-scoring generator obtains 80.2 on instruction following and 56.2 on consequence prediction in I2V; the corresponding T2V scores are 77.2 and 62.4 (out of 100). Matched qualitative examples expose action without the required spatial change, while dimension profiles distinguish generators with similar aggregate scores. Evaluator analysis further shows that strong agreement with aggregate rankings can coexist with weak discrimination between videos. MTS-Bench makes intervention-induced spatial evolution an explicit, diagnosable evaluation target for video world models. We release all the code and results at https://mts-bench.github.io/.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "비디오 월드 모델 공간 변화 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.33010": {
+      "arxiv_id": "2612.33010",
+      "paper_title": "BenchPress: Evaluation Planning with Cognitive-Ability Tags Aligned to LLM Benchmark Score Patterns",
+      "abstract": "As the ecosystem for evaluating Large Language Models (LLMs) expands, selecting the right benchmarks has become a decision-making bottleneck. While existing leaderboards and frameworks partially alleviate this, they do not directly support constructing evaluation sets tailored to specific user objectives or interpreting the subsequent results. This leaves model evaluation reliant on post-hoc, benchmark-centric choices, significantly increasing the burden of evaluation design. In this paper, we propose BenchPress, a system that generates and refines benchmark classification criteria through an LLM-driven, closed-loop cognitive-ability tagging pipeline. BenchPress structures diverse benchmarks into a cognitive-ability-centric taxonomy. When a user selects a target ability, the system automatically constructs a customized evaluation dataset. By providing associated model references and quantitative scoring criteria, BenchPress enables a seamless workflow from dataset construction to result interpretation. Our ability-based tags effectively classify existing benchmarks, and the accompanying web interface allows users to efficiently explore customized benchmark sets and reference scores matching their specific evaluation goals. A demo video is available at https://youtu.be/zF_kGEbVKsI.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "벤치마크 선택·구성 시스템, 새 평가자료 여부 불명확"
+        }
+      ]
+    },
+    "2612.33038": {
+      "arxiv_id": "2612.33038",
+      "paper_title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
+      "abstract": "Agent memories go stale as the world changes, and every deletion in a harness acts at an object (one fact), event (one message), or association (file or group) granularity. When a granularity bundles outdated and valid facts, deleting it erases valid memory too, yet existing benchmarks rarely isolate granularity from policy. We introduce AgentForgetBench, spanning three natural streams (Lichess, Open Food Facts with simulated compaction, Pokemon Showdown), synthetic worlds, and three deployed-store audits (Graphiti mixing, MemMachine derived deletion, Mem0 editing). It holds policy proposals fixed across granularities and separates target removal from collateral loss on GLM-5.3 Flash, Muse Spark 1.3, and Qwen 3.5 9B. We find: (1) summary compaction causes retrieval loss even lossless rewriting cannot fix; (2) when an LLM edits multi-fact Mem0 entries, default prompts break down after three updates, whereas appending an explicit rule to update only changed facts lifts clean updates while keeping untouched facts; and (3) across four policies in synthetic worlds, granularity shifts outcomes more than policy choice, flips top rankings, and has no universal winner. Agent memory systems need traceable summaries and adaptive deletion scope, while forgetting benchmarks should declare deletion granularity and report targets, valid siblings, and collateral together. GitHub Repo: https://github.com/QCLyu/agentforgetbench.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "에이전트 메모리 삭제 단위 평가 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.33040": {
+      "arxiv_id": "2612.33040",
+      "paper_title": "SpecuSpace: A Controlled Benchmark for Spatial Reasoning with Mirror Reflections",
+      "abstract": "Spatial reasoning in vision-language models (VLMs) assumes that every object instance in an image is a physical object. A mirror breaks this assumption, and two mirrors break it many times over. We introduce SpecuSpace, a benchmark for spatial reasoning with reflections, with 14.3K questions over 20 subtasks in five dimensions on lab RGB-D recordings and in-the-wild photos. Its core is a controlled testbed in which mirror angle, object density and viewpoint change one at a time while each object arrangement stays in place, so that the effect of the reflections can be isolated. Between two mirrors, open-weight VLMs often report twice the objects that are there. They almost always register that some objects are reflections, yet count reflections as objects, even on frames where they label each marked reflection correctly, and the over-count grows with the reflected copies regardless of model scale or reasoning. The newest proprietary models are far more accurate but still over-count as the copies multiply. Graying out both mirrors almost removes the over-count, which locates its cause in the reflected instances. GeoProbe, a suite of training-free probes that give frozen VLMs increasingly explicit geometry, tests this diagnosis beyond the controlled frames. A hint, a depth map or the reflector outline leaves the over-count in place, and only the probe that marks which instances are virtual removes it, cutting the share of answers that double the count from 62% to 4%.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:58Z",
+      "input_sha256": "0c4c9fa231ca36f78c8b654ea50ae76387dccb03deb43539db55edc1cef32c59",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "거울 반사 공간 추론 VLM 벤치마크 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -143717,10 +144055,30 @@
         "2604.11307",
         "2604.25256",
         "2606.01247",
-        "2606.27669"
+        "2606.27669",
+        "2608.25377",
+        "2609.32413",
+        "2612.31455",
+        "2612.31466",
+        "2612.31527",
+        "2612.31592",
+        "2612.31653",
+        "2612.32039",
+        "2612.32087",
+        "2612.32104",
+        "2612.32301",
+        "2612.32316",
+        "2612.32435",
+        "2612.32481",
+        "2612.32646",
+        "2612.32716",
+        "2612.32905",
+        "2612.33010",
+        "2612.33038",
+        "2612.33040"
       ],
-      "calls": 21,
-      "cost_usd": 1.5202
+      "calls": 22,
+      "cost_usd": 1.5888
     }
   },
   "reaudits": [
