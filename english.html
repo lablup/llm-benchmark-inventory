@@ -8,8 +8,9 @@
     <title>영어 벤치마크 · LLM 벤치마크 인벤토리</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
-    <link rel="stylesheet" href="./styles.css?v=20261021-icons">
+    <link rel="stylesheet" href="./styles.css?v=20261203-search">
     <script src="./inventory-data.js" defer></script>
+    <script src="./english-copy.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body class="detail-page" data-language="en" data-ui-language="ko">
@@ -54,11 +55,28 @@
               <a href="./serving.html">서빙</a>
             </div>
           </div>
-          <div class="controls">
+          <div class="controls controls--inventory">
             <label class="search">
               <span class="sr-only">벤치마크 검색</span>
               <span aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="이름, 평가 축, 설명으로 검색" autocomplete="off">
+              <input id="search-input" type="search" placeholder="이름, 분류, 평가 축, 키워드(예: 에이전트, 레드팀, 보안) 검색" autocomplete="off">
+            </label>
+            <label>
+              <span class="sr-only">분류</span>
+              <select id="category-filter">
+                <option value="">분류 · 전체</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">정렬 기준</span>
+              <select id="sort-select">
+                <option value="category">정렬 · 분류별</option>
+                <option value="relevance">정렬 · 키워드 관련도순</option>
+                <option value="name-asc">정렬 · 이름순 (가나다 · A–Z)</option>
+                <option value="name-desc">정렬 · 이름 역순</option>
+                <option value="commercial">정렬 · 상업적 이용 가능 우선</option>
+                <option value="lmeval">정렬 · lm-eval 지원 우선</option>
+              </select>
             </label>
             <label>
               <span class="sr-only">상업적 이용 조건</span>
@@ -80,6 +98,7 @@
               </select>
             </label>
           </div>
+          <div id="keyword-bar" class="keyword-bar" role="group" aria-label="주제 키워드 필터"></div>
           <div class="results-meta">
             <p role="status" aria-live="polite" aria-atomic="true"><strong id="result-count">0</strong>개의 벤치마크</p>
             <div class="data-links">
@@ -87,6 +106,7 @@
               <button id="reset-filters" type="button">필터 초기화</button>
             </div>
           </div>
+          <div id="scope-hint" class="scope-hint" hidden></div>
           <div id="benchmark-grid" class="benchmark-list"></div>
           <div id="empty-state" class="empty-state" hidden>
             <p>조건에 맞는 벤치마크가 없습니다.</p>
