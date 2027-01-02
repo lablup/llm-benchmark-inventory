@@ -136893,6 +136893,366 @@
           "reason": "기존 벤치마크 기반 프라이버시 평가 분석, 신규 자원 불분명"
         }
       ]
+    },
+    "2612.18841": {
+      "arxiv_id": "2612.18841",
+      "paper_title": "How Much Perceptual Information Does a Question Need? A Cumulative Textual-Information Audit of Multimodal Benchmarks",
+      "abstract": "A multimodal benchmark score mixes questions that need the image or audio with questions that can be answered without it. Benchmarks that screen out text-answerable questions treat this as a yes-or-no check; they do not tell how much of the image or audio a question needs. We measure this for each question by giving text-only language models more and more description of the media: none, the words it contains (OCR or speech transcripts), a short caption, and a detailed caption. A question's level is the lowest of these by which at least three of five models have answered correctly, or level 4 if fewer than three ever do. Across ten image and audio benchmarks, 19.4% of questions need no description at all, including about a third of MMMU-Pro and a fifth of MMStar, two benchmarks that were already screened. The level also predicts how much multimodal models gain from the real media. Pooled across nine benchmarks, five models gained 36.6-68.9 points on questions at levels 1 and 2, but only 4.9-21.8 points at levels 0 and 4. Benchmarks should therefore report accuracy by level; we release per-question levels and per-model results.",
+      "paper_updated": "2026-12-14T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티모달 벤치마크 질문별 수준 감사, 수준 데이터 공개"
+        }
+      ]
+    },
+    "2612.19037": {
+      "arxiv_id": "2612.19037",
+      "paper_title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+      "abstract": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing PCB schematic artifacts from images requires several capabilities together. The model must first recognize the hundreds of visual elements in the reference image, including circuit symbols, net labels and wiring connections, then reason about the relationships between these elements, before generating the structured Python code that produces native KiCad schematic designs to complete an end-to-end engineering workflow. We evaluate 13 representative VLMs on SCHetch in terms of symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. Our results show that even the strongest models struggle to reproduce circuit connectivity faithfully. The best model, GPT-6-Astra, achieves a mean netlist Jaccard of only 51.9% for retrieval-mode reconstruction. We find that the errors exist at several steps in the reconstruction pipeline. These findings highlight how complex engineering tasks require a composition of VLM capabilities and provide a challenging end-to-end test of capabilities.",
+      "paper_updated": "2026-12-14T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "PCB 회로도 재구성 VLM 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2601.04770": {
+      "arxiv_id": "2601.04770",
+      "paper_title": "SciIF: Benchmarking Scientific Instruction Following Towards Rigorous Scientific Intelligence",
+      "abstract": "As large language models (LLMs) transition from general knowledge retrieval to complex scientific discovery, their evaluation standards must also incorporate the rigorous norms of scientific inquiry. Existing benchmarks exhibit a critical blind spot: general instruction-following metrics focus on superficial formatting, while domain-specific scientific benchmarks assess only final-answer correctness, often rewarding models that arrive at the right result for the wrong reasons. To address this gap, we introduce scientific instruction following: the capability to solve problems while strictly adhering to the constraints that establish scientific validity. Specifically, we introduce SciIF, a multidisciplinary benchmark that evaluates this capability by pairing university-level problems with a fixed catalog of constraints across three pillars: scientific conditions (e.g., boundary checks and assumptions), semantic stability (e.g., unit and symbol conventions), and specific processes (e.g., required numerical methods). Uniquely, SciIF emphasizes auditability, requiring models to provide explicit evidence of constraint satisfaction rather than implicit compliance. By measuring both solution correctness and multi-constraint adherence, SciIF enables fine-grained diagnosis of compositional reasoning failures, ensuring that LLMs can function as reliable agents within the strict logical frameworks of science. Code is released at https://github.com/suencgo/SciIF.git.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "과학적 지시 따르기 벤치마크 SciIF 제안"
+        }
+      ]
+    },
+    "2601.13178": {
+      "arxiv_id": "2601.13178",
+      "paper_title": "Medical Triage as Pairwise Ranking: A Benchmark for Urgency in Patient Messages",
+      "abstract": "Medical triage is the task of allocating medical resources and prioritizing patients based on medical need. This paper introduces a large-scale benchmark for studying medical triage in the context of asynchronous portal messages. Our novel task formulation views patient message triage as a pairwise inference problem, where we train LLMs to choose \"which message is more medically urgent\" in a head-to-head tournament-style re-sort of a physician's inbox. Our benchmark, PMR-Bench, contains 20,101 pairwise urgency samples, with annotations derived from clinicians' responses to patient-authored messages and includes unstructured patient-authored messages with structured electronic health record (EHR) context from real patients. We develop a novel automated data curation strategy to provide LLMs with in-domain guidance on this task. The resulting data is used to train two model classes, UrgentReward and UrgentSFT, leveraging Bradley-Terry and next token prediction objectives, respectively, to perform pairwise urgency classification. We find our methods provide, on average, a 5-pt boost in pairwise urgency classification and a 4-pt boost in inbox ranking performance across three different datasets. Code and data: https://github.com/RoshnikRahat/triage",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "환자 메시지 긴급도 분류 벤치마크 PMR-Bench 제안"
+        }
+      ]
+    },
+    "2604.12312": {
+      "arxiv_id": "2604.12312",
+      "paper_title": "CompliBench: Benchmarking LLM Judges for Compliance Violation Detection in Dialogue Systems",
+      "abstract": "As Large Language Models (LLMs) are increasingly deployed as task-oriented agents in enterprise environments, ensuring their strict adherence to complex, domain-specific operational guidelines is critical. While utilizing an LLM-as-a-Judge is a promising solution for scalable evaluation, the reliability of these judges in detecting specific policy violations remains largely unexplored. This gap largely stems from the cost of fine-grained human annotation and the difficulty of synthesizing realistic agent violations. We introduce CompliBench, a novel benchmark designed to evaluate the ability of LLM judges to detect and localize guideline violations in multi-turn dialogues. To overcome data scarcity, we develop a scalable, automated data generation pipeline that simulates user-agent interactions. Our controllable flaw injection process automatically yields precise ground-truth labels for the violated guideline and the exact conversation turn, while an adversarial search method ensures these introduced perturbations are highly challenging. Our comprehensive evaluation reveals that current state-of-the-art proprietary LLMs struggle significantly with this task. In addition, we demonstrate that a small-scale judge model fine-tuned on our synthesized data outperforms leading LLMs and generalizes well to unseen business domains, highlighting our pipeline as an effective foundation for training robust generative reward models. Our code and data are publicly available at https://github.com/UCSB-NLP-Chang/CompliBench.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 심사자 위반 탐지 벤치마크 CompliBench 제안"
+        }
+      ]
+    },
+    "2607.22014": {
+      "arxiv_id": "2607.22014",
+      "paper_title": "Zero-Shot Mission-Level Evaluation for Aerial MLLM Agents",
+      "abstract": "Multimodal Large Language Models (MLLMs) are emerging as core reasoning modules for embodied agents, yet it remains unclear how well general-purpose models can solve long-horizon embodied tasks from a single high-level instruction. We introduce MissionBench, a benchmark for mission-level evaluation of MLLMs in aerial 3D environments. It comprises 150 missions across six types of simulation environments and four task families. Agents must autonomously plan, navigate, and report outcomes using only egocentric observations and their action history, without aerial-specific fine-tuning. Among the 26 open- and closed-weight MLLMs evaluated, most complete fewer than 10% of the test missions, but the strongest reach a success rate of up to 58.9%, compared to 91.1% human performance. Despite large variations between model families, performance grows with parameter count within the dense Qwen 3.5 family, and newer generations generally outperform their predecessors. Our analysis shows that mission-level competence requires coordinating multiple capabilities beyond spatial perception, including multi-step planning and adaptive reasoning. This motivates closed-loop evaluation of general-purpose models as embodied agents.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "항공 MLLM 에이전트 벤치마크 MissionBench 제안"
+        }
+      ]
+    },
+    "2608.02966": {
+      "arxiv_id": "2608.02966",
+      "paper_title": "Every Wrong Answer Counts: Distractor-Aware Psychometrics for Efficient LLM Benchmarking",
+      "abstract": "Most multiple-choice question (MCQ) benchmarks evaluate Large Language Models (LLMs) only by whether they select the correct answers. This binary scoring treats all incorrect responses alike, even though an LLM's preferences among incorrect options may contain systematic and useful information about its behavior and ability. We introduce the LLM Nominal Response Model (LLM-NRM), an option-aware psychometric framework that models the full distribution over answer choices to jointly estimate LLM ability and option-level item characteristics, while separating model-specific response calibration sharpness, positional preference, and difficulty-dependent fallback behavior. Across 189 LLMs and 31,554 items from 14 benchmarks, LLM-NRM predicts held-out LLM-item interactions more accurately than binary Item Response models and conventional nominal-response baselines, and its ability estimates achieve the strongest Spearman correlation of 0.920 with the external human-preference Arena.ai Elo leaderboard. Distractor identity contributes +101% additional Fisher Information per item beyond correctness, and incorrect responses alone recover full-information ability estimates with Spearman 0.943. The learned item parameters also enable efficient benchmarking, where 41 selected items preserve the full-bank ranking with Kendall's correlation 0.85, corresponding to a 770 times reduction. In conclusion, we show that incorrect answers carry distinct and useful measurement information rather than representing equivalent mistakes.",
+      "paper_updated": "2026-12-17T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "심리측정 방법론 중심, 새 벤치마크 자료 아님"
+        }
+      ]
+    },
+    "2609.20319": {
+      "arxiv_id": "2609.20319",
+      "paper_title": "QEncodeBench: Can Large Language Models Encode Classical Problems into Verified Quantum Oracles?",
+      "abstract": "Grover search, amplitude amplification, and quantum counting all rely on the same reusable subroutine, a phase oracle, whose construction the algorithms literature takes as given: the classical predicate is assumed to be already encoded as a correct, resource-bounded circuit. We turn this assumption into a measured capability. QEncodeBench tasks large language models (LLMs) with encoding precisely stated classical constraint problems as phase oracles and scores the generated circuits with an adversarially self-validated verifier that decides full solution-set equivalence up to a global phase, the exact notion for uncontrolled use, with ancillas restored and resource budgets enforced. Sampled basis-state tests, we show, systematically overestimate this ability. Measured this way, models separate sharply: code models without a reasoning mode solve essentially nothing, and enabling native reasoning on identical weights improves accuracy by an order of magnitude. The failures are overwhelmingly semantic rather than syntactic. Two architectures, a unit-verified constraint agent and a neuro-symbolic compilation pipeline, close most of the remaining gap by delegating correctness-critical composition to deterministic procedures. Ablations quantify the contribution of each component, and resource gating exposes an architecture-dependent trade-off between circuit width and depth. Finally, controlled difficulty escalation reveals architecture-specific responses to difficulty structure: different difficulty axes degrade different methods, while the neuro-symbolic pipeline passes every evaluated instance. Code and data are available at https://github.com/chexujun/QEncodeBench.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "양자 오라클 인코딩 코드 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.19047": {
+      "arxiv_id": "2612.19047",
+      "paper_title": "The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs",
+      "abstract": "Standard approaches to benchmark redundancy rely on Spearman correlation, which implicitly treats dependence as uniform across the performance spectrum. Using copula-based dependence modeling on 4,497 models (779 deduplicated models; 714 unique base-model families) from the Open LLM Leaderboard v2, we show this assumption fails dramatically: benchmark pairs correlating at rho_S > 0.73 show near-zero or reversed ranking agreement among top-performing models, with conditional Spearman reductions of up to 97% findings that hold after cluster-robust inference at the base-model-family level (>=96% bootstrap stability for two of three headline pairs, Delta BIC CIs entirely above zero). The mechanism is non-Gaussian dependence structure: 47% of benchmark pairs follow copula families with zero asymptotic tail dependence despite strong bulk association (Delta BIC up to 585), confirmed by nonparametric validation requiring no parametric assumptions. We validate across BenchPress (316 benchmarks; signal strengthens with sample size) and kensho/WILD (27 benchmarks, 65 independent-organization models; 38% Frank prevalence), and demonstrate that no scalar dependence measure Spearman, distance correlation, or mutual information can detect the tail decomposition. In plain terms: a model ranked first on one benchmark but last on another is not unusual among frontier models precisely the ones practitioners are deploying.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "벤치마크 상관 분석 연구, 새 평가자료 없음"
+        }
+      ]
+    },
+    "2612.19069": {
+      "arxiv_id": "2612.19069",
+      "paper_title": "PoliRAG-Bench: A Multi-Domain Benchmark for Citation-Aware Retrieval-Augmented Generation in Polish",
+      "abstract": "We present a multi-domain benchmark for evaluating retrieval-augmented generation (RAG) systems in Polish, covering administrative, financial, legal, and encyclopedic domains. The benchmark provides human-annotated instances across six datasets, each equipped with annotations that enable both rule-based and LLM-as-a-Judge evaluation. Fast rule-based metrics deterministically check answer content, citations, and refusal behavior without requiring an external judge. LLM-as-a-Judge metrics assess answer correctness and conciseness, covering cases where rule-based evaluation is insufficient. We evaluate eleven language models ranging from 8B to 671B parameters and find that model size alone does not predict performance. The benchmark fills a gap in Polish RAG research as a complement to existing information retrieval and question answering benchmarks. We also provide an extensible annotation schema that can be adapted to different domains and languages, as well as flexible support for new metrics.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "폴란드어 전용 RAG 벤치마크"
+        }
+      ]
+    },
+    "2612.19135": {
+      "arxiv_id": "2612.19135",
+      "paper_title": "SurgBoardBench: A Multimodal Benchmark of Surgical Knowledge Work Across the Course of the Surgical Patient",
+      "abstract": "Surgical knowledge work is visual and sequential. A surgeon reads anatomy from cross-sectional imaging, endoscopy, angiography and operative video; decides whether and how to operate; recognizes what is in the operative field; and manages the course that follows. Benchmarks for medical language and vision-language models test isolated questions, mostly text or single radiology and pathology images, and do not follow a patient through an operation. We introduce SurgBoardBench, 60 surgical cases across 12 specialties, each adapted from a published, consented, open-access case report and presented as four linked stages: diagnosis, operative decision, intraoperative recognition and postoperative management. The 240 stages carry 276 clinical views, including 95 video clips presented as 700 timestamped stills, and are scored against 720 weighted rubric criteria by a blinded grader whose every credited criterion must be supported by a verified quotation from the answer. We evaluated eleven multimodal models on identical inputs. The six general-purpose models scored 67.4 to 84.8 and the five medical-domain models 16.2 to 46.9. Claude Opus 5.5 scored 84.8 (95% CI 81.6-87.7), significantly ahead of every other model. GPT-6.3 Astra scored 76.8 (73.0-80.3), a gain of 9.3 points over GPT-6.2 Sol (95% CI 5.2-13.3). MedGemma 2 26B scored 19.3 (16.1-22.4). Intraoperative recognition was the lowest-scoring stage for nine models. Misreading images or video accounted for 42 of 126 sampled missed criteria on stages with views. No model scored significantly higher on the earlier half of the published cases. SurgBoardBench measures how well models use visual evidence to make decisions across the course of a surgical case.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "수술 멀티모달 벤치마크 SurgBoardBench 제안"
+        }
+      ]
+    },
+    "2612.19234": {
+      "arxiv_id": "2612.19234",
+      "paper_title": "Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy",
+      "abstract": "Multimodal large language models (MLLMs) are increasingly deployed as empathetic agents in companionship and psychological support. However, generating warm and supportive responses does not necessarily imply an accurate understanding of how a person actually feels. Existing empathy evaluations largely rely on explicit facial expressions and behavioral cues, while treating predefined answers as ground truth. This raises a fundamental yet underexplored question: when a persons face is not visible, can MLLMs accurately infer their internal affective state from the surrounding context? To investigate this question, we introduce PhysioToM, a hierarchical benchmark grounded in the empathic accuracy paradigm. PhysioToM integrates eight public datasets with a newly collected stimulus response dataset and evaluates three complementary capabilities: perception, reasoning, and attribution. We further propose PACE, a reinforcement learning approach that uses verifiable intermediate mental states as process rewards. Extensive experiments reveal that the empathic capabilities of existing MLLMs remain largely confined to surface level contextual understanding. By contrast, Theory of Mind guided chain of thought reasoning and PACE substantially improve their performance on tasks requiring deeper empathy. Our work provides the community with a systematic framework for evaluating and enhancing physiologically grounded empathic understanding, while offering a viable path toward more privacy-preserving empathetic MLLMs. Our code and datasets are publicly available at https://github.com/SLLMLab/physiotom.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM 공감 정확도 벤치마크 PhysioToM 제안"
+        }
+      ]
+    },
+    "2612.19281": {
+      "arxiv_id": "2612.19281",
+      "paper_title": "SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)",
+      "abstract": "Red teaming analysis of large language models by developing and trying jailbreak attacks for harvesting unsafe or harmful content has been a rapidly growing research direction in recent years. Many published papers utilize existing collections of forbidden queries and evaluation methods for benchmarking new attacks and provide success rates or similar scores. In this work, we examine the jailbreaking literature, focusing on the evaluation part of the studies and revealing several drawbacks. We observe that the popular datasets used in most of the studies suffer from serious limitations such as poor lexical and stylistic diversity, distorted semantic structure of the adversary queries, and non-optimal organization of those queries into violation categories. We also report other flawed practices such as overlooking the severity diversity of the forbidden queries, not covering languages other than English, and using coarse schemes for assessing the success or failure of the attacks. These issues invalidate frequent claims in the studies that their resulting jailbreaking risks are aligned with human perception. For each of those problems, we provide suggestions on how to overcome them based on literature observations and novel methods that we propose. We hope that future research will consider our recommendations for more accurate and cross-interpretable jailbreaking evaluations.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "탈옥 평가 비판 SoK, 새 데이터 제안 여부 불명확"
+        }
+      ]
+    },
+    "2612.19363": {
+      "arxiv_id": "2612.19363",
+      "paper_title": "Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car",
+      "abstract": "When a neural network fails in a specific situation, the usual remedy is to collect more data of that situation and to retrain the network. Weight-space programming (WSP) offers an alternative. A large language model (LLM) agent reads the weights of the trained network, works out what individual parts of the network do, and then edits a few weights directly, without gradient descent. In this paper, we apply WSP to neural networks in the context of autonomous driving, in open and closed loop. We study UniAD, because it is one of the most widely used end-to-end planners, and Qwen-Drive, because vision-language driving is a promising new direction in the autonomous driving community. On the nuScenes benchmark, WSP lowers UniAD's open-loop planning error by 9%, but this improvement does not carry over to closed-loop driving in the HUGSIM simulator. When the agent instead edits UniAD directly in closed loop in HUGSIM, driving also improves on held-out scenarios, which show other streets but the same types of traffic. We then ask a harder question: do edits also transfer to traffic conditions that the agent has never seen? To this end, an agent tunes UniAD in only one of HUGSIM's four traffic types (easy, medium, hard and extreme), and we test the result in the other three. We find that gains transfer to a similar traffic type, but not to dissimilar ones. Lastly, we apply WSP to Qwen-Drive on a real 1:6 model car. In a replay of recorded drives, the edits make the car start from standstill in 92% of the frames instead of 17%, and stay behind the stop line at a red light in 81% instead of 79%. We also test the edited network in closed loop on the car itself.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "가중치 편집 기법 연구, 새 벤치마크 아님"
+        }
+      ]
+    },
+    "2612.19531": {
+      "arxiv_id": "2612.19531",
+      "paper_title": "Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands",
+      "abstract": "Frontier LLMs can control robots directly through visual reasoning and tool use. Existing real-robot evaluations, however, largely focus on gripper-based tabletop tasks, where frontier models achieve comparable performance. Outside this setting, robots may need to move and adjust their viewpoint to see and reach objects. Humanoids must coordinate their steps and posture with reaching, while dexterous hands must establish and maintain appropriate finger contacts during manipulation. To reveal capability differences that tabletop evaluations may overlook, we introduce CurrentDojo, the first real-robot benchmark to compare frontier LLMs on whole-body humanoid control and high-DoF hand manipulation. CurrentDojo comprises 18 tasks across four robot platforms, spanning six capabilities: instruction following, active perception, loco-manipulation, terrain traversal, dexterous manipulation, and tool use. We evaluate eight frontier LLMs in over 1,000 scored trials. On the fixed-base bimanual robot, scores remain relatively close, with Gemini 4 Neon leading at 64.4% mean progress. In contrast, humanoid and dexterous-hand tasks are more discriminative, with model scores spanning 59 points on the humanoid and Astra ranking first on every task across both embodiments. Consistent with these task-level results, terrain traversal, active perception, and dexterous manipulation distinguish models more clearly than instruction following. We therefore envision CurrentDojo as a benchmark for tracking progress toward embodied general intelligence and guiding future research.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "실제 로봇 LLM 벤치마크 CurrentDojo 제안"
+        }
+      ]
+    },
+    "2612.19604": {
+      "arxiv_id": "2612.19604",
+      "paper_title": "MovingListenerBench: Spatial Audio Reasoning When the Source, the Listener, or Both Move",
+      "abstract": "A listener's head rotation or translation changes the perceived direction or distance of a sound source even when the source itself stays fixed. Both listener motion and source motion therefore change what is heard. Existing spatial audio benchmarks primarily assess source localization and tracking, with limited coverage of the acoustic consequences of listener motion. We introduce MovingListenerBench to evaluate the spatial perception and reasoning of large audio-language models (LALMs) under listener and source motion. Its 6 task families and 22 subtypes include tracking a moving source, predicting the effects of successive listener movements, and selecting all motions consistent with a recording. We render each scene with and without room reflections in both binaural and first-order Ambisonic (FOA) formats. Pairing the same 2,150 questions with all four versions yields 8,600 question--audio pairs. Evaluating 19 models shows that strong localization does not ensure accurate reasoning about listener motion. On head rotation, no configuration other than Qwen3.8-Omni-Flash with reasoning exceeds its random baseline, and within the translation family one configuration judged distance with 91.43\\% accuracy while identifying the direction of the listener's step with 1.76\\%. A text-only diagnostic shows that the two groups fail at different stages: accurate spatial hearing and reliable motion reasoning are both required.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "이동 청취자 공간 오디오 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.19623": {
+      "arxiv_id": "2612.19623",
+      "paper_title": "Encyclopedia Design for the Singularity: Finite Print Codices, Epistemic Telemetry, and External Benchmark Architecture for Machine-Speed Knowledge, Demonstrated on Index & Plate Volume I",
+      "abstract": "Large language models realize a four-century ambition of universal knowledge compression, yet neural weights are opaque, unbounded, and subject to silent drift. As AI-driven knowledge velocity approaches machine speed, the reader's primary bottleneck shifts from retrieval to bounded finity: epistemic legibility, finite scope, and falsifiable provenance. We argue that the print encyclopedia is not obsolete under accelerating change; its function inverts from archiving settled consensus to crystallizing fast-moving, contested domains into finite, dated, audit-verified physical codices. First, we trace the human urge to encyclopedize across four roots--cognitive external symbolic storage, a 5,200-year lineage from archaic Mesopotamian lexical tablets through Diderot's 1751 reference system, mythopoeic framing of naming as a finite ark against chaos, and post-Wikipedia publishing economics framing a proposed USD 29--49 practitioner desk-volume opportunity. Second, we audit eight external reference-design benchmarks (Oxford Companions, DK, Phaidon, Taschen, Tufte, Lupi, Felton, and Stiftung Buchkunst / Irma Boom) under monochrome print-on-demand (POD) constraints. Third, we specify a canonical six-primitive 8x10-inch two-column LaTeX architecture (encyclopedia_8x10_2col.tex v2.0) and an emergent algorithmic imprint persona (Index & Plate: Renvoi AI, Ledger AI, Planche AI) suited to contested records, datasets, and simulations. Fourth, we report a full production run on Encyclopedia of Algorithmic Warfare (ISBN 9798259521575): 359 A--Z entries across all 26 letters, 237,718 words, 492 pages, 32 telemetry-scored dossiers, 12 commissioned 336.5-DPI DeviceGray plates, USD 37.99 retail list, 128/128 automated print checks passing, independent holistic review passing, and zero paid API spend, alongside eight build defects and five limitations.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "백과사전 출판 설계 논문, LLM 벤치마크 아님"
+        }
+      ]
+    },
+    "2612.19722": {
+      "arxiv_id": "2612.19722",
+      "paper_title": "Beyond Correctness: Benchmarking and Improving API-Level Efficiency in LLM-Generated Code",
+      "abstract": "Large language models (LLMs) have made substantial progress in code generation, yet functionally correct programs may still incur considerable runtime and memory overhead. Existing studies primarily examine inefficiencies arising from algorithmic and data-structure choices, leaving API selection underexplored as a distinct performance factor. Moreover, the relative efficiency of functionally equivalent APIs may vary with input characteristics, requiring evaluation under controlled, task-specific workloads. We introduce EffiAPI, an executable benchmark for evaluating API efficiency in LLM-generated code. Constructed from real-world performance discussions on Stack Overflow, EffiAPI contains 2,436 tasks in which the surrounding execution context is fixed and performance differences primarily arise from localized API choices. Across 17 proprietary, open-weight, general-purpose, and code-specialized LLMs, our study reveals that, among functionally correct solutions, 25.8% are significantly slower and 29.2% consume significantly more peak traced Python memory than their human-written references. To mitigate this inefficiency, we propose DOVE-API, an execution-guided framework that explores alternative API implementations and distills validated transformations, applicability conditions, and failure modes into an evolving natural-language skill. Across five backbone LLMs and six baselines, DOVE-API outperforms every baseline on average across backbones, with relative gains of at least 17.4% in runtime OverallEff and 14.7% in memory OverallEff.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "API 효율 코드 생성 벤치마크 EffiAPI 제안"
+        }
+      ]
+    },
+    "2612.19738": {
+      "arxiv_id": "2612.19738",
+      "paper_title": "CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication",
+      "abstract": "Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation. Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use. A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control. This motivates our question: How far are \\textbf{C}oding \\textbf{A}gents from building faithful, \\textbf{E}xecutable \\textbf{S}cene \\textbf{R}eplicas (CAESR) of target scenes? We introduce \\textbf{\\benchmark{}} (pronounced as ``Caesar Bench''), which independently assesses four complementary capabilities: \\textbf{Reconstruction}, \\textbf{Simulation}, \\textbf{Control}, and \\textbf{Diagnosis}, through twelve task families and sixty tasks across fifteen primary domains. Evaluation combines executable testing with quantitative measurements of geometry, appearance, motion, physical responses, and task outcomes under task-specific conditions, including novel inputs, without relying on subjective preferences or LLM judges. We evaluate eleven coding-agent systems over 1,320 runs, each with a one-hour development budget. GPT 6 Astra achieves the highest average score in each category, scoring 76.36/57.52/65.90/72.05 out of 100. The lowest scores are 39.16/14.99/2.89/17.81, revealing substantial gaps across agents. We further provide trace analysis to characterize tool use and development bottlenecks across capability categories. Our benchmark provides a comprehensive and systematic framework for assessing executable scene replication and inspiring future directions. Project webpage: https://caesr-bench.github.io/",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코딩 에이전트 장면 복제 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.19826": {
+      "arxiv_id": "2612.19826",
+      "paper_title": "Similar but Not Asserted: RELEVER, a Benchmark for Relation Evidence Retrieval",
+      "abstract": "High-stakes applications demand retrieving textual evidence for specific relational facts rather than broad topical similarity. However, standard retrieval benchmarks focus on general semantic relevance, masking dense models' inability to filter out superficially similar distractors. To address this gap, we introduce RELEVER, a benchmark formalizing RELation EVidence Retrieval at scale. Instead of relying on broad semantic matching, systems must identify passages that explicitly assert a targeted relational fact between entities. RELEVER spans 1,100 queries over 1.08M English Wikipedia paragraphs, producing over 2.24M query-passage pairs annotated by a human-validated LLM judge. Evaluating 18 competitive retrievers and 10 rerankers reveals a severe performance ceiling, where the top retriever, ColBERTv2, achieves a Precision@R of only 0.245, while general retrieval leaderboards fail to predict task performance. Ultimately, RELEVER exposes a critical blind spot in current neural search architectures and establishes a benchmark to drive the next generation of relation-aware retrieval engines. All code, data, and evaluation artifacts are publicly available.",
+      "paper_updated": "2026-12-15T00:00:00Z",
+      "created_at": "2027-01-02T12:30:58Z",
+      "input_sha256": "4fefa157522ad3953c4aca2988dd6cef3074602ee6489e8ae7b611d22c7bd239",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "영어 위키 관계 증거 검색 벤치마크 RELEVER"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -140363,10 +140723,30 @@
         "2612.18471",
         "2612.18589",
         "2612.18692",
-        "2612.18837"
+        "2612.18837",
+        "2612.18841",
+        "2612.19037",
+        "2601.04770",
+        "2601.13178",
+        "2604.12312",
+        "2607.22014",
+        "2608.02966",
+        "2609.20319",
+        "2612.19047",
+        "2612.19069",
+        "2612.19135",
+        "2612.19234",
+        "2612.19281",
+        "2612.19363",
+        "2612.19531",
+        "2612.19604",
+        "2612.19623",
+        "2612.19722",
+        "2612.19738",
+        "2612.19826"
       ],
-      "calls": 12,
-      "cost_usd": 0.8862
+      "calls": 13,
+      "cost_usd": 0.9529
     }
   },
   "reaudits": [
