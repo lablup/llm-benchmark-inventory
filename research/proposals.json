@@ -137973,6 +137973,366 @@
           "reason": "아랍어-영어 프롬프트 유출 가드레일 벤치마크 제시"
         }
       ]
+    },
+    "2612.23283": {
+      "arxiv_id": "2612.23283",
+      "paper_title": "A Benchmark for Long-Horizon Reasoning with Dispute Resolution",
+      "abstract": "Applying large language models (LLMs) to legal applications has significant social implications. While law is a domain that could significantly benefit from recent advances in LLMs, evaluating these systems remains an open challenge, at the core to which is measuring proficiency in legal reasoning, due to its inherent importance for legal tasks. In this paper, we introduce new datasets for evaluating the quality of execution in open-ended, long-horizon legal research tasks grounded in real-world disputes and their resolutions. This dataset is seeded with expert-written annotations, then synthetically augmented through legally equivalent but semantically distinct variations. We propose ten expert-informed criteria that characterize a high-quality legal answer, covering dimensions such as factual accuracy, legal relevance, reasoning quality, citation support, and practical usefulness. We develop test datasets and synthetically expand them through controlled ablations of individual facts, enabling fine-grained analysis of model robustness and sensitivity to case-specific evidence. Based on this, we establish the performance of frontier LLMs across multiple environments, providing comparative insights into their strengths and weaknesses in the complex legal research setting.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "법률 장기 추론 평가 데이터셋 신규 제안, 언어 불명확하나 재사용 가능"
+        }
+      ]
+    },
+    "2612.23486": {
+      "arxiv_id": "2612.23486",
+      "paper_title": "From No Resource to Low Resource: Benchmarking Machine Translation on Oinam-English CONversational (ONE-CON) Dataset",
+      "abstract": "The paper introduces the first dataset for the Oinam language, an endangered language spoken by approximately 3,000 people in Oinam Village, part of the Poumai Naga community in Manipur, Northeast India. This dataset, named ONE-CON (Oinam-English CONversational Dataset), comprises parallel sentences in Oinam and English. It has been benchmarked for machine translation using three approaches: fine-tuning a pretrained model (NLLB), a vanilla Transformer with Byte-Pair Encoding (BPE), and In-Context Learning (ICL) with large language models. The best result was achieved by fine-tuning NLLB, with a BLEU score of 5.79.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "Oinam-영어 번역 데이터셋이나 번역 벤치마크로 LLM 평가 범위 밖"
+        }
+      ]
+    },
+    "2612.23632": {
+      "arxiv_id": "2612.23632",
+      "paper_title": "Studying and Benchmarking Automated Test Generation for SQL",
+      "abstract": "SQL routines implement data retrieval, business logic, and persistent state changes, but unit testing them is labor-intensive because tests must recreate schema context, database state, dependencies, side effects, and execution assumptions. While LLMs show promise for automated test generation, most evidence focuses on conventional programming languages like Java. SQL routines pose a distinct challenge because routines are query-oriented and tightly coupled to database state. This paper first presents an empirical study of LLM-based SQL test generation on four open-source SQL projects and an industrial project from Company A. On open-source subjects, one-shot generation succeeds on 1,236 of 2,470 test cases (50.0%), while an agent-based generation improves success to 1,762 of 2,450 cases (71.9%). Company A remains substantially harder: one-shot generation succeeds on 103 of 427 test cases (24.1%), and the agent-based generation succeeds on 222 of 430 cases (51.6%). To explore the challenges of testing industrial SQL routines, we analyze unsuccessful routines from Company A and derive six challenge families: Hidden Dependencies, Stateful Data and Side Effects, Runtime-Constructed Context, Transaction and Test-Isolation Interaction, Environment-Coupled Logic, and Non-Trivial Behavioral Oracle. These challenges indicate that industrial SQL test generation often requires reconstructing required database state, object dependencies, execution conditions, and complex behavioral contracts that are underrepresented in existing open-source projects. Based on these findings, we propose a taxonomy-guided benchmark that augments open-source SQL routines with industrial-style challenge characteristics. The resulting BenchWWI contains 90 validated variants derived from 46 WWI seeds, covers all six challenge families.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "SQL 테스트 생성용 BenchWWI 벤치마크 제안(코딩)"
+        }
+      ]
+    },
+    "2612.23642": {
+      "arxiv_id": "2612.23642",
+      "paper_title": "RelGraph-Judge: Verifying Inter-Claim Relations for Long-Form Factuality Evaluation",
+      "abstract": "Large language models generate fluent long-form answers, but these answers often contain factual errors. Most factuality evaluators decompose a response into atomic claims and verify each claim independently against retrieved evidence. This approach detects incorrect facts but misses incorrect connections between facts that are individually supported. We define such an unsupported connection as a relational hallucination. We introduce RelGraph-Judge, a factuality evaluator that represents a response as a typed graph of span-grounded claims and expressed relations, spanning seven verifiable relation types such as causal, temporal, and identity. RelGraph-Judge converts each relation into a self-contained proposition and verifies claim and relation propositions separately, allowing it to distinguish claim errors from relation errors. To control retrieval cost, a graph-guided scheduler prioritizes highly connected units and reuses evidence across related units only when a coverage checker finds sufficient information for the target proposition. Otherwise, the system retrieves new evidence. We evaluate RelGraph-Judge on four complementary factuality benchmarks under a matched backbone, audit its relation predictions on a human-annotated subset of naturally generated responses, and use a separate LongFact set for efficiency analysis. RelGraph-Judge achieves a score MAE of 1.07 points against human F1@K' on FaStFact-Bench and 84.29% pairwise accuracy on RelPerturb. Coverage-constrained evidence reuse cuts search queries by 27.90% over retrieving independently for every unit, while the reported quality differences are not statistically significant. These results indicate that explicit relation verification can improve factuality evaluation while controlling the additional cost.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "사실성 평가기 중심, 재사용 가능한 RelPerturb 등 자료 불명확"
+        }
+      ]
+    },
+    "2612.23650": {
+      "arxiv_id": "2612.23650",
+      "paper_title": "CATAMI-aligned benchmark and vision-language foundation models for benthic image analysis",
+      "abstract": "Benthic surveys collect images faster than experts can annotate them. Closing this gap requires automated annotation under a shared taxonomy such as CATAMI (Collaborative and Automated Tools for Analysis of Marine Imagery), so that records remain comparable. Vision-language models are promising annotators because one model handles many survey tasks. However, these models lack CATAMI grounding, which public datasets cannot supply because of incompatible labels and missing reef-monitoring targets. Here, we introduce Benthic-VLBench, spanning six image-question tasks and 38,146 scene-isolated images from six sources. First, we align five public sources to CATAMI. Second, to add the missing targets, we contribute ReefVitals, expert annotations of coral disease, crown-of-thorns starfish and routine survey points. Fine-tuning four open-weight models on Benthic-VLBench yields BenthicSage. Prompting proprietary models with CATAMI labels cannot replace domain training: BenthicSage models outperform them by 14-51 percentage points on benthic cover, habitat and coral health at a fraction of the inference cost. Across unseen sites, BenthicSage closely tracks survey cover for most major benthic groups, whereas rare growth forms and small fauna remain challenging. These resources give monitoring programmes an extensible benchmark and open annotation models.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "Benthic-VLBench 멀티모달 벤치마크와 ReefVitals 주석 공개"
+        }
+      ]
+    },
+    "2612.23734": {
+      "arxiv_id": "2612.23734",
+      "paper_title": "CompJudge: Fine-Grained Comparative Evaluation using Multimodal LLM for Subject-Driven Generation",
+      "abstract": "Subject-driven generation (SDG) evaluation using multi-modal LLMs (MLLMs) provides better interpretability and stronger alignment with human judgment than traditional embedding-based methods. However, MLLM-as-a-Judge scores are limited in differentiating between error and error-free SDG images. In this paper, we propose CompJudge, which overcomes these limitations by introducing comparative capabilities to MLLM-as-a-Judge and recalibrating scores based on comparison results. To rigorously evaluate the correctness of SDG evaluators, we introduce CompILIAS, a diagnostic benchmark of triplets (reference, identity-preserving image, identity-degraded image) with verified binary ground-truth labels indicating whether the SDG image preserves the reference identity. We demonstrate improvements of SDG evaluation over existing approaches: 8.9pp on CompILIAS and 10.62--15.98pp on the DreamBench++ dataset. These improvements consistently generalize across diverse MLLM backbones and across subject categories.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "SDG 평가기 검증용 CompILIAS 진단 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.23759": {
+      "arxiv_id": "2612.23759",
+      "paper_title": "SMF-Bench: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming",
+      "abstract": "Large language models (LLMs) are increasingly asked for the domain knowledge that manufacturing process planning requires, yet how much of this knowledge they hold, and how reliably they apply it, has not been measured. We address this question for sheet metal forming, where a wrong blank size, number of draws or die radius leads to torn parts and damaged tools. We introduce SMF-Bench, the first LLM knowledge benchmark for sheet metal forming, with 2,839 questions that are each traced to a page of their source, and use it to assess ten proprietary and open-weight LLMs. The models recall facts well but are much less reliable when they explain a mechanism or judge a process choice. Their reliability improves substantially when the relevant documents are supplied with the question, which also allows locally run open-weight models to approach proprietary ones. Benchmark scores predict performance on process-planning tasks, and the pattern of failures shows where knowledge is missing. The benchmark thus allows an LLM to be assessed and improved before the model is trusted with knowledge-intensive forming decisions.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "판금 성형 지식 벤치마크 SMF-Bench 신규 제안"
+        }
+      ]
+    },
+    "2612.23860": {
+      "arxiv_id": "2612.23860",
+      "paper_title": "MDTBench: Benchmarking Large Vision-Language Models for Multidisciplinary Team Decision-Making Capabilities",
+      "abstract": "Multidisciplinary team (MDT) meetings bring specialists together to plan care for patients with complex conditions. How well large vision-language models (LVLMs) can support this collaboration remains unclear. We introduce MDTBench, a multimodal benchmark for evaluating specialist selection, role-specific contributions and documentation of MDT decisions. Using GPT-5, we reconstructed MDT transcripts from text and images in 5,275 open-access case reports. The transcripts span 245 specialist roles and 92,489 discussion turns. Eight clinicians independently assessed 20 randomly selected transcripts for fidelity to source reports, role attribution, temporal and causal consistency, and discussion style. We evaluated 11 LVLMs on 702 cases for specialist selection and documentation and on 214 cases for role-specific contributions. Models frequently omitted specialists listed in the reconstructed teams. Their contributions did not consistently reflect their assigned roles, and their records often omitted follow-up arrangements and contingency plans. These findings highlight distinct gaps in how LVLMs identify relevant expertise, contribute to discussions and preserve clinical decisions.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MDT 의사결정 멀티모달 벤치마크 MDTBench 제안"
+        }
+      ]
+    },
+    "2612.23933": {
+      "arxiv_id": "2612.23933",
+      "paper_title": "INTERVENE: Benchmarking How Models Understand and Visualize Real-World Urban Interventions",
+      "abstract": "Cities are continually growing. To adapt to this growth and changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes. We introduce INTERVENE, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: Understanding, where MLLMs reason about why changes were made, and Visualization, where image editing models depict interventions from explicit instructions or high-level objectives. The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the form of urban interventions far better than their purpose.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "도시 개입 이해·시각화 멀티모달 벤치마크 INTERVENE"
+        }
+      ]
+    },
+    "2612.23946": {
+      "arxiv_id": "2612.23946",
+      "paper_title": "IHCBench: A Benchmark of Immunohistochemistry Reading, Scoring and Panel Reasoning for Generative Vision-Language Models",
+      "abstract": "Clinical immunohistochemistry (IHC) reading spans low-level chromogen sensing, mid-level cell and compartment attribution, and high-level rule-based scoring and panel reasoning. Whole-image evaluations of generative vision-language models (VLMs) collapse this into low-level shortcuts: where chromogen volume suffices, none of 20 openly released generative VLMs significantly beats a colour-only probe, and random splits leak patients and genes. We introduce IHCBench, a cell-grounded, workflow-aligned IHC benchmark: 33,173 questions in 38 groups (24,069 images) disentangling mid-level cellular reading (IHCBench-Read: isolated HPA10M split, mIF-restained sections and circled cells), clinical quantification (IHCBench-Score: assessability, declining, three-class cell counts, field ranking and biomarker scoring) and high-level diagnostic reasoning (IHCBench-Know: panel and guideline questions from a pathologist-reviewed 2,418-fact table), plus IHCBench-Hard (2,991 questions). Answers require exact correctness and are anchored to constant and colour baselines. Across 33 accuracy groups, 20 openly released generative VLMs (1.3-13.3B) reach at most 59.4% on any group (median 15.6%), and at least one significantly beats colour in three of 25 groups (median: none). On IHCBench-Hard, four larger openly released generative VLMs (12.0-31.1B) average 23.0-39.5% overall; reasoning lifts one generative VLM's text score from 35.6% to 54.5% but image parts by $\\le$5.8 points. Closed-source generative VLMs score high on text (92.0-100.0%) yet struggle in the visual middle: $\\le$44.0% on paired cell types, $\\le$4.0% on PD-L1 cell counts (human readers: 15.5%), and none beating colour on laboratory tiles. Vision-token probes indicate that stain is encoded visually while language-to-cell readout and counting remain bottlenecks. Data and code: https://github.com/Wenchuan-Zhang/IHCBench",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "IHC 판독·추론 VLM 벤치마크 IHCBench, 코드 공개"
+        }
+      ]
+    },
+    "2612.24001": {
+      "arxiv_id": "2612.24001",
+      "paper_title": "HelioBench: A Multispectral Remote Sensing Vision-Language Benchmark for Photovoltaic Assessment and Energy Reasoning",
+      "abstract": "Vision-language models (VLMs) are now widely applied in Earth observation, yet their ability to understand photovoltaic (PV) infrastructure and support energy-oriented assessment remains unevaluated, and whether the additional bands of multispectral imagery can be exploited for such understanding is untested. To fill this gap, we introduce HelioBench, a multispectral remote sensing vision-language benchmark for global PV assessment and energy reasoning. HelioBench contains 6,374 Sentinel-2 images, with 26,397 Question Answering (QA) pairs in the Instruct set and 7,138 QA pairs in the Bench set, and has three characteristics: 1) Global and long-term: the imagery spans six continents and covers observations from 2018 to 2026; 2) Type-diverse and multispectral: it covers major PV deployment types using 12-band imagery beyond conventional RGB inputs; and 3) Multi-task: 23 tasks evaluate five capabilities, from scene understanding and spatial grounding to temporal analysis and energy-benefit reasoning. We evaluate 13 general-purpose and remote-sensing VLMs, revealing substantial limitations in quantitative assessment, grounding, energy reasoning, and structured instruction following. Instruction fine-tuning on HelioBench raises Qwen3.5-9B from 23.0% to 50.7% average accuracy and produces more balanced accuracy across PV categories. The task-dependent gains from multispectral fine-tuning highlight the value of HelioBench in making explicit how modern VLMs can better exploit spectral evidence for PV understanding.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중분광 PV 평가 VLM 벤치마크 HelioBench 제안"
+        }
+      ]
+    },
+    "2612.24019": {
+      "arxiv_id": "2612.24019",
+      "paper_title": "Benchmarking Video Reward Models Against Human Preference",
+      "abstract": "Reinforcement learning (RL) post-training for video generation relies heavily on automatic reward models, yet their ability to recover human preference rankings across modern generators and how they compare with frontier multimodal LLMs (MLLMs) remains poorly understood. We audit 15 open-source reward and quality models (7 video RL reward models, 5 image preference scorers, 2 MLLM quality models, and DOVER) alongside 3 frontier pairwise MLLM judges (GPT-6.3 Astra, Gemini 4 Neon, and vision-only Qwen4-Max) on 3,915 videos from 50 generators across 113 unique prompts against 6 Artificial Analysis (AA) human Elo leaderboards, using unified same-prompt Bradley--Terry maximum likelihood estimation (BT-MLE). Three findings emerge: (1)~Across the four primary generation tracks (Main-4), native video reward models (VideoScore-v1.1 and VisionReward-Video) outperform image scorers and perceptual quality judges. (2)~On a common 2,883-battle cross-generator schedule, reference-conditioned MLLM judges substantially exceed all open-source baselines: GPT-6.3 Astra reaches Main-4 $ρ= +0.862$ ($+0.321$ over matched VideoScore-v1.1), with no statistically resolved model-level difference vs.\\ Gemini 4 Neon ($+0.842$; $Δρ= +0.020$), while vision-only Qwen4-Max ($+0.722$) drops to $38\\%$--$58\\%$ agreement with Astra on audio-decisive battles vs.\\ $73\\%$--$80\\%$ otherwise. (3)~When quality gaps among generators narrow within the Top-15 frontier (Elo spread $44$--$56$ points), fine-grained ranking discrimination remains difficult and statistically uncertain for all evaluators, including frontier MLLMs.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "비디오 보상모델 감사 중심, 재사용 평가자료 여부 불명확"
+        }
+      ]
+    },
+    "2612.24105": {
+      "arxiv_id": "2612.24105",
+      "paper_title": "KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU",
+      "abstract": "As AI applications demand more computation, faster kernels can reduce the cost of training and running models. Autonomous kernel optimization is a foundational capability for building efficient infrastructure for recursive self-improvement (RSI). Yet existing benchmarks offer limited evidence of how well large language models (LLMs) can autonomously optimize performance-critical kernels across accelerators under a common protocol. We introduce KernelRank, a benchmark for evaluating this capability in the context of RSI infrastructure. Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 커널 최적화 벤치마크 KernelRank(Hotspot-20) 제안"
+        }
+      ]
+    },
+    "2612.24114": {
+      "arxiv_id": "2612.24114",
+      "paper_title": "SIGHT-Bench: Diagnosing Reference-Frame Consistency and Global Spatial Reasoning in Multimodal Models",
+      "abstract": "Elevated outdoor observations bring geometry, motion, and connectivity into a common scene, offering a distinctive setting for probing spatial intelligence. We introduce SIGHT-Bench, built from cameras whose centers remain fixed as viewing directions change. This design anchors different views to a shared observation origin: image appearances and coordinates change, while static scene relations remain unchanged. Models must reconcile these observations without the additional variation of camera translation. SIGHT-Bench comprises 2,688 images from 400 cameras and 1,000 independently verified four-choice questions across five dimensions and 12 subtasks. Evaluation of 37 multimodal large language models alongside five human participants reveals sharp capability asymmetries. A leading model achieves 98.5% accuracy on World-Frame Motion but only 20.9% on Relative Position, exposing weak positional judgments alongside near-perfect motion reasoning. Inference-time enhancements yield similarly selective progress: World-Frame Motion accounts for 78.6% of GPT-5.5's net thinking gain, while SpatialClaw-based inference without external perception modules improves motion accuracy but reduces viewpoint and topological accuracy on both evaluated backbones. By bringing complementary spatial demands into a shared observation setting, SIGHT-Bench reveals where strong capabilities coexist with persistent weaknesses and where additional reasoning improves only some spatial abilities.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "공간추론 멀티모달 벤치마크 SIGHT-Bench 제안"
+        }
+      ]
+    },
+    "2612.24124": {
+      "arxiv_id": "2612.24124",
+      "paper_title": "OmniMRExam: A Comprehensive Multimodal Benchmark and a Vision-Language Model for Multi-Sequence MRI Understanding",
+      "abstract": "Magnetic resonance imaging (MRI) relies on multiple sequences that provide complementary information, making their joint interpretation essential for clinical diagnosis. Despite recent advances in medical multimodal large language models (MLLMs), existing approaches and benchmarks predominantly focus on individual 3D volumes or specific anatomical regions, leaving their ability to integrate information across MRI sequences insufficiently evaluated. To address this gap, we introduce OmniMRExam, a large-scale, multicenter MRI benchmark comprising 4,177 examinations, 44,140 3D image volumes, and 8,500 vision-language tasks from over 15 clinical centers, covering 53 anatomical sites across seven body regions. Our systematic evaluation of 25 MLLMs across eight clinical dimensions reveals substantial limitations in quantitative multi-sequence reasoning and susceptibility to hallucinations. Motivated by these findings and the computational challenges of multi-sequence interpretation, we introduce OmniMR, a native 3D MLLM featuring spatially guided visual token merging to efficiently integrate information across MRI sequences. OmniMR outperforms the strongest baseline by 5.85 percentage points in closed-ended visual question answering and achieves the highest scores across all three report generation metrics, while reducing visual tokens per volume by 75%. The code, model, and benchmark will be released on https://github.com/Frankenstein2026/OmniMRExam.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중 시퀀스 MRI 멀티모달 벤치마크 OmniMRExam 공개 예정"
+        }
+      ]
+    },
+    "2612.24169": {
+      "arxiv_id": "2612.24169",
+      "paper_title": "PL-Bench: Can LLM Agents Construct Mechanized Proofs of Type System Metatheory?",
+      "abstract": "Large language model (LLM) agents can assist mathematical research, but their ability to prove theorems about programming language type systems is less well understood. Mathematics competitions and well-known open problems provide common benchmarks for evaluating agents. Type-system research lacks a similarly established collection of proof problems. We introduce PL-Bench, a benchmark of 100 tasks covering 145 theorems drawn from the Rocq artifacts of type-system papers published over the past decade. Each task supplies the authors' definitions and theorem statements and requires mechanized proofs. The tasks range from type safety to the correctness of algorithms used in proof-assistant kernels. With five hours per task, four of five agents solved at least 90 tasks, and GPT-6.2 Astra solved 99. Each of these four agents used fewer lines of proof code than the original authors on over 80% of its solved tasks. GPT-6.2 Sol solved more tasks in Rocq and Lean 4 than in Isabelle/HOL. Across five variable-binding encodings in Rocq, Sol generally found proofs fastest with the locally nameless representation or de Bruijn indices. These results show that once researchers specify a type system and its intended properties, they can delegate most of the formal proof work to leading LLM agents. We release the benchmark tasks and evaluation code at https://github.com/zzhisthebest/PL-Benchmark.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "형식 증명 에이전트 벤치마크 PL-Bench 제안 및 공개"
+        }
+      ]
+    },
+    "2612.24203": {
+      "arxiv_id": "2612.24203",
+      "paper_title": "AUB-Wiki: Benchmarking Uncertainty Decomposition in Language Models under Controlled Ambiguity",
+      "abstract": "Uncertainty in Language Model (LM) answers is commonly decomposed into aleatoric uncertainty, arising from ambiguity in the question, and epistemic uncertainty, arising from missing model knowledge. Evaluating such decompositions requires a benchmark on which the two sources can be measured separately. Existing ambiguous-question datasets do not allow this: at best, they provide ground truth for ambiguity, and they lack an independent measure of knowledge difficulty for each clarification, so a method's aleatoric and epistemic estimates cannot be checked against separate references. We introduce Ambiguity and Uncertainty Benchmarking Wiki (AUB-Wiki), a benchmark of referentially ambiguous questions generated deterministically from Wikidata without any language model in the loop. Each question is paired with the complete set of clarifications implied by the knowledge graph, and each clarification has a verified answer and a model-independent coverage score. Most questions also have a matched unambiguous control. The number of clarifications and their coverage form two near-independent axes of ambiguity and knowledge difficulty. We use AUB-Wiki to benchmark uncertainty quantification and uncertainty decomposition methods across several open-weight language models, evaluating whether they attribute uncertainty to ambiguity or to incomplete knowledge. The benchmark and generation pipeline are released to support controlled evaluation of uncertainty decomposition.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "불확실성 분해 평가 벤치마크 AUB-Wiki 제안 및 공개"
+        }
+      ]
+    },
+    "2612.24283": {
+      "arxiv_id": "2612.24283",
+      "paper_title": "Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems",
+      "abstract": "Intelligent systems that operate in the real world, whether generating future predictions, executing embodied instructions, or interpreting complex visual scenes, share a common prerequisite: the ability to reason about when and why events occur. Despite this shared dependency, multimodal large language models (MLLMs), world models, and vision-language-action systems (VLAs) have historically been evaluated in isolation, with no unified framework for exposing their common limitations in temporal reasoning and event progression understanding. We introduce Orderbench, which identifies temporal ordering as a natural intersection across these model families and enables task-aligned evaluation under a shared event-centric data foundation. Orderbench adapts this foundation to each model family's strengths: frame ranking for MLLMs, task progress estimation for VLAs, and future-frame prediction for world models. The resulting benchmark contains 4,000 event sequences spanning the Daily Life and Robot domains. Extensive experiments show that even advanced models struggle substantially: in the two ordering-based protocols, the best performance remains below 40% accuracy, with gaps of approximately 10-20 percentage points between daily and robotic scenarios. We further investigate training-free contextual and reasoning strategies, together with supervised fine-tuning. The results show that structured context and explicit relational reasoning yield modest gains, while supervised adaptation more clearly improves complete-sequence recovery. We believe Orderbench will support future research on temporally robust and causally aware world models and embodied AI systems.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "시간·인과 추론 통합 벤치마크 Orderbench 제안"
+        }
+      ]
+    },
+    "2612.24433": {
+      "arxiv_id": "2612.24433",
+      "paper_title": "Tangram-DGU: Benchmarking Design Generation and Understanding in Multimodal Large Language Models",
+      "abstract": "Real-world design requires arranging elements in appropriate spatial configurations so that the resulting composition is both geometrically coherent and semantically expressive. Human observers naturally group spatially proximate elements into perceptual wholes, allowing meaning to emerge from their composition. Multimodal Large Language Models (MLLMs) are rapidly reshaping design workflows, yet their ability to generate and understand such compositional designs has not been systematically evaluated. We introduce Tangram-DGU, a benchmark for design generation and understanding using abstract tangram designs. Tangram-DGU comprises two task families and six complementary tasks. Design Generation includes Open-Ended Design, Partial Completion, and Misplacement Repair, assessing whether models can construct and revise geometrically valid and semantically meaningful designs. Design Understanding includes Piece Naming, Partition Naming, and Piece Assignment, examining semantic grounding and part-whole reasoning at different levels of abstraction. We evaluate six open-source models spanning multiple scales and two proprietary models. Our results show that performance does not scale monotonically with model size. Multimodal input generally benefits design understanding, whereas its effect on design generation varies substantially across models. Moreover, even the strongest models exhibit considerable differences from the human reference levels in both design generation and understanding.",
+      "paper_updated": "2026-12-16T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "디자인 생성·이해 MLLM 벤치마크 Tangram-DGU 제안"
+        }
+      ]
+    },
+    "2612.24519": {
+      "arxiv_id": "2612.24519",
+      "paper_title": "WindBench: Benchmarking Multistep Wind-Energy Calculations and Condition Dilution in Large Language Models",
+      "abstract": "Evaluations of large language models (LLMs) in wind energy have focused primarily on domain knowledge and document retrieval, leaving multistep numerical calculation without a unified closed-book benchmark with independently verifiable results. How attention allocated to numerical conditions specified in an engineering problem evolves over a long reasoning trace also remains unclear. Here, WindBench was developed to assess whether LLMs can apply multiple given parameters across multistep wind energy calculations. The benchmark comprises 1,000 items spanning 10 wind energy subdomains, including 875 multistep calculation items supplied with prescribed operating parameters and independently recomputed reference values. Responses are required in specified units and graded against prespecified relative tolerances. Across 7 frontier models and 3 small open-source models, accuracy generally decreased as the number of given numerical conditions increased, and 5 frontier models with extended reasoning traces generated longer outputs on incorrect attempts than on correct ones. When 248 Qwen3-8B reasoning traces were replayed, attention to the numerical values in the prompt declined progressively along the trace: the median ratio of attention per condition token in the final 1,000 tokens to that in the first 1,000 tokens was 8.55%. Across 60 traces analysed for numerical repetition, mean total attention directed to earlier copies of a value written in the trace was 18.4 times that directed to the original value in the prompt. This progressive decline in attention to the original prompt conditions is termed condition dilution, for which an asymptotic inverse-context-length upper bound on softmax attention is derived under bounded attention scores. Together, the theoretical bound and trace-replay measurements provide a testable hypothesis for error propagation in long engineering calculations.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:31:39Z",
+      "input_sha256": "5ac4ed368089f9bff8e11a3d875e5b4264541fdc9038127a612aa68d5bc745d6",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "풍력 다단계 계산 벤치마크 WindBench 1,000문항 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -141503,10 +141863,30 @@
         "2612.23063",
         "2612.23106",
         "2612.23203",
-        "2612.23242"
+        "2612.23242",
+        "2612.23283",
+        "2612.23486",
+        "2612.23632",
+        "2612.23642",
+        "2612.23650",
+        "2612.23734",
+        "2612.23759",
+        "2612.23860",
+        "2612.23933",
+        "2612.23946",
+        "2612.24001",
+        "2612.24019",
+        "2612.24105",
+        "2612.24114",
+        "2612.24124",
+        "2612.24169",
+        "2612.24203",
+        "2612.24283",
+        "2612.24433",
+        "2612.24519"
       ],
-      "calls": 15,
-      "cost_usd": 1.0976
+      "calls": 16,
+      "cost_usd": 1.1653
     }
   },
   "reaudits": [
