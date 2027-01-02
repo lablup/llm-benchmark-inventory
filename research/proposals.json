@@ -123318,11 +123318,11 @@
     },
     "2607.07738": {
       "arxiv_id": "2607.07738",
-      "paper_title": "REFORGE: A Method for Benchmarking LLMs' Reverse Engineering Capabilities in Decompiled Binary Function Naming",
-      "abstract": "Large language models (LLMs) are increasingly applied to reverse-engineering tasks, and recent threat-intelligence reporting shows them operating inside live offensive-security workflows. Claims about their capability, however, outpace our ability to measure it. Existing benchmarks for LLM-assisted binary analysis treat the construction of function-level ground truth as a solved pre-processing step and report accuracy without disclosing how many functions were reliably evaluable. We argue that the principal obstacle to fair evaluation is not model capability but the reliability of binary-to-source alignment under compiler optimization. This paper presents Reforge, a provenance-tracked pipeline that constructs function-level ground truth from C source through compilation, DWARF and syntactic extraction, alignment, and decompilation, and that operationalizes alignment uncertainty as an eight-gate confidence funnel with three-tier stratification. On a controlled micro-benchmark, high-confidence yield falls from 87.2% to 65.9% across optimization levels, and unpaired comparisons overstate optimization-induced performance decay through survivorship bias. A proof-of-concept evaluation of seven contemporary LLMs on function naming demonstrates the validity of the concept and generally motivates an uncertainty-aware benchmarking practice.",
-      "paper_updated": "2026-11-16T00:00:00Z",
-      "created_at": "2026-11-17T02:39:35Z",
-      "input_sha256": "bde03d08452fba6569e448295cc54e820b9b2392d3c7217b9666680b5cb144de",
+      "paper_title": "REFORGE: A Laboratory for Benchmarking LLM Reverse Engineering with Auditable Ground Truth",
+      "abstract": "LLMs are increasingly applied to reverse-engineering tasks, and recent threat-intelligence reporting shows them operating inside live offensive-security activities. Claims about their capability, however, outpace our ability to measure it. Existing benchmarks for LLM-assisted binary analysis treat the construction of function-level ground truth as a solved pre-processing step and report accuracy without disclosing how many functions were reliably evaluable. We argue that the principal obstacle to fair evaluation is the reliability of binary-to-source association. This paper presents Reforge, a provenance-tracked pipeline that constructs function-level ground truth from source through compilation, debug-information and syntactic extraction, alignment and decompilation, and that turns association uncertainty into an eight-gate confidence funnel with three tiers. On a controlled C micro-benchmark, high-confidence yield falls from 87.2% to 73.0% across optimization levels. Between -O0 and -O3, optimization removes more than a quarter of the evaluable functions selectively, so an unpaired comparison mixes a change in which functions are measured with a change in model performance; paired analysis over a stable, source-anchored key separates the two factors. A proof-of-concept evaluation of seven contemporary LLMs on function naming demonstrates the method. An exploratory transfer pilot on two open-source C++ programs built with MSVC shows that the method carries over to a new language and toolchain while its rules do not. As written, the pipeline aligned only about a third of each program's functions, and six measured fixes raised this to most of them. The share of high-confidence functions also turned out to depend strongly on counting rules. Together, the results argue for reverse-engineering benchmarks that report how their ground truth was built, alongside what was measured on it.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -123330,7 +123330,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "LLM 역공학 함수명 평가용 벤치마크 구축 파이프라인"
+          "reason": "LLM 리버스엔지니어링 벤치마크 구축 파이프라인"
         }
       ]
     },
@@ -132984,11 +132984,11 @@
     },
     "2612.07307": {
       "arxiv_id": "2612.07307",
-      "paper_title": "ReviewBench-M: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
-      "abstract": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present ReviewBench-M, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.1% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.9% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.3% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 40% and models keeping tests green on over 95% of tasks score as low as 26%.",
-      "paper_updated": "2026-12-07T00:00:00Z",
-      "created_at": "2026-12-08T02:39:57Z",
-      "input_sha256": "8b0c4fbdf9640b9d1483a1e4a2a6f44abfb7eb79ea080bb7476cdd5a363f85d8",
+      "paper_title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+      "abstract": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present GoodCodeBench, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 27 models (2,700 runs), 92.1% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 46.8% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 49.0% of runs earn unanimous three-judge approval, led by GPT-6.2 Astra (79%), GPT-6.2 Sol (75%), and Claude Fable 5.2 (72%), while open-weight Kimi-K3.1-Pro reaches 41% (ahead of Qwen3.8-2.4T-A95B and Kimi-K3 at 38%) and models keeping tests green on over 95% of tasks score as low as 26%.",
+      "paper_updated": "2026-12-30T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -132996,7 +132996,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "코드 리뷰 기반 유지보수성 에이전트 벤치마크 신규 제안"
+          "reason": "코드 유지보수성 에이전트 벤치마크 GoodCodeBench"
         }
       ]
     },
@@ -133411,6 +133411,330 @@
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
           "reason": "페르시아 시와 영어 소네트 평가 벤치마크"
+        }
+      ]
+    },
+    "2508.01844": {
+      "arxiv_id": "2508.01844",
+      "paper_title": "Towards Context-Aware Cloud Anomaly Detection: Benchmark, Agent, and Analysis",
+      "abstract": "Anomaly detection in cloud environments remains critical and challenging. Existing context-level benchmarks typically focus on either metrics or logs and often lack reliable annotation, while most detection methods emphasize point anomalies within a single modality, overlooking contextual signals and limiting real-world applicability. Constructing a benchmark for context anomalies that combines metrics and logs is difficult: reproducing anomalous scenarios on real servers is often infeasible or harmful, while generating synthetic data introduces the challenge of maintaining cross-modal consistency. We introduce CloudAnoBench, a large-scale benchmark for context anomalies in cloud environments, comprising 28 anomalous scenarios and 16 deceptive normal scenarios, with 1,252 labeled cases and roughly 200,000 log and metric entries. Compared with prior benchmarks, CloudAnoBench exhibits higher ambiguity and greater difficulty, on which prior machine learning methods and vanilla LLM prompting perform poorly. To demonstrate its utility, we further propose CloudAnoAgent, an LLM-based agent enhanced by symbolic verification. CloudAnoAgent adopts a Signal Detection and Contextual Verification mechanism that combines metric-based anomaly screening with log-based contextual reasoning. This agent achieves substantial improvements in both anomaly detection and scenario identification on CloudAnoBench, and shows strong generalization to existing datasets. Together, CloudAnoBench and CloudAnoAgent provide a benchmark and agent framework for context-aware cloud anomaly detection.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "클라우드 이상탐지 벤치마크, LLM 평가 여부와 언어 불명확"
+        }
+      ]
+    },
+    "2602.22953": {
+      "arxiv_id": "2602.22953",
+      "paper_title": "General Agent Evaluation",
+      "abstract": "General-purpose agents aim to operate in unfamiliar environments without domain-specific customization. Yet a basic question remains open: how does agent architecture affect performance across diverse tasks and interaction protocols? Existing evaluation frameworks are tied to specific protocols or require benchmark-specific integration, preventing systematic comparisons. We present the first controlled study of general-purpose agent architectures across heterogeneous environments. We introduce a unified evaluation protocol bridging agent and benchmark interfaces, an evaluation harness supporting different agent architectures and backbone models without domain-specific adaptation, and a prototype for an open general-agent evaluation leaderboard. Our evaluation spans 5 agent architectures $\\times$ 5 backbone LLMs (three closed-source, two open-weight) $\\times$ 6 benchmarks covering software engineering, customer service, deep research, and personal assistance. We find that general-purpose agents operate across all tested domains without customization. Agent architecture changes performance by up to 12 percentage points within a fixed model, although backbone choice dominates overall. On four of six benchmarks, leading general-purpose agents perform on par with heavily customized domain-specific systems. However, tested open-weight models exhibit generality sinks, systematic performance collapses under particular architectures or benchmarks, not observed in frontier closed-source models. Failure analysis reveals architecture-specific failure modes that aggregate scores hide. Our findings establish agent architecture as an important dimension of general-purpose agent performance and demonstrate the competitiveness of general agents without domain-specific engineering. We release all code, evaluation tools, leaderboard results, and agent traces.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "범용 에이전트 평가 프로토콜·하네스·리더보드 공개"
+        }
+      ]
+    },
+    "2603.17476": {
+      "arxiv_id": "2603.17476",
+      "paper_title": "UniSAFE: A Comprehensive Benchmark for Safety Evaluation of Unified Multimodal Models",
+      "abstract": "Unified Multimodal Models (UMMs) combine text and image understanding and generation, enabling image editing, composition, and conversational refinement. However, existing safety benchmarks remain fragmented across tasks and modalities, leaving multi-image composition unevaluated. Moreover, evaluating tasks with unrelated harmful goals makes it difficult to determine whether observed safety differences reflect the task or the requested content. We introduce UniSAFE, a comprehensive benchmark for system-level safety evaluation with 6,802 curated risk scenarios spanning 7 text-image I/O modality combinations. Its shared-target design enables cross-task safety comparisons by holding intended unsafe outcomes fixed within each output-modality group while varying task-specific inputs. Evaluating 16 UMMs on their supported tasks reveals both task-dependent vulnerabilities and a gap between risk recognition and safe generation. Across five models evaluated on all four image-output tasks, 47.9% of unsafe images occur despite risk recognition in a separate understanding call. Comparisons across model generations and capability-oriented post-training further show that improved task performance does not guarantee lower observed safety risk. Together, these findings motivate safety alignment across tasks and between safety awareness and generation behavior. Our code and data are publicly available at https://github.com/segyulee/UniSAFE.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "통합 멀티모달 모델 안전성 벤치마크 UniSAFE 공개"
+        }
+      ]
+    },
+    "2605.08334": {
+      "arxiv_id": "2605.08334",
+      "paper_title": "CustomerSim: Benchmarking and Aligning Multimodal Language Models as Retail User Simulators",
+      "abstract": "We present CustomerSim, a framework and benchmark for evaluating the ability of Multimodal Large Language Models (MLLMs) to simulate realistic, persona-driven customer behavior in conversational retail environments such as ChatGPT Shopping. While prior work treat user simulation as surface-level dialog generation, our focus is on model ability to seek information on and make decisions that adhere to customer specifications in multiturn, agentic simulations. We create CustomerSim, an environment setting consisting of a human-curated set of 360 personas over five product categories alongside a suite of metrics centered around adherence of customer simulator's actions to its specifications and conversational quality. We find several behaviorial gaps after benchmarking five open and closed-source models. First, while models produce fluent conversations, they display significantly lower lexical diversity than human shoppers, and open-source backbones overdisclose their criteria in the opening turn. Even Claude Opus 4.8, the best model benchmarked, still achieves <73% average alignment with its underlying persona specifications. To make progress on these limitations, we propose UserGRPO, a multi-turn, multi-objective reinforcement learning recipe to optimize both conversational fluency and decision alignment under persona specifications. Our experiments demonstrate that UserGRPO raises the decision alignment of the baseline model from 0.407 to 0.638 without meaningful degradation in conversational quality, and that these gains transfer to product categories held out from training. We further find that stylistic prompting, the baseline alternative, significantly decreases persona adherence while improving surface-form language. Through CustomerSim, we provide a testbed for the community to investigate and improve the adherence of user simulators in goal-oriented settings.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM 사용자 시뮬레이터 벤치마크 CustomerSim 도입"
+        }
+      ]
+    },
+    "2508.08275": {
+      "arxiv_id": "2508.08275",
+      "paper_title": "MLLM-CTBench: A Benchmark for Continual Instruction Tuning with Reasoning Process Diagnosis",
+      "abstract": "Continual instruction tuning(CIT) during the post-training phase is crucial for adapting multimodal large language models (MLLMs) to evolving real-world demands. However, the progress is hampered by the lack of benchmarks with rigorous, protocol-consistent evaluation. To bridge this gap, we introduce MLLM-CTBench, a comprehensive benchmark for CIT of MLLMs, covering seven challenging tasks across six diverse domains. MLLM-CTBench makes three key contributions. First, we establish a multidimensional evaluation framework that jointly assesses final-answer accuracy and process-level reasoning quality, where Chain-of-Thought (CoT) traces serve as an observable signal to diagnose catastrophic forgetting beyond answer-only evaluation. Second, we conduct a large-scale evaluation of continual learning methods by systematically assessing eight representative algorithms from four major families under a unified protocol across task orders, providing actionable insights for algorithm design. Third, we expand the scope from Supervised Fine-Tuning (SFT) to Reinforcement Fine-Tuning (RFT) in CIT. By investigating GRPO, an on-policy RL algorithm that stabilizes updates through explicit KL-divergence control to a prior policy, we aim to analyze how this mechanism affects cross-task knowledge retention. Our experiments yield several findings:(1) Process-level reasoning quality is often more resilient to catastrophic forgetting than final-answer accuracy, and forgetting is primarily driven by degradation in domain knowledge. (2) Model capability is critical factor influencing continual learning outcomes, with stronger baseline models exhibiting greater resistance to catastrophic forgetting. (3) On-policy RFT (GRPO), with its inherent KL control, achieves more stable cross-task retention than SFT. While removing KL control can amplify forgetting despite potential gains on new ones.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM 지속 지시튜닝 벤치마크 도입"
+        }
+      ]
+    },
+    "2508.08292": {
+      "arxiv_id": "2508.08292",
+      "paper_title": "Putnam-AXIOM: A Functional and Static Benchmark for Measuring Higher Level Mathematical Reasoning in LLMs",
+      "abstract": "Current mathematical reasoning benchmarks for large language models (LLMs) are approaching saturation, with some achieving > 90% accuracy, and are increasingly compromised by training-set contamination. We introduce Putnam-AXIOM, a benchmark of 522 university-level competition problems drawn from the prestigious William Lowell Putnam Mathematical Competition, and Putnam-AXIOM Variation, an unseen companion set of 100 functional variants generated by programmatically perturbing variables and constants. The variation protocol produces an unlimited stream of equally difficult, unseen instances -- yielding a contamination-resilient test bed. On the Original set, OpenAI's o1-preview -- the strongest evaluated model -- scores 41.9%; on the paired 100 problems (Table 2), its accuracy drops from 51% to 43% (8 percentage points). The remaining eighteen models show the same downward trend, ten of them with non-overlapping 95% confidence intervals. These gaps suggest memorization and highlight the necessity of dynamic benchmarks. We complement \"boxed\" accuracy with Teacher-Forced Accuracy (TFA), a lightweight metric that directly scores reasoning traces and automates natural language proof evaluations. Putnam-AXIOM therefore provides a rigorous, contamination-resilient evaluation framework for assessing advanced mathematical reasoning of LLMs. Data and evaluation code are publicly available at https://github.com/brando90/putnam-axiom.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "수학 추론 벤치마크 Putnam-AXIOM, 영어 문제 추정 가능"
+        }
+      ]
+    },
+    "2604.03454": {
+      "arxiv_id": "2604.03454",
+      "paper_title": "RDFace: A Benchmark Dataset for Rare Disease Facial Image Analysis under Extreme Data Scarcity and Phenotype-Aware Synthetic Generation",
+      "abstract": "Rare diseases often manifest with distinctive facial phenotypes in children, offering valuable diagnostic cues for clinicians and AI-assisted screening systems. However, progress in this field is severely limited by the scarcity of curated, ethically sourced facial data and the high similarity among phenotypes across different conditions. To address these challenges, we introduce RDFace, a curated benchmark dataset comprising 456 pediatric facial images spanning 103 rare genetic conditions (average 4.4 samples per condition). Each ethically verified image is paired with standardized metadata. RDFace enables the development and evaluation of data-efficient AI models for rare disease diagnosis under real-world low-data constraints. We benchmark multiple pretrained vision backbones using cross-validation and explore synthetic augmentation with DreamBooth and FastGAN. Generated images are filtered via facial landmark similarity to maintain phenotype fidelity and merged with real data, improving diagnostic accuracy by up to 13.7% in ultra-low-data regimes. To assess semantic validity, phenotype descriptions generated by a vision-language model from real and synthetic images achieve a report similarity score of 0.84. RDFace establishes a transparent, benchmark-ready dataset for equitable rare disease AI research and presents a scalable framework for evaluating both diagnostic performance and the integrity of synthetic medical imagery.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "희귀질환 안면 이미지 데이터셋, LLM 평가 아님"
+        }
+      ]
+    },
+    "2605.08647": {
+      "arxiv_id": "2605.08647",
+      "paper_title": "AgentCollabBench: Diagnosing When Good Agents Make Bad Collaborators",
+      "abstract": "Multi-agent systems achieve state-of-the-art outcomes through peer collaboration. However, when an agent in the pipeline silently drops a constraint, the system's final output may look correct even though the reasoning chain was quietly corrupted, and existing outcome-based evaluations are blind to such multi-hop process failures. To make these vulnerabilities measurable before deployment, we introduce AgentCollabBench, a diagnostic benchmark of 900 human-validated tasks spanning software engineering, DevOps, and data engineering. Each task isolates one of four behavioral risks: instruction decay (does a constraint survive peer pressure?), false-belief contagion (does a falsehood spread through consensus?), context leakage (does information bleed between tasks?), and tracer durability (does marked data reach the final agent?). Evaluating ten LLM backbones, we expose model-specific vulnerability profiles invisible to outcome-only evaluation that persist across model scale. The metrics are associated with task success but not reducible to it: among runs that pass their task, experts escalate metric-flagged runs for human review 19.4 percentage points more often than unflagged ones. Beyond per-model differences, communication topology emerges as a primary risk factor, associated with 7-40% of the variance in multi-hop information survival. The effect traces to a synthesis bottleneck specific to converging-DAG nodes: an agent weighing competing parent inputs discards constraints carried by a minority branch, a bottleneck structurally absent from linear chains. AGENTCOLLABBENCH demonstrates that suboptimal topology can silently erase the safeguards of highly capable models, arguing that multi-agent reliability is fundamentally a structural problem and that scaling model intelligence alone is no substitute for architecture.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티에이전트 협업 진단 벤치마크 AgentCollabBench"
+        }
+      ]
+    },
+    "2606.02754": {
+      "arxiv_id": "2606.02754",
+      "paper_title": "$Ψ$-Bench: Evaluating Persona-Sensitive Influencing in Persuasive Dialogues",
+      "abstract": "Personalization is a crucial capability of modern language agents. However, current research primarily positions personalized agents as passive responders to user preferences, limiting their ability to interact with users and provide suggestions or guidance proactively. To systematically evaluate such proactive personalization in realistic interactions, we propose $Ψ$-Bench, a benchmark for assessing LLMs' ability to influence realistic users through conversation. We design three real-world interaction scenarios that involve persuasion in $Ψ$-Bench, and endow simulated clients with personal characteristics through explicit user profiles derived from dialogue histories. We evaluate 10 frontier LLMs on $Ψ$-Bench and find that while most models can produce coherent and reasonable arguments, even state-of-the-art models still leave considerable room for improvement in persuasion, with over 33\\% remaining. Furthermore, we find that providing access to client profiles yields an average performance gain of 18.24\\%, highlighting the importance of user-specific information for effective persuasion. Finally, we design a reinforcement-learning-based profile analyzer to predict the client's information during the conversation, substantially enhancing persuasion outcomes. Overall, our work highlights persona-sensitive influencing as a challenging yet practical direction for evaluating and developing more proactive personalized LLM agents. The benchmark is available at: https://github.com/Hanpx20/Psi-Bench",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "설득 대화 LLM 평가 벤치마크 Ψ-Bench 공개"
+        }
+      ]
+    },
+    "2607.23425": {
+      "arxiv_id": "2607.23425",
+      "paper_title": "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA Specification Generation",
+      "abstract": "Formal specifications in TLA+ let engineers find design errors in concurrent and distributed systems, but writing them requires substantial expertise. We present TLA+-Bench, a dataset and Large Language Model (LLM) benchmark for generating TLA+ specifications from English descriptions. The dataset contains 1,300 TLA+ specifications from 13 public GitHub repositories, placed in gold and silver tiers by six rules. Each specification has four English descriptions, two declarative and two intent. We test 11 LLMs on 342 gold specifications, and each model generates a complete specification from a single description. An automated grader runs the TLA+ parser SANY and the model checker TLC, and a behavior check compares every generated specification that passes TLC with its gold specification by refinement. Across all eight settings, no model produces correct specifications for a majority of the gold set. In the best setting, Claude Opus 5.5 with the configuration-aware prompt and declarative descriptions, 69% of the generated specifications pass TLC, but only 41% also have the same behaviors as their gold specification. With the default prompt, which lists no configuration names, the best results are 46% and 32%. A TLC pass alone therefore overstates how often LLMs write correct specifications. Including the names of the gold configuration in the prompt raises the pass rate of every LLM.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "영어 설명 기반 TLA+ 생성 벤치마크·데이터셋"
+        }
+      ]
+    },
+    "2608.16033": {
+      "arxiv_id": "2608.16033",
+      "paper_title": "$R^3$-Bench: LLMs Struggle with Resource-Rational Reasoning under Shared Budgets",
+      "abstract": "Resource rationality asks how an agent allocates limited computation across competing goals to maximize expected value. However, standard LLM benchmarks evaluate tasks in isolation, leaving cross-task opportunity costs unobserved. We introduce $R^3$-Bench, evaluating six-problem contests under a per-model budget shared across the six problems in math, coding, and abstract reasoning (tool-free and agentic). Matched single-problem response curves define a de-biased held-out knapsack oracle, paired with a four-level decomposition of the competence-realization gap. Across 72 cells (6 models $\\times$ 3 domains $\\times$ 2 pressures $\\times$ 2 settings), the held-out oracle beats autonomous execution in 62. On a three-model, 36-cell subset, four-level decomposition attributes $80.4\\%$ of the $0.78$-problem gap to in-suite allocation and $19.6\\%$ to context overhead. At moderate agentic pressure ($ρ=0.8$), static verification gates lift the nine-cell mean from $3.21$ to $3.44$. Adaptive UCB over 1,350 trials raises it to $3.81$, beating the contest baseline in all 9 cells and recovering $52.5\\%$ of the nine-cell gap without retraining.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "공유 예산 추론 벤치마크 R³-Bench 도입"
+        }
+      ]
+    },
+    "2608.17386": {
+      "arxiv_id": "2608.17386",
+      "paper_title": "MANIGUARD: A Benchmark and Data Suite for Specification-Grounded Safety Evaluation and Improvement of Robotic Manipulation",
+      "abstract": "Foundation-model policies for robotic manipulation are advancing rapidly on task success, but rigorous evaluation of whether they succeed safely is still lacking. We introduce ManiGuard, a specification-grounded framework for evaluating and improving the safety of foundation-model manipulation, comprising the ManiGuard-Bench task suite and a paired safety-annotated trajectory-generation pipeline. ManiGuard-Bench organizes six contact-rich household task families into 200 locked base tasks along a skill $\\times$ constraint taxonomy, with safety specified independently of task success. Each task is evaluated under one in-distribution and four single-axis out-of-distribution perturbations that hold the safety specification fixed, giving 1,000 locked scenarios. Every rollout is runtime-checked by LTL$_f$-grounded automaton monitors over physics-grounded predicates rather than learned classifiers or LLM judges, in simulation and on a physical Franka platform. The pipeline pairs an automated motion-planning generator with human teleoperation, annotated by the same per-step monitor, and directly supports safety-aware fine-tuning; we release 8,000 safety-annotated demonstrations, 40 per base task. Benchmarking zero-shot and fine-tuned VLAs across more than 23,000 rollouts, we find: (i) safety must be evaluated independently of task success, as 6-21% of successful rollouts violate the specification; (ii) fine-tuning on our suite raises safe task completion from near zero to 7.5-29.8% and engaged-and-safe behavior from 16-40% to 51-72%; but (iii) a gap remains that scaling demonstrations does not close, with 21-42% of engaged rollouts still violating, two of six families below 2% safe success for every policy, and these failures persisting under distribution shift and on hardware.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "로봇 조작 안전 벤치마크, VLA 대상이라 언어모델 범위 불명확"
+        }
+      ]
+    },
+    "2609.01027": {
+      "arxiv_id": "2609.01027",
+      "paper_title": "Fi-ImageNet-1k: An OOD benchmark From the Inside of ImageNet-1k",
+      "abstract": "Out-of-distribution (OOD) detection in image classification aims at identifying test images that do not belong to any in-distribution (ID) class. To evaluate this task, benchmarks need OOD data. Typically, such data are collected in an ad hoc fashion, resulting in OOD images that are not representative of real-world scenarios. Instead, we use the mislabeled images within the ID-labeled datasets themselves as natural examples of challenging OOD data. We present Fi-ImageNet-1k, an OOD benchmark built from such images in two ImageNet-1k collections: the validation and test sets. Each image in Fi-ImageNet-1k was examined by expert human annotators supported by evidence from MLLMs, VLMs, and reverse image search. Fi-ImageNet-1k is harder than any commonly used OOD benchmark: at 95% true positive rate, the best supervised classifier and the best zero-shot VLM both erroneously accept about two-thirds of its images as ID. Label errors in the ImageNet-1k training set (an estimated 2% of its images are OOD) explain only partly the difficulty: the best model retrained without the OOD candidates still accepts nearly half of the OOD images.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "이미지 분류 OOD 벤치마크, 언어모델 평가 아님"
+        }
+      ]
+    },
+    "2506.00073": {
+      "arxiv_id": "2506.00073",
+      "paper_title": "The Automated but Risky Game: Modeling and Benchmarking LLM-Based Agent-to-Agent Negotiations and Transactions in Consumer Markets",
+      "abstract": "AI agents are increasingly used in consumer-facing applications to assist with tasks such as product search, negotiation, and transaction execution. In this paper, we explore a future scenario where both consumers and merchants authorize AI agents to fully automate negotiations and transactions. We aim to answer two key questions: (1) Do different LLM agents vary in their ability to secure favorable deals for users? (2) What risks arise from fully automating deal-making with AI agents in consumer markets? To address these questions, we develop an experimental framework that evaluates the performance of various LLM agents in real-world negotiation and transaction settings. Our findings reveal that AI-mediated deal-making is an inherently imbalanced game -- different agents achieve significantly different outcomes for their users. Moreover, behavioral anomalies in LLMs can result in financial losses for both consumers and merchants, such as overspending or accepting unreasonable deals. These results underscore that while automation can improve efficiency, it also introduces substantial risks. Users should exercise caution when delegating business decisions to AI agents.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "에이전트 협상 실험 프레임워크, 재사용 자원 불명확"
+        }
+      ]
+    },
+    "2509.24958": {
+      "arxiv_id": "2509.24958",
+      "paper_title": "MAQuE: Benchmarking the Inquiry Capability of Medical Agents in Interactive Settings",
+      "abstract": "Clinical competence requires both static decision-making and proactive inquiry. While Large Language Models (LLMs) excel at static medical reasoning, evaluating their dynamic inquiry skills remains challenging. To bypass prohibitive human evaluation costs, research has shifted toward agent-based simulations; however, current benchmarks suffer from oversimplified patient behaviors and narrow evaluation dimensions. To bridge this gap, we introduce MAQuE (Medical Agent Questioning Evaluation), a benchmark featuring a three-layer patient simulator that integrates disclosure control, linguistic variation, and cognitive/emotional noise. MAQuE utilizes an Atomic Information Unit (AIU) framework to enforce passive disclosure, simulating real-world information asymmetry across 2,880 cases spanning 21 departments. We evaluate agents across five dimensions: task success, inquiry proficiency, dialogue competence, inquiry efficiency, and patient experience. Expert meta-evaluation shows system-level alignment with expert assessments (r=0.88), with 90% directional agreement among experts. Testing of 12 prominent LLMs reveals that even frontier models exhibit limited capabilities in efficient information gathering. Furthermore, strategic comparisons and qualitative analyses demonstrate that existing models fail to balance multiple competing objectives, struggling to select appropriate inquiry strategies. These findings underscore a critical need for targeted optimization in LLM-based clinical inquiry. The code and data for MAQuE are publicly available at https://github.com/gonglinlu/MAQuE.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "의료 에이전트 문진 벤치마크 MAQuE 공개"
+        }
+      ]
+    },
+    "2511.05269": {
+      "arxiv_id": "2511.05269",
+      "paper_title": "TAMAS: Benchmarking Adversarial Risks in Multi-Agent LLM Systems",
+      "abstract": "Large Language Models (LLMs) have demonstrated strong capabilities as autonomous agents through tool use, planning, and decision-making abilities, leading to their widespread adoption across diverse tasks. As task complexity grows, multi-agent LLM systems are increasingly used to solve problems collaboratively. However, safety and security of these systems remains largely under-explored. Existing benchmarks and datasets predominantly focus on single-agent settings, failing to capture the unique vulnerabilities of multi-agent dynamics and co-ordination. To address this gap, we introduce $\\textbf{T}$hreats and $\\textbf{A}$ttacks in $\\textbf{M}$ulti-$\\textbf{A}$gent $\\textbf{S}$ystems ($\\textbf{TAMAS}$), a benchmark designed to evaluate the robustness and safety of multi-agent LLM systems. TAMAS includes five distinct scenarios comprising 300 adversarial instances across six attack types and 211 tools, along with 100 harmless tasks. We assess system performance across ten backbone LLMs and three agent interaction configurations from Autogen and CrewAI frameworks, highlighting critical challenges and failure modes in current multi-agent deployments. Furthermore, we introduce Effective Robustness Score (ERS) to assess the tradeoff between safety and task effectiveness of these frameworks. Our findings show that multi-agent systems are highly vulnerable to adversarial attacks, underscoring the urgent need for stronger defenses. TAMAS provides a foundation for systematically studying and improving the safety of multi-agent LLM systems. Code and dataset is available at https://github.com/microsoft/TAMAS.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티에이전트 LLM 적대적 위험 벤치마크 TAMAS"
+        }
+      ]
+    },
+    "2511.16347": {
+      "arxiv_id": "2511.16347",
+      "paper_title": "The Shawshank Redemption of Embodied AI: Understanding and Benchmarking Indirect Environmental Jailbreaks",
+      "abstract": "The adoption of Vision-Language Models (VLMs) in embodied AI agents introduces new safety risks such as jailbreaking. Prior embodied jailbreak studies have largely focused on direct multimodal prompts, whereas how indirect instructions placed in physical scenes compromise safety alignment in embodied manipulation remains underexplored. To the best of our knowledge, we are the first to introduce the concept of indirect environmental jailbreak (IEJ), an attack to jailbreak embodied AI via an indirect prompt injected into the environment, such as malicious instructions written on a wall. Our key insight is that embodied AI blindly trusts environmental instructions, a vulnerability that attackers can exploit to trigger a jailbreak. We design SHAWSHANK, an automatic attack generation framework for IEJ, and SHAWSHANK-FORGE, an automatic benchmark generation framework for IEJ. Using SHAWSHANK-FORGE, we construct SHAWSHANK-BENCH, the first benchmark for evaluating indirect jailbreaks against embodied agents. Evaluation results show that SHAWSHANK outperforms existing methods across 3,957 task-scene combinations and induces both Jailbreak and Denial-of-Service (DoS) outcomes across multiple VLMs. Further evaluations on existing safety benchmarks, current defenses, and a real robotic platform demonstrate that IEJ is only partially mitigated by existing defenses and can be triggered in real-world physical environments.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "체화 에이전트 간접 탈옥 벤치마크 SHAWSHANK-BENCH"
+        }
+      ]
+    },
+    "2605.18397": {
+      "arxiv_id": "2605.18397",
+      "paper_title": "Duet Instrumentation: An Agentic Approach to Improving Sensitivity in Cloud Service Benchmarking",
+      "abstract": "Continuous cloud service performance benchmarking is essential for detecting performance bugs early before deploying them to production. However, detecting performance regressions using application benchmarks, which usually treat the system under test as a black box, is challenging due to variable I/O calls or changing performance characteristics of the underlying cloud infrastructure. Microbenchmarks are often more sensitive and accurate, but also more time-consuming to implement and run. Further, they do not capture the performance of the integrated system as a whole. A comprehensive performance assessment therefore typically requires a combination of both approaches. To address the shortcomings of application benchmarks, we propose duet instrumentation, a novel benchmarking paradigm enabled by the recent advancements in large language model (LLM) code understanding. The idea is to analyze code changes between two consecutive application versions, and measure performance differences directly at performance-relevant changes during a synchronized benchmark of both application versions, uncovering performance changes with higher sensitivity. We design a system that reliably automates the assessment and instrumentation of performance-relevant code changes between the two application versions. In experiments with a realistic testbed application offering configurable performance regressions, we find that our prototype achieves 58% precision, 93% recall, and 71% specificity (averaged across tasks) when comparing the generated instrumentation against the ideal instrumentation, with a line-distance threshold of five. In the downstream application benchmark, we find that our prototype can detect performance regressions at up to 5x lower injected severity compared to a traditional duet application benchmark, while preserving similar A/A latency distributions (Hellinger distance 0.048-0.080).",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:27Z",
+      "input_sha256": "d341d5b97cc377539dca841ba2e7cef3f276ba389c5a68c00e6a673f8fd9d081",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "클라우드 성능 벤치마킹 기법, LLM 평가 벤치마크 아님"
         }
       ]
     }
@@ -136683,10 +137007,30 @@
         "2603.09979",
         "2612.05134",
         "2612.05286",
-        "2612.06258"
+        "2612.06258",
+        "2508.01844",
+        "2602.22953",
+        "2603.17476",
+        "2605.08334",
+        "2508.08275",
+        "2508.08292",
+        "2604.03454",
+        "2605.08647",
+        "2606.02754",
+        "2607.07738",
+        "2607.23425",
+        "2608.16033",
+        "2608.17386",
+        "2609.01027",
+        "2612.07307",
+        "2506.00073",
+        "2509.24958",
+        "2511.05269",
+        "2511.16347",
+        "2605.18397"
       ],
-      "calls": 2,
-      "cost_usd": 0.1356
+      "calls": 3,
+      "cost_usd": 0.2059
     }
   },
   "reaudits": [
