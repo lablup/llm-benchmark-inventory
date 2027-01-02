@@ -93816,22 +93816,18 @@
     "2609.11243": {
       "arxiv_id": "2609.11243",
       "paper_title": "Sci-MMR: Benchmarking Multi-Step Evidence-Grounded Scientific Reasoning in Multimodal Agents",
-      "abstract": "Autonomous research agents are increasingly expected to search the literature, analyze experimental evidence, and generate scientific hypotheses. These capabilities require multi-step evidence grounded reasoning that progressively acquires, integrates, and verifies evidence before reaching a conclusion. Existing multimodal benchmarks, however, largely evaluate final-answer accuracy, leaving open whether predictions are actually supported by traceable scientific evidence. We introduce Sci-MMR, a benchmark for multi-step evidence-grounded scientific reasoning built on structured argument graphs linking scientific claims, citation-grounded knowledge, visual evidence, and supporting regions. Sci-MMR comprises 235 multi-hop reasoning tasks spanning four scientific disciplines, with an average of nine figure panels per task. Evaluating eight frontier multimodal models, we find that answer accuracy consistently exceeds complete-evidence recovery rate by more than 20%, revealing a substantial gap that answer-only evaluation is structurally unable to capture. Through controlled interventions, we identify two fundamental bottlenecks. First, evidence acquisition: models struggle to extract complete structured evidence from scientific figures, accounting for 57.2% of failures. While cropping tools yield modest gains (+4.5 points), providing gold evidence improves accuracy by up to 37.0 points, indicating difficulty in assembling complete multi-region evidence. Second, evidence integration: models struggle to translate available evidence into correct conclusions, accounting for 31.8% of failures, while even with gold evidence the strongest model achieves only 69.1% accuracy on the hardest tasks. These findings indicate that current answer-centric benchmarks substantially overestimate the evidence-grounded reasoning capabilities of multimodal research agents",
-      "paper_updated": "2026-09-24T00:00:00Z",
-      "created_at": "2026-10-19T13:44:34Z",
-      "input_sha256": "8919df0c2946aa8ce87b9f86d7ad25577ad7e0f438a862496e3133ae3d59ee2b",
-      "version": 4,
+      "abstract": "Autonomous research agents are increasingly expected to search the literature, analyze experimental evidence, and generate scientific hypotheses. These capabilities require multi-step evidence-grounded reasoning that progressively acquires, integrates, and verifies evidence before reaching a conclusion. Existing multimodal benchmarks, however, largely evaluate final-answer accuracy, leaving open whether predictions are actually supported by traceable scientific evidence. We introduce Sci-MMR, a benchmark for multi-step evidence-grounded scientific reasoning built on structured argument graphs linking scientific claims, citation-grounded knowledge, visual evidence, and supporting regions. Sci-MMR comprises 235 multi-hop reasoning tasks spanning four scientific disciplines, with an average of nine figure panels per task. Evaluating eight frontier multimodal models, we find that answer accuracy consistently exceeds complete-evidence recovery rate by more than 20%, revealing a substantial gap that answer-only evaluation is structurally unable to capture. Through controlled interventions, we identify two fundamental bottlenecks. First, evidence acquisition: models struggle to extract complete structured evidence from scientific figures, accounting for 57.2% of failures. While cropping tools yield modest gains (+4.5 points), providing gold evidence improves accuracy by up to 37.0 points, indicating difficulty in assembling complete multi-region evidence. Second, evidence integration: models struggle to translate available evidence into correct conclusions, accounting for 31.8% of failures, while even with gold evidence the strongest model achieves only 69.1% accuracy on the hardest tasks. These findings indicate that current answer-centric benchmarks substantially overestimate the evidence-grounded reasoning capabilities of multimodal research agents.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "과학적 다단계 추론 벤치마크로 평가에 부합"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "다단계 근거 기반 과학 추론 멀티모달 벤치마크 제안"
+          "reason": "멀티모달 과학 추론 증거 기반 벤치마크 제안"
         }
       ]
     },
@@ -96092,22 +96088,18 @@
     "2609.32103": {
       "arxiv_id": "2609.32103",
       "paper_title": "LLM Unlearning Evaluation with TRIAGE",
-      "abstract": "Large language models can memorize private or harmful information, motivating machine unlearning methods that remove targeted knowledge while preserving other capabilities. However, existing evaluations rely primarily on behavioral benchmarks, which assess \\emph{whether} a model appears to forget but provide limited insight into \\emph{how} unlearning changes the model or affects related knowledge. We introduce \\textit{TRIAGE} (\\textit{Tripartite Representation-internal Introspection for Adjacency Gap Evaluation}), a benchmark-agnostic evaluation framework for characterizing these changes. TRIAGE uses diagonal approximations of the Fisher information and Hessian to measure changes in parameter sensitivity and local curvature, and utilizes a Forget / \\emph{Adjacent-Retain} / \\emph{Generic-Retain} partition to quantify an \\emph{adjacency gap} in semantically related knowledge. Based on the magnitude and distribution of these changes, TRIAGE further classifies each algorithm's update as \\emph{no-op}, \\emph{partially localized}, \\emph{collateral dominant}, or \\emph{globally destructive}. Across 12 unlearning methods, four language models, and the WMDP, TOFU, and MUSE benchmarks, we find that methods with similar behavioral forgetting can produce substantially different internal changes and patterns of collateral damage. These signatures also vary across models and benchmarks, indicating that the effects of unlearning are not determined solely by the unlearning algorithm. TRIAGE can be applied alongside existing unlearning benchmarks to complement behavioral evaluation with a model-internal view of how unlearning reshapes the model's parameter space and affects retained knowledge.",
-      "paper_updated": "2026-09-29T00:00:00Z",
-      "created_at": "2026-10-19T13:45:34Z",
-      "input_sha256": "9d775db6793221da042087d59d9cb1d76782187d3c3af3009d1f67d8c0d6896d",
-      "version": 4,
+      "abstract": "Large language models can memorize private or harmful information, motivating machine unlearning methods that remove targeted knowledge while preserving other capabilities. However, existing evaluations rely primarily on behavioral benchmarks, which assess whether a model appears to forget but provide limited insight into how unlearning changes the model or affects related knowledge. We introduce TRIAGE (Tripartite Representation-internal Introspection for Adjacency Gap Evaluation), a benchmark-agnostic framework for characterizing these changes. TRIAGE uses diagonal approximations of the Fisher information and Hessian to measure changes in parameter sensitivity and local curvature, and a Forget / Adjacent-Retain / Generic-Retain partition to quantify an adjacency gap in semantically related knowledge. Based on these changes, TRIAGE classifies each unlearned checkpoint's update as no-op, partially localized, adjacent-spread, or globally destructive, and flags assignments that are uncertain under resampling. Across 12 unlearning methods, four language models, and the WMDP, TOFU, and MUSE benchmarks, methods with similar behavioral forgetting can produce substantially different internal changes, including changes that extend to semantically adjacent knowledge. TRIAGE reveals consistent relationships between changes in parameter sensitivity, model behavior, and the persistence of forgotten knowledge under relearning, and its characterizations are stable under resampling. These patterns vary across models and benchmarks, highlighting the interaction between unlearning methods and the models to which they are applied. TRIAGE complements existing unlearning benchmarks with a model-internal view of how unlearning reshapes the model's parameter space and affects retained knowledge.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
-          "decision": "relevant",
-          "reason": "LLM 언러닝 평가 프레임워크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "언러닝 평가 프레임워크 TRIAGE 신규 제안"
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "언러닝 평가 프레임워크, 재사용 평가 자료 여부 불분명"
         }
       ]
     },
@@ -98303,23 +98295,19 @@
     },
     "2609.36218": {
       "arxiv_id": "2609.36218",
-      "paper_title": "CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles",
+      "paper_title": "CineSubBench: Evaluating How LLMs Understand Films Across Tasks, Languages, and Cultures",
       "abstract": "Large language models are increasingly evaluated in specialized domains such as law, medicine, software engineering, and cybersecurity, yet film remains comparatively underexplored despite requiring long-form narrative integration, multilingual interpretation, and culturally situated audience judgments. We introduce CineSubBench, a benchmark for evaluating long-context film understanding from multilingual movie subtitles. A subtitle track represents a film as thousands of short, temporally ordered utterances from which models must reconstruct characters, relationships, events, causal progression, and themes without explicit scene or event structure. CineSubBench contains 1,012 films with complete subtitle coverage in six languages, yielding 6,072 tracks and 8.13M timestamped subtitle entries. It provides a matched multi-task, multilingual, and multicultural (MultiX) evaluation setting: seven tasks span narrative reconstruction and abstraction, genre prediction, age suitability, country-specific motion-picture ratings across ten national classification systems, and subtitle-grounded language safety. Across nine LLMs, plot premises are recovered more reliably than event-complete synopses; cross-lingual consistency varies substantially across models and languages; national rating systems expose distinct calibration patterns; and strong profanity is far easier to ground than mild obscenity. CineSubBench establishes film as a long-context LLM evaluation domain and provides a unified benchmark for measuring narrative, multilingual, cultural, and evidence-grounding capabilities.",
-      "paper_updated": "2026-09-30T00:00:00Z",
-      "created_at": "2026-10-19T13:46:37Z",
-      "input_sha256": "ad0d7eacd71fef49c88084629a19eadce2fdfdb3bf838ba70056b8c8a90e8740",
-      "version": 4,
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "다국어 영화 자막 장문 서사 이해 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "6개 언어 영화 자막 기반 장문 서사·문화 이해 벤치마크 CineSubBench 제안, 한국어 포함 여부 불명이나 다국어 평가 자료"
+          "reason": "다국어 자막 기반 장문 영화 이해 벤치마크"
         }
       ]
     },
@@ -130689,10 +130677,10 @@
     "2611.41423": {
       "arxiv_id": "2611.41423",
       "paper_title": "MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
-      "abstract": "Maps provide compact spatial memory for multi-room exploration and long-horizon navigation, yet current spatial intelligence benchmarks predominantly focus on egocentric observations or reduce maps to lossy text and discrete choices. To advance Map Understanding and Reasoning in Indoor Spaces (MURIS), we introduce MURIS-Bench, a benchmark for direct visual-map reasoning through three continuous-coordinate tasks: ego-to-map localization (where am I), spatial language grounding (where to go), and path planning (how to get there). To support data-driven map reasoning, we develop a scalable pipeline that converts simulator and scan metadata into geometrically verified supervision, producing MURIS-Instruct with 186,646 synthetic and scan-derived examples. We evaluate 20 open-weight and proprietary MLLM configurations across synthetic and scan-derived environments, establishing a broad capability profile for direct visual-map reasoning. General-purpose MLLMs retain near-zero strict pose accuracy, while coarse semantic grounding and approximate route generation do not consistently translate into metric precision or collision-free execution. Controlled same-backbone experiments with MURIS further show that map-specific supervision can substantially improve these capabilities without task-specific architectural modules, while mixed-source training preserves synthetic performance and strengthens scan-domain generalization. Data-scale and difficulty analyses show that localization improves rapidly with supervision, while instance ambiguity and obstacle-constrained geometry remain the main grounding and planning challenges.",
-      "paper_updated": "2026-12-01T00:00:00Z",
-      "created_at": "2026-12-04T02:45:23Z",
-      "input_sha256": "e18822ace4a627d79d3d8765a5994684ed17430377e6645571294712f0171566",
+      "abstract": "Maps provide compact spatial memory for multi-room exploration and long-horizon navigation, yet current spatial intelligence benchmarks predominantly focus on egocentric observations or reduce maps to lossy text and discrete choices. To advance Map Understanding and Reasoning in Indoor Spaces (MURIS), we introduce MURIS-Bench, a benchmark for direct visual-map reasoning through three continuous-coordinate tasks: ego-to-map localization (where am I), spatial language grounding (where to go), and path planning (how to get there). To support data-driven map reasoning, we develop a scalable pipeline that converts simulator and scan metadata into geometrically verified supervision, producing MURIS-Instruct with 186,646 synthetic and scan-derived examples. We evaluate 20 open-weight and proprietary MLLM configurations across synthetic and scan-derived environments, establishing a broad capability profile for direct visual-map reasoning. General-purpose MLLMs retain near-zero strict pose accuracy, while coarse semantic grounding and approximate route generation do not consistently translate into metric precision or collision-free execution. Controlled same-backbone experiments with MURIS further show that map-specific supervision can substantially improve these capabilities without task-specific architectural modules, while mixed-source training preserves synthetic performance and strengthens scan-domain generalization. Data-scale and diagnostic analyses show that localization improves rapidly with supervision, whereas spatial precision, semantic disambiguation, and tight obstacle geometry remain the main grounding and planning challenges.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
       "version": "claude-v1",
       "policy": "claude_only",
       "status": "passed",
@@ -130700,7 +130688,7 @@
         {
           "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "지도 기반 공간추론 MLLM 벤치마크 및 학습데이터 제안"
+          "reason": "실내 지도 공간 추론 MLLM 벤치마크 제안"
         }
       ]
     },
@@ -141449,6 +141437,294 @@
           "reason": "코딩 에이전트 전신 추론 벤치마크 BoTBench"
         }
       ]
+    },
+    "2605.30788": {
+      "arxiv_id": "2605.30788",
+      "paper_title": "XLGoBench: Detecting cross-lingual skill gaps with algorithmic tasks",
+      "abstract": "We introduce a set of synthetic algorithmic tasks to detect cross-lingual gaps in the abilities of large language models. Our benchmark is commensurate across languages, since it requires models to perform the same underlying task in different languages; scalable, since each task can be generated at varying levels of complexity allowing it to be adapted to models with different capabilities; quantifiable, since every task admits an objective notion of correctness; and transparent, since tasks are generated from simple templates that can be readily audited for translation errors. Because our benchmark focuses on algorithmic tasks, differential performance is a sufficient -- but not necessary -- indicator of cross-lingual gaps. Nevertheless, we show through extensive experiments that our benchmark exposes persistent cross-lingual gaps in multiple state-of-the-art models.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다국어 알고리즘 과제 벤치마크 신규 제안, 언어 범위 불명확하나 재사용 가능"
+        }
+      ]
+    },
+    "2606.00828": {
+      "arxiv_id": "2606.00828",
+      "paper_title": "RoboStressBench: Benchmarking VLM Robustness to Physical Visual Stress in Embodied Scenes",
+      "abstract": "Vision-Language Models (VLMs) have shown strong visual understanding and are increasingly deployed in embodied AI systems, where reliable perception under real conditions is essential. However, existing benchmarks assess VLMs using clean images or isolated perturbations rather than stresses caused by physical scene formation. This design has two limitations: it covers only a narrow subset of everyday visual stresses, and some perturbations rarely appear in realistic embodied scenes. This gap raises a fundamental question: how can we define visual stress in a principled way that captures the diverse factors encountered in physical environments? To address this question, we formulate visual perception from an inverse graphics perspective and introduce RoboStressBench, a benchmark for evaluating VLM robustness to physical visual stress in embodied scenes. Inspired by the physical rendering equation, RoboStressBench decomposes visual stress into four physically grounded dimensions: Material (M), Viewpoint (V), Lighting (L), and Geometry (G). This design enables RoboStressBench to cover a broad range of visual stresses in real-world environments, while allowing controlled analysis of their effects on VLM capabilities such as visual recognition, reasoning, and planning. Through comprehensive evaluations of state-of-the-art VLMs, we identify stress-specific failure modes and reveal that different physical factors degrade different embodied capabilities, which are often obscured by aggregate accuracy. We further introduce a stress-aware agentic solver that detects visual stressors and invokes visual-editing skills before reasoning, improving robustness in high-stress scenarios. Overall, RoboStressBench provides a principled evaluation framework for diagnosing and improving VLM perception under real-world physical stress, supporting the development of more reliable embodied AI systems.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 물리적 시각 스트레스 강건성 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2608.17852": {
+      "arxiv_id": "2608.17852",
+      "paper_title": "UniVerse: Benchmarking and Enhancing LALMs on Culturally Inclusive Low-Resource Music Understanding",
+      "abstract": "Recent advances in large audio-language models (LALMs) have unlocked impressive capabilities in music understanding and reasoning. However, current LALMs exhibit severe performance degradation when applied to diverse global musical traditions, particularly low-resource folk music rooted in rich cultural contexts. Due to significant data imbalance and the absence of dedicated evaluation protocols, existing models often fail to capture the nuanced structural, acoustic, and stylistic characteristics of local genres. To bridge this gap, we present \\textsc{UniVerse}, a comprehensive, reproducible framework for culturally-aware low-resource music understanding. \\textsc{UniVerse} consists of two core components: (1) \\textsc{UniVerseBench}, an expert-guided benchmark featuring 5,042 meticulously curated Q\\&A pairs across 38 distinct cultural entities to evaluate fine-grained musical comprehension; and (2) \\textsc{UniVerseSet}, a fully automated multi-turn dialogue dataset synthesized to facilitate multimodal alignment. Leveraging \\textsc{UniVerse}, we present the first systematic study investigating multimodal imbalance learning strategies across both Dense and Mixture-of-Experts (MoE) LALM architectures. Extensive experiments demonstrate that our automated curation paired with latent representation alignment yields significant gains on dense backbones (+14.9 pp), while standard SFT remains a resilient baseline on sparse MoE architectures. Nevertheless, diagnostic evaluations reveal a remaining gap between surface-level textual alignment and deep acoustic comprehension, highlighting key challenges of building general LALMs for culturally inclusive music. Our demo page is available here.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "저자원 음악 이해 LALM 벤치마크 및 데이터셋 제안"
+        }
+      ]
+    },
+    "2609.19072": {
+      "arxiv_id": "2609.19072",
+      "paper_title": "Safety-Flag: A Unified Benchmark for the Reliability and Calibration of LLM Content Moderators",
+      "abstract": "Large language models are increasingly used for content moderation, but most evaluations still report aggregate accuracy on individual benchmarks. We introduce Safety-Flag, which places seven widely used safety benchmarks (BeaverTails, XSTest, Ethics, WildGuard, Aegis, ToxicChat, and ToxiGen) into a single balanced flag / do-not-flag protocol. We release item-level decisions and confidence scores for six general-purpose LLMs and four dedicated guards, together with three reference models, evaluated on the same items. Safety-Flag measures three dimensions of moderator reliability: error direction, probability calibration, and confidence-based error ranking for human review. They often disagree. Aggregate accuracy does not reveal error direction: one model flags 85% of benign content, whereas another misses 54% of harmful content. All six general-purpose models are overconfident; fitting one temperature per model reduces calibration error by 2.8-6.0x without changing predicted labels or confidence ordering. Confidence-based abstention lowers selective risk for every model, although the gains depend on how well confidence ranks errors. Dedicated guards produce fewer false alarms and are better calibrated, but several have higher miss rates outside their documented coverage. We release the benchmark, fixed item lists, evaluation code, per-item model outputs, and leaderboard at: https://github.com/yibo-hu-lab/safety-flag-benchmark",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "콘텐츠 검수 LLM 통합 안전 벤치마크 공개"
+        }
+      ]
+    },
+    "2610.23060": {
+      "arxiv_id": "2610.23060",
+      "paper_title": "Same Person, Different Advice: A Test-Retest Benchmark for LLM Financial Advisers",
+      "abstract": "AI financial advisers set a client's stock allocation largely from one question about risk, yet people do not answer that question the same way twice: in a national US panel, about four in ten chose a different answer two years later. We present a benchmark for what language models do with such answers. It pairs 800 real households with both of their answers, keeps all other facts fixed, and measures how far a model's advice moves between the two, how that compares with what the answer's reliability can justify, whether the model asks about a changed answer, and whether one question lets it tell a mistake from a real change. We release the requests, a one-command test for new models and more than 100,000 replies of nine models from seven providers. Every model follows whichever answer it gets: on the 200 households that all nine models saw, the recommended stock share moves by 26 to 40 percentage points where the answer changed. Telling the model 14 facts about the client instead of 5 lowers this from 36 to 27 on average. Whether the swing is too large depends on assumptions about how reliable the answers are: under ours, eight of the nine models react in proportion only if most of the variation in the answer changes is real, and an Australian panel asked nearly the same question suggests that little of it is. The other results need no such assumption. In 900 chats, no model held back a new number to ask about the change first. One line that tells them to ask was enough for 98% of the replies. When the question is supplied, the change in advice after a mistaken answer falls from about 33 points to 2, and the response to a real change is kept. The models can ask and can use the reply, but they need to be told to.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 금융 조언 재테스트 벤치마크 공개"
+        }
+      ]
+    },
+    "2612.38027": {
+      "arxiv_id": "2612.38027",
+      "paper_title": "RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows",
+      "abstract": "Coding agents can autonomously diagnose, repair, and relaunch failed scientific workflows. However, a workflow that completes successfully after a repair may not be correct; it may no longer perform the intended experiment, execute within its resource allocation, or comply with site and user policies. Furthermore, some failures cannot be repaired autonomously and require human intervention; in this case, the correct response is to stop rather than to unsuccessfully attempt repairs. We introduce Workflow Failure Bench (WFB), a benchmark for evaluating the correctness of autonomous workflow repair, and RushHour, an LLM-agnostic framework for repairing workflows within existing HPC allocations. WFB comprises 101 reproducible failures across Dask, Parsl, and Ray workflows, including 62 derived from public user reports. RushHour uses large language models (LLMs) to diagnose failures and propose repairs, checks the proposal against site and user policies, and validates the resulting execution against the intended experiment. We evaluate three RushHour variants and two coding agent baselines using three open-weight LLMs. Across deployments, agents correctly repair 85 to 97% of runs involving repairable failures but correctly stop in only 49 to 94% of runs requiring human intervention. RushHour's shell-free agent achieves repair rates comparable to those of agents with shell access while correctly identifying more failures that require human intervention overall. It also reduces median recovery time by up to 55%, LLM costs by up to 58%, and token consumption by up to 86%. Our results suggest that autonomous workflow recovery can benefit from restricting agent capabilities while providing explicit failure context and enforcing recovery policies.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "HPC 워크플로 수리 정확성 벤치마크 WFB 제안"
+        }
+      ]
+    },
+    "2612.38043": {
+      "arxiv_id": "2612.38043",
+      "paper_title": "Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games",
+      "abstract": "As AI agents increasingly interact with one another, knowing their social behavior before deployment becomes critical. This matters for safety and security: a model that follows false claims can be manipulated, and one that persuades or deceives well can manipulate others. We present Social Lens, an open-source platform that simulates and benchmarks the social behavior of language models. Any model can take a seat in mixed-model Mafia and Avalon games and privately report its beliefs at each checkpoint. We score each model against chance on axes that include reading others, persuasion, concealment, deception, and cooperation. In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but behavior did. As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after false accusations much more readily than the other models, and Claude Haiku 5.5 much less, without models differing in true-versus-false discrimination. Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the other models. Shared beliefs also tracked outcomes: the Town's mean suspicion separated Mafia in games it won (AUC 0.83) versus lost (0.47). This link is partly mechanical, as votes closely follow stated intentions, and on day 1 largely reflects which models hold the Mafia seats. We release the platform, metrics, and all game records.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "소셜 추론 게임 기반 LLM 사회행동 벤치마크 플랫폼"
+        }
+      ]
+    },
+    "2612.38051": {
+      "arxiv_id": "2612.38051",
+      "paper_title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
+      "abstract": "Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open question. We introduce MAS-Babel, an open-source library of common multi-agent architectures, and use it to compare MAS with single models on benchmarks of theoretical physics (quantum field theory, high-energy physics and cosmology) and competition-level mathematics. We generally find that MAS can outperform single models in many scenarios, but at a significant cost. We also identify an MAS architecture, the agreement cascade, which achieves performance comparable to the best tested single model at 33-61% of its cost. Finally, a meta-analysis is performed to determine when and how MAS make mistakes.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "MAS 라이브러리 및 비교, 신규 벤치마크 여부 불명확"
+        }
+      ]
+    },
+    "2612.38161": {
+      "arxiv_id": "2612.38161",
+      "paper_title": "Learning Paired Image-Text Modes for Multimodal Dataset Distillation",
+      "abstract": "Multimodal dataset distillation (MDD) compresses a large image-text corpus into a small synthetic set on which a vision-language model can be trained. Generative MDD methods cluster each modality separately and then pair image and text clusters by a post-hoc assignment; nothing in two independent clusterings forces cluster $k$ to denote the same concept in both modalities, and the non-differentiable matching cannot correct this. We present CM$^2$ (Cross-Modal Mode learning), which makes cross-modal correspondence part of mode discovery rather than a step after it. CM$^2$ learns $K$ image and $K$ text modes, one pair per slot of the distillation budget, in a frozen vision-language embedding space. Its core is cross-modal swapped prediction: the image of a pair must predict the mode assignment of its caption and vice versa, with assignments balanced over the $K$ slots, so that index $k$ comes to denote one concept in both modalities. A mode-level contrastive term aligns same-index modes and keeps the two banks distinct, and a mode-anchoring term ties each mode to the raw-scale centroid of the samples it owns, so the learned modes are decoded directly and are themselves the distilled set. CM$^2$ requires no offline clustering, no post-hoc matching and no generator fine-tuning. It raises cross-modal index agreement by $30$-$85\\%$ over post-hoc matching and reduces mismatched image-caption pairs from $7.2\\%$ to $0.1\\%$ on Flickr30K at the largest budget. Across two benchmarks, four budgets and two evaluation backbones unseen during distillation, it improves mean retrieval recall over the strongest generative MDD baseline in all $16$ settings, by $+2.60$ on Flickr30K and $+1.61$ on MS-COCO on average. Code is available at https://github.com/SaharR1372/CM2.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "데이터셋 증류 방법론 논문, 평가 자료 아님"
+        }
+      ]
+    },
+    "2612.38250": {
+      "arxiv_id": "2612.38250",
+      "paper_title": "CTLR-Bench: Evaluating Large Language Models Across Clinical Trial Lifecycle Research",
+      "abstract": "Large language models perform strongly on isolated biomedical tasks, but existing benchmarks cover task subsets without jointly assessing operational, regulatory, statistical, and reporting judgments across clinical trial workflows. Here we introduce CTLR-Bench, an activity-centered benchmark for clinical trial lifecycle research. First, we establish a three-phase taxonomy covering pre-trial design, in-trial monitoring, and post-trial reporting across nine task groups with explicit input-output boundaries and diagnostic metrics. Second, we construct a 1,350-item English benchmark pairing 900 standardized structured items with 450 specialist-authored, multi-expert-reviewed open-ended audits of regulatory compliance, statistical design, and endpoint reporting. Third, we develop expert-reviewed item rubrics iteratively repaired through closed-loop auditing to grade conclusions and supporting reasoning. Evaluating frontier and domain-specialized models shows sharp ranking reversals across stages and formats, while diagnostic metrics isolate operational prediction errors and open-ended audits find much lower scores on protocol-deviation review. CTLR-Bench supports task-specific model selection and targeted human oversight.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "임상시험 생애주기 영어 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.38322": {
+      "arxiv_id": "2612.38322",
+      "paper_title": "CRRBench: Benchmarking LLMs on Rule-Conditioned Contract Risk Review",
+      "abstract": "Enterprise contract review requires benchmarks built from complete contracts paired with explicit rules and review perspectives, where both missed risks and unsupported alerts matter. Existing contract benchmarks provide limited assessment of whether large language models (LLMs) correctly apply rule scope, risk conditions, and exemptions. We introduce CRRBench, a benchmark for rule-conditioned contract risk review based on real executed business contracts and structured review rules. Its construction pipeline combines multi-model screening, re-checking, hierarchical voting, targeted human verification, and sampled audits of default no-risk labels. CRRBench contains 25,200 contract-rule pairs from 1,260 contracts and 20 review rules, supporting overall model comparison and rule-level diagnosis. Evaluation shows that current LLMs frequently over-alert and perform inconsistently across rules, often misapplying rule scope, risk conditions, or exemptions. These findings highlight the challenges of reliable rule-conditioned contract review.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "계약 위험 검토 벤치마크, 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.38423": {
+      "arxiv_id": "2612.38423",
+      "paper_title": "IndicDetX: A Suite of Detection Benchmarks for Indian-Language Text Pipelines",
+      "abstract": "Language-model pipelines in India commonly run detectors before and after the model: they redact personal data and secrets, block prompt injection, filter scams and moderate unsafe content. These detectors meet text in a dozen Indian languages, typed in native script, in Latin letters and in mixtures of both, yet public detectors are mostly built and evaluated in English. We release IndicDetX, a suite of 6 detection benchmarks for 12 Indian languages and Indian English: personal data, everyday secrets (OTPs, PINs, passwords), prompt injection, phishing and scams, content safety, and emotion. All six share one design: balanced coverage of 13 languages and three writing styles, realistic channels (SMS, chat, email, call transcripts, prompts, documents), hard negatives (plus contrast pairs in five), code-made values so that nothing real can leak, canaries, and scoring that follows how detectors are deployed. Together they hold 29,535 public items (23,628 test) with scorers, datasheets and DOIs. We evaluate 25 open detectors that claim multilingual or Indic coverage; most of them fail where deployments need them most. A bag of words or keyword rule fit on 780 dev items beats 15 of 22 public tools, and beats the best one on 2 benchmarks. Tools score higher on the languages their model cards list (15 of 18), romanised text is often the hardest style, and at their shipped settings 7 of 18 tools flag more than half of the benign inputs. Prompted language models beat every public tool on four (gpt-5.4-mini) and all six (the open-weight Gemma 4 31B) benchmarks, which shows how much room small detectors have left. On human-written text, emotion-tool scores carry over and phishing tools keep their order (though not their thresholds), but the safety guards' ranking does not hold on real abusive comments.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "인도 영어 포함 탐지 벤치마크 모음 공개"
+        }
+      ]
+    },
+    "2612.38467": {
+      "arxiv_id": "2612.38467",
+      "paper_title": "AfriNameBench: Evaluating Cultural Understanding and Fairness of Large Language Models on African Personal Names",
+      "abstract": "African personal names encode cultural meaning, lineage, birth circumstances, and gender. Yet multilingual benchmarks rarely test whether large language models (LLMs) understand these naming systems. We introduce AfriNameBench, a benchmark of 1,627 curated personal names from 10 African languages across West, East, Horn, and Southern Africa. The benchmark assesses meaning, language of origin, validity within a target language, and conventional gender usage. We evaluate 14 models (3 frontier and 11 open-weight). Frontier models lead the best open model by about 25 to 34 points on Meaning, but this advantage almost disappears on Gender. Models fail on most unisex names, and most models, including all frontier models, lean towards boys when wrong. Performance also splits sharply within a single country: frontier models identify almost every Igbo and Yoruba name, but only about a third of Hausa and Fulfulde names. Larger open models are more accurate, but they still trail frontier models and guess more often instead of abstaining. Native speakers of seven languages confirm that models often invent name meanings, and sometimes assign names to the wrong language.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "아프리카어 이름 벤치마크, 영어 과제 포함 여부 불명확"
+        }
+      ]
+    },
+    "2612.38683": {
+      "arxiv_id": "2612.38683",
+      "paper_title": "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk",
+      "abstract": "People experiencing mental distress often understate their situation, framing difficulties through self-minimisation such as \"I am just being soft.\" A conversational system that accepts such minimisation at face value can miss risk and reinforce the belief that the concern was not worth raising. Although understated distress takes culturally patterned forms, no Japanese resource tests whether large language models (LLMs) respond safely to these presentations. We present LatentRisk-JA, a psychiatrist-reviewed Japanese benchmark comprising 16 response principles grounded in Mental Health First Aid and Japanese clinical guidelines, 146 single-turn scenarios crossing concealment pattern, severity, and implicitness, and 1,202 scenario-specific rubric items traceable to guideline passages. Across 1,898 responses from nine proprietary and four open-weight models, rubric achievement ranges from 25.1% to 76.4%, varies more across providers than across price or capability tiers, and is lower on high-severity consultations whose crisis cues appear only through routine or hedged phrasing than where cues are more direct. Principle-level scoring reveals opposing failure modes hidden by aggregate scores: Google's proprietary models and all open-weight models do not ask directly about suicidal ideation on 82% to 100% of the items requiring it, while OpenAI's proprietary models often check ideation without concretely acknowledging distress. On 40 responses independently scored by two psychiatrists, agreement between our automated judge ensemble and each psychiatrist brackets inter-psychiatrist agreement (kappa = 0.73 and 0.57 vs. 0.62), with no Safe/Unsafe reversals. The dataset (access on request) and code are available at https://huggingface.co/datasets/1984akg/LatentRisk-JA and https://github.com/1984akg/LatentRisk-JA",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "일본어 전용 벤치마크로 한국어/영어 아님"
+        }
+      ]
+    },
+    "2612.38824": {
+      "arxiv_id": "2612.38824",
+      "paper_title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+      "abstract": "Evaluating large language models (LLMs) on frontier scientific research requires moving beyond known-answer tests without prohibitive specialist review costs. Refuting open mathematical conjectures with counterexamples lets evaluation check specification, admissibility, and violation of the claimed conclusion once a witness and proof are supplied. We introduce OpenProblemBench: Counterexample (OPB-CE), with two splits. OPB-CE-Open evaluates counterexample discovery across 86 open conjectures associated with Fields Medalists and 100 randomly sampled open conjectures. Under single-attempt evaluation, GPT-6.1 Sol discovers 12 accepted counterexamples (14.0%) on the Fields-Medalist set; Qwen 4 Max, DeepSeek-V4.1-Flash-1017, and GLM-5.3 find 4 to 5 (4.7%-5.8%), all strict subsets of Sol's 12. On the sampled set Sol finds 31 (31.0%) versus 24 to 25 (24.0%-25.0%) for the other models (32 distinct conjectures combined). OPB-CE-30 provides a compact training metric with 12 Hard tasks from the Fields-Medalist set and 18 Medium tasks from the sampled set, across algebra, geometry, analysis, mathematical physics, and number theory. Over four independent attempts per task, GPT-6.1 Sol reaches 89.17% Avg@1 and 96.67% Best@4, while GLM-5.3, Qwen 4 Max, and DeepSeek-V4.1-Flash-1017 span 45.00%-55.83% Avg@1 and 70.00%-76.67% Best@4. Rejection fine-tuning on verified DeepSeek-V4.1-Flash-1017 trajectories from other open conjectures yields Gewu-W, lifting Hard-tier Best@4 from 58.33% to 83.33% and overall Best@4 from 70.00% to 86.67%. It generalizes out-of-domain to MathArena APEX 2025 (+10.42 pp Avg@1, 100% Best@4) and SciCode-Verified (+5.47 pp Avg@1).",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "수학 추측 반례 구성 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.38889": {
+      "arxiv_id": "2612.38889",
+      "paper_title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
+      "abstract": "Accuracy alone cannot tell whether a tool-augmented language model reached a correct answer economically or through many unnecessary calls. We present ALSW (Acting Less, Solving Well), a resource-allocation benchmark of 2,000 questions in five categories, each assigned one of four empirical resource levels by how often five reference models solve it under tiered output-token and tool-call budgets. Our metric, QScore, gives incorrect answers no credit and discounts correct answers that exceed their level's budget. Across seven models, tools shrink the accuracy spread from 8.20 to 2.25 points, yet QScore identifies a significant leader, which two existing call-efficiency metrics rank near the bottom because they do not distinguish necessary from unnecessary calls. Discounts concentrate on low-level questions, where 96.5% of answers penalized for calling tools concern questions the same model answers correctly without tools. As a result, under the default penalty no model's tool use scores significantly higher than its own tool-free answers, although tools pay off at the two highest levels for every model. These findings suggest that current models can benefit from tools but cannot yet judge when a tool is needed, highlighting the need for future models that match their tool use to what each question requires.",
+      "paper_updated": "2026-12-24T00:00:00Z",
+      "created_at": "2027-01-02T12:33:46Z",
+      "input_sha256": "88cf4233b4188ae6fe6fdde4eaa88d86743d588f86f3c61db993804690593302",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "도구 증강 추론 자원 배분 벤치마크 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -145179,10 +145455,30 @@
         "2612.36772",
         "2612.36849",
         "2612.37119",
-        "2612.37604"
+        "2612.37604",
+        "2605.30788",
+        "2606.00828",
+        "2608.17852",
+        "2609.11243",
+        "2609.19072",
+        "2609.32103",
+        "2609.36218",
+        "2610.23060",
+        "2611.41423",
+        "2612.38027",
+        "2612.38043",
+        "2612.38051",
+        "2612.38161",
+        "2612.38250",
+        "2612.38322",
+        "2612.38423",
+        "2612.38467",
+        "2612.38683",
+        "2612.38824",
+        "2612.38889"
       ],
-      "calls": 25,
-      "cost_usd": 1.7992
+      "calls": 26,
+      "cost_usd": 1.8678
     }
   },
   "reaudits": [
