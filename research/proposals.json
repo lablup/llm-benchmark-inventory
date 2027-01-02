@@ -97853,23 +97853,19 @@
     },
     "2609.34636": {
       "arxiv_id": "2609.34636",
-      "paper_title": "MechReasoner: A Simulator and Benchmark for Mechanistic Reasoning in Qualitative Physics",
-      "abstract": "This work introduces MechReasoner, a mechanistic qualitative simulator grounded in confluence-based qualitative physics, together with a benchmark for mechanistic inference. Current large language models (LLMs) generate fluent mechanistic descriptions that do not reliably follow from underlying structural and causal constraints. The benchmark tests whether answers preserve simulator-licensed ambiguity, quantified claims, episode-graph transition evidence, repairs, and trace-support judgments. Its 1,120 items are generated deterministically from admissible interpretation sets, component states, scenario restrictions, confluence constraints, and derivation steps across 18 catalog mechanisms and six task families. Each mechanism undergoes converter checks of structure and topology and behavioral checks against quantitative simulations. GPT-5.5 accuracy decreases as family-specific mechanistic complexity increases, from 76.1% in the lowest-complexity bucket (B1) to 38.0% in the highest-complexity bucket (B4). The negative association remains after controls for rendered-prompt and expected-answer length. These results show that qualitative simulators can support auditable NLP benchmarks for mechanistic inference.",
-      "paper_updated": "2026-09-29T00:00:00Z",
-      "created_at": "2026-10-19T13:46:24Z",
-      "input_sha256": "07890853622213a5bc9ea6fd1ba396d158a2c08dc7f85f48e0b58673f201dbb0",
-      "version": 4,
+      "paper_title": "Benchmarking Mechanistic Reasoning in Qualitative Physics",
+      "abstract": "Current large language models (LLMs) fail to perform reliable mechanistic reasoning. Real-world problems often require understanding how systems behave under structural and causal constraints, yet plausible linguistic explanations do not establish that conclusions follow from them. Evaluating this gap requires explicit representations of possible system behaviors against which model responses can be verified. This work addresses this evaluation gap through an extensible qualitative physics benchmark comprising 1,412 items generated deterministically from qualitative models and their reachable episode graphs, covering 29 mechanisms and six task families. Tasks assess quantified claims, transition evidence, recovery conditions, and conclusions supported by possible behaviors, enabling systematic verification against underlying system dynamics. Evaluating seven LLM configurations spanning model sizes, architectures, and reasoning modes reveals substantial failures that worsen as the space of possible behaviors grows. GPT-5.5 accuracy falls to 13.6-49.1% across the six task families in the largest episode-graph range. These findings expose the gap between plausible explanations and reliable inference over system behaviors, while demonstrating how qualitative simulation supports reproducible, auditable evaluation of mechanistic reasoning.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "relevant",
-          "reason": "정성 물리 기계론적 추론 시뮬레이터 벤치마크"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "정성 물리 기계론적 추론 벤치마크 MechReasoner 제안"
+          "reason": "정성 물리 기계적 추론 벤치마크 제안"
         }
       ]
     },
@@ -135155,6 +135151,348 @@
           "reason": "평가 인식 감소용 에이전트 벤치마크 KeyholeBench 도입"
         }
       ]
+    },
+    "2612.13404": {
+      "arxiv_id": "2612.13404",
+      "paper_title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
+      "abstract": "Reliable real-world benchmarking of vision-language-action (VLA) policies requires not only standardized task scenes, but also reproducible physical transitions and validated process assessment. We present PrototypeBench (PBench), a manipulation benchmarking platform integrating modular 3D-printed task fixtures, an automated tray-based scene-switching mechanism verified at 100% reliability over 180 consecutive exchanges, and rule-grounded process assessment of execution videos. PBench-VLA spans nine tasks across four scene families, scoring weighted partial credit, procedural rule compliance, and multi-stage prerequisites. Evaluating five VLA policies over 135 real-world trials reveals pronounced task-dependent variation, with normalized credit ranging from 19.91% to 64.44%, alongside recurring violations of non-target constraints and subtask boundaries. Across 675 multi-seed trials in corresponding MuJoCo scenes, simulation scores correlate positively with physical performance at r = 0.81 and preserve coarse capability tiers, yet exhibit fine-grained rank inversions, underscoring the necessity of physical testing. PBench-VLM evaluates whether vision-language models (VLMs) can reliably judge robot execution across supplied clips, endpoint prerequisites, and unsegmented videos. On fixed-evidence benchmarks, one-shot Qwen3.8-27B achieves 72.68% joint action-attribute accuracy and 77.34% prerequisite accuracy, whereas full-video retrieval across 215 episodes yields only 25.09% localization recall and 17.31% joint recall at temporal IoU 0.5, with zero dangerous-event recovery. Together, these findings underscore current gaps in policy compliance and automated video judging, and offer a practical, reproducible testbed for advancing real-world robot evaluation.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLA 및 VLM 판정 평가용 재사용 가능한 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.13455": {
+      "arxiv_id": "2612.13455",
+      "paper_title": "ALiBi-Bench: Activity-Linked Inter-location Benchmark for Compositional Geo-Temporal Grounding in Urban Scenes",
+      "abstract": "We introduce ALiBi-Bench to evaluate an underexplored capability in video understanding: composing spatial and temporal evidence to retrieve all qualifying activity occurrences in city-scale videos. We formalize this task as compositional geo-temporal grounding, which requires resolving spatial references, reasoning over related events and states to determine which occurrences qualify, and retrieving all activity occurrences that satisfy these conditions. Given a video, a map, and a query, a model returns every time interval in which the queried activity satisfies the specified conditions. ALiBi-Bench comprises 3,509 queries over 457 city-scale videos totaling 69.0 hours, and 79.7\\% of the queries require reasoning about the road network or across different locations. To better distinguish the capabilities of current multimodal large language models (MLLMs) and expose their limitations, we propose failure-driven iterative refinement for meta-harness-based query generation (FiRM). FiRM grounds queries in a 4D scene graph and a map and refines reusable generation procedures through evidence checks and solver failures, which yields harder queries with fewer invalid cases. Even the two strongest MLLMs, Claude Fable 5.2 and GPT-6 Astra, return all qualifying intervals with temporal IoU of at least 0.5 and no extra intervals for only 48.2\\% and 40.2\\% of queries, respectively, compared with 89.0\\% for human annotators. Our analysis shows that accuracy falls when a query relates different locations, and the drop is largest when a temporal selection depends on this geographic reference. Models also locate a referred activity far more often than they select the occurrences that satisfy an event-defined window, and accuracy further decreases with more reasoning steps. These findings indicate that current MLLMs struggle to compose geographic and temporal evidence.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MLLM용 지오-시간 grounding 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.13699": {
+      "arxiv_id": "2612.13699",
+      "paper_title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+      "abstract": "Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent's ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중 이미지 능동 시각 에이전트 벤치마크 제안"
+        }
+      ]
+    },
+    "2410.09569": {
+      "arxiv_id": "2410.09569",
+      "paper_title": "Are You Human? An Adversarial Benchmark to Expose LLMs",
+      "abstract": "Large Language Models (LLMs) have demonstrated an alarming ability to impersonate humans in conversation, raising concerns about their potential misuse in scams and deception. Humans have a right to know if they are conversing to an LLM. We evaluate text-based prompts designed as challenges to expose LLM imposters in real-time. To this end we compile and release an open-source benchmark dataset that includes 'implicit challenges' that exploit an LLM's instruction-following mechanism to cause role deviation, and 'exlicit challenges' that test an LLM's ability to perform simple tasks typically easy for humans but difficult for LLMs. Our evaluation of 9 leading models from the LMSYS leaderboard revealed that explicit challenges successfully detected LLMs in 78.4% of cases, while implicit challenges were effective in 22.9% of instances. User studies validate the real-world applicability of our methods, with humans outperforming LLMs on explicit challenges (78% vs 22% success rate). Our framework unexpectedly revealed that many study participants were using LLMs to complete tasks, demonstrating its effectiveness in detecting both AI impostors and human misuse of AI tools. This work addresses the critical need for reliable, real-time LLM detection methods in high-stakes conversations.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 판별용 적대적 벤치마크 데이터셋 공개"
+        }
+      ]
+    },
+    "2508.04059": {
+      "arxiv_id": "2508.04059",
+      "paper_title": "Beyond the Visible: Benchmarking and Improving Occlusion Perception in Multimodal Large Language Models",
+      "abstract": "Occlusion perception, a critical foundation for human-level spatial understanding, embodies the challenge of integrating visual recognition and reasoning. While multimodal large language models (MLLMs) have demonstrated remarkable capabilities, their performance on occlusion perception remains under-explored. To address this gap, we introduce O-Bench, the first visual question answering (VQA) benchmark systematically designed for occlusion perception. Based on SA-1B, we construct 1,365 semantically coherent occlusion images through a novel layered synthesis approach, and annotate 4,588 question-answer pairs across five tailored tasks. Our extensive evaluation of 22 representative MLLMs against the human baseline reveals a significant performance gap between current MLLMs and humans, which cannot be sufficiently bridged by model scaling or thinking process. We identify three typical failure patterns, including conservative bias, fragile gestalt prediction, and quantitative struggle. Going beyond diagnosis, we further show that dedicated training data and enhanced visual representations substantially improve occlusion perception performance. We believe O-Bench can not only provide a vital evaluation tool for occlusion perception, but also inspire the development of MLLMs for better visual intelligence. Our benchmark is publicly available at https://byzhaochen.github.io/O-Bench/.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "가림 인지 MLLM VQA 벤치마크(O-Bench) 제안"
+        }
+      ]
+    },
+    "2603.16197": {
+      "arxiv_id": "2603.16197",
+      "paper_title": "Benchmark Contamination, Surface-Pattern Reliance, and Behavioral Memorization Across Six Frontier Models",
+      "abstract": "Public leaderboards increasingly suggest that large language models (LLMs) surpass human experts on benchmarks spanning academic knowledge, law, and programming. Yet most benchmarks are fully public, their questions widely mirrored across the internet, creating systematic risk that models were trained on the very evaluation data. We present a rigorous multi-method contamination audit of six LLMs (GPT-4o, GPT-4o-mini, DeepSeek-R1, DeepSeek-V3, Llama-3.3-70B, and Qwen3-235B) conducted with public APIs. Experiment 1 applies a lexical contamination pipeline to 513 MMLU questions across all 57 subjects, finding that 13.8% of items appear on the open web with their answers (18.1% in STEM; up to 66.7% in Philosophy), a measure of public exposure, with estimated performance gains of +0.030 to +0.054 accuracy points. Experiment 2 applies a paraphrase and indirect-reference diagnostic to 588 questions across six subjects, finding accuracy drops averaging 7.4 pp under surface-wording changes (20.0 pp in Ethics, 19.9 pp in Law). Experiment 3 applies TS-Guessing probes to all 513 questions, finding that 72.5% trigger reconstruction signals far above chance, evidence of familiarity rather than proof of training. One model, DeepSeek-R1, shows a divergent profile (76.6% partial reconstruction, 0% verbatim recall on either probe); we set out a distributed memorization hypothesis for it while noting an unresolved response-format confound that would predict the same pattern. All experiments converge on the same category ranking (STEM > Professional > Social Sciences > Humanities), providing convergent, if indirect, evidence that contamination is pervasive and structurally non-uniform.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "오염 감사 분석이며 새 재사용 평가자료 없음"
+        }
+      ]
+    },
+    "2605.22258": {
+      "arxiv_id": "2605.22258",
+      "paper_title": "CITA: A Chinese Implicit Toxicity Attack Benchmark via Implicit Enhancement and Obfuscation Rewriting",
+      "abstract": "Large language models (LLMs) require robust toxicity evaluation beyond explicit wording. This challenge remains underexplored in Chinese, where toxic intent can combine semantic indirectness with surface obfuscation. We introduce the Chinese Implicit Toxicity Attack (CITA) benchmark, a synthetic attack dataset constructed through three controlled data construction procedures: (i) Harmful Intent Learning, (ii) Implicit Toxicity Enhancement, and (iii) Obfuscation Variant Rewriting. These procedures generate challenging toxic samples that cover semantic implicitness and diverse Chinese-specific surface variants. Across seven commercial, closed-source, and open-source detectors, CITA achieves an average attack success rate (ASR) of 69.48% on independently verified toxic samples, providing a more challenging evaluation set than existing Chinese toxicity benchmarks. Human evaluation confirms that the generated samples preserve harmfulness while exhibiting greater implicitness and evasiveness. We further fine-tune a Chinese Implicit Toxicity Defense model (CITD) using validated CITA samples and public non-toxic data, demonstrating the downstream value of the benchmark for robustness-oriented defense training.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "중국어 전용 독성 벤치마크로 한국어/영어 아님"
+        }
+      ]
+    },
+    "2605.26087": {
+      "arxiv_id": "2605.26087",
+      "paper_title": "DiscoverPhysics: Benchmarking LLMs for Out-of-the-Box Scientific Thinking",
+      "abstract": "Frontier LLMs now perform strongly across a wide range of physics evaluations, but it is hard to disentangle genuine reasoning from recall of established science. We introduce DiscoverPhysics, an interactive benchmark that asks a LLM agent to discover the laws of motion of a simulated world whose physics deliberately deviates from our own. We construct 22 worlds governed by, among others, screened and fractional-power gravity, multi-species couplings, hidden dark-matter-like particles, non-coordinate-free physics, and time-varying interactions. Each world is generated on demand by an N-body simulator, for which the agent proposes several rounds of experiments, observes raw trajectory data, and ultimately submits both a natural-language explanation of the world's physics and a Python implementation of the inferred law. Because solving a world requires the agent to design informative experiments and revise its hypotheses, the benchmark probes long-horizon reasoning over an experimental history. We evaluate submissions along two complementary axes: trajectory MSE on held-out particles and an LLM-judged explanation score following an expert-written rubric assessing conceptual understanding of each world. Across thirteen frontier models, we find that the strongest agent passes 73\\% of the worlds but consistently fails on those where latent structure must be uncovered. Open-source models lag substantially behind commercial models, both in their ability to design informative experiments and in extracting conclusions from the data. We further find that good predictive accuracy does not guarantee high explanation quality and that conceptual understanding depends on hypothesis refinement through well-chosen experiments.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LLM 에이전트 과학적 발견 상호작용 벤치마크 제안"
+        }
+      ]
+    },
+    "2606.05058": {
+      "arxiv_id": "2606.05058",
+      "paper_title": "UniCAD: A Unified Benchmark and Universal Model for Multi-Modal Multi-Task CAD",
+      "abstract": "Computer-Aided Design (CAD) underpins modern engineering and manufacturing by enabling the creation of precise, editable 3D models. However, existing CAD research typically studies different tasks in isolation, and multi-modal, multi-task learning for CAD is hindered by the lack of a unified benchmark. To address this gap, we introduce UniCAD, a comprehensive benchmark for multi-modal CAD learning that encompasses point-to-CAD reconstruction, text/image/sketch-to-CAD generation, CAD question answering, and CAD assembly across diverse input modalities. Alongside the benchmark, we present UniCAD-MLLM, a universal multi-modal large language model capable of processing text, images, sketches, point clouds, and Boundary Representations (BReps), and performing these heterogeneous CAD tasks in an end-to-end manner within a unified framework. Extensive experiments on the UniCAD and Fusion360 benchmarks demonstrate that UniCAD-MLLM achieves state-of-the-art performance across all tasks, outperforming existing task-specific and multi-task baselines. We will release the dataset, code, and pretrained models.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "멀티모달 CAD 통합 벤치마크 UniCAD 제안"
+        }
+      ]
+    },
+    "2606.13385": {
+      "arxiv_id": "2606.13385",
+      "paper_title": "Who Pays the Price? Stakeholder-Centric Prompt Injection Benchmarking for Real-world Web Agents",
+      "abstract": "LLM-based web agents are increasingly deployed in real-world settings such as e-commerce, where they interact extensively with untrusted web content while executing actions that carry direct financial consequences. This makes them vulnerable to prompt-injection attacks, in which seemingly benign web content conceals adversarial instructions that manipulate the agent's behavior. Existing security benchmarks adopt an \\textit{attack-centric} perspective, focusing on the technical feasibility of injections while overlooking the nuanced distribution of resulting harms. In practice, however, prompt-injection risk is victim-dependent: a single exploit can produce asymmetric consequences for different stakeholders. To capture this asymmetry, we introduce StakeBench, a stakeholder-centric benchmark that systematically categorizes and attributes harm in real-world web agent systems for online shopping. In general, StakeBench decomposes prompt-injection risk into 12 concrete harm objectives across three stakeholder classes (\\ie, User, Seller, Platform), realized by 22 reusable templates and instantiated into 264 executable adversarial cases spanning 12 product categories, with each case evaluated along complementary outcome- and process-level metrics. Evaluating four deployable agent-backbone configurations across 3,168 attacked runs, we find substantial and heterogeneous vulnerabilities: no harm objective is reliably resisted across the evaluated configurations, and outcomes span four qualitatively distinct modes. These patterns are missed by conventional attack-centric, single-metric evaluation, underscoring the need for stakeholder-aware assessment of LLM-based agents in real-world deployments.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "웹 에이전트 프롬프트 인젝션 벤치마크 제안"
+        }
+      ]
+    },
+    "2608.13344": {
+      "arxiv_id": "2608.13344",
+      "paper_title": "LongEarth-R1: Benchmarking and Aligning Vision-Language Models for Long-Horizon Earth Observation Reasoning",
+      "abstract": "Long-horizon Earth observation reasoning requires models to organize multi-stage geographic evolution, localize spatial changes, detect temporal anomalies, and infer future from extended image sequences. However, existing remote sensing vision-language models mainly focus on isolated images, image pairs, or short sequences, limiting reliable grounding in the relevant frames and regions. We introduce LongEarth-Bench, a benchmark containing approximately 120k question-answering samples derived from 410k unique images. Its sequences average 15.77 frames and extend to 30 frames, covering 12 tasks across evolution summarization, spatial reasoning, anomaly identification, and logical prediction. A 30k-sample subset further provides structured reasoning traces linking key frames and changed regions to final answers. We develop LongEarth through supervised fine-tuning with explicit sequence identifiers and structured chain-of-thought supervision. Building on LongEarth, LongEarth-R1 applies group relative policy optimization with format, temporal, and spatial rewards. LongEarth-R1 achieves the best results on all 12 long-sequence tasks while remaining competitive on standard remote sensing benchmarks.",
+      "paper_updated": "2026-12-11T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "장기 지구관측 추론 VLM 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.13725": {
+      "arxiv_id": "2612.13725",
+      "paper_title": "EdgeEnergyBench Technical Report: Power-Trace Alignment and Energy-Efficiency Analysis for Heterogeneous Mobile SoCs",
+      "abstract": "On-device AI is increasingly deployed on battery and thermal-constrained mobile systems, making energy efficiency a first order concern. Existing benchmarks report latency, throughput, or aggregate energy, but they offer limited support for explaining why one framework-backend-device deployment consumes less energy than another. We present EdgeEnergyBench, an explainable energy benchmark for on-device AI, together with EEProfiler, a measurement tool for external power-system trace alignment and accelerator-side Performance Monitoring Counter (PMC)/kernel collection on heterogeneous mobile SoCs. This benchmark-plus-tool combination standardizes deployment-level comparison across representative vision, audio, and LLM workloads while providing the low-level evidence needed for diagnosis. Across three mobile/edge platforms and mainstream inference frameworks, we show that deployment energy cost is highly configuration-specific: mature accelerator paths can offer large reductions,but backend maturity, kernel coverage, quantization choices,and DVFS policy strongly shape the final operating point.The synchronized traces then serve as demonstrations of explainability, exposing stage-dependent LLM quantization and DVFS behavior as well as kernel hotspots that can guide compiler and runtime optimization.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "LLM 워크로드 포함 에너지 벤치마크, 언어모델 평가 여부 불명확"
+        }
+      ]
+    },
+    "2612.13735": {
+      "arxiv_id": "2612.13735",
+      "paper_title": "Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets",
+      "abstract": "Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as target. This is theoretically grounded since endogenous constructs act like dependent variables in linear SEM. Using PISA 2022 and TIMSS 2023 (Singapore) - we benchmark synthetic tabular data generators. We use a unified SEM-oriented evaluation pipeline, which assesses distributional fidelity, downstream utility (SEM metrics) and privacy risk on multiple synthetic data replications. To our knowledge, no study has systematically benchmarked generative architectures against SEM structural coherence criteria on behavioural data. Results show that diffusion-based generators achieve strong preservation of structural relationships and global SEM fit, while LLM-based generators are sensitive to model size and tuning. In small-sample settings, certain diffusion models show substantial privacy leakage, whereas well-tuned LLMs perform better on measurement and structural criteria. These findings highlight trade-offs between fidelity, stability, and privacy in synthetic data generation for SEM. The proposed evaluation framework provides practical guidance to deploy synthetic tabular data in behavioural and educational modelling.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "합성 표형 데이터 생성기 비교, LLM 평가 자료 아님"
+        }
+      ]
+    },
+    "2612.13820": {
+      "arxiv_id": "2612.13820",
+      "paper_title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+      "abstract": "Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors ($r \\leq 0.17$), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent exercise, which depends on heart rate, is recognized in almost none. Given the measured heart rate as text, three large VLMs do recognize recent exercise, so the failure lies in perception. The pulse and breathing are present in the input frames but are lost in the visual encoder, whose early layers suppress the small color change of the pulse, and no component before the language model compares neighboring frames. PsyPhys-VLM adds skin-color averaging and frame comparison alongside the encoder of a 2B VLM. On held-out datasets, it outperforms every evaluated VLM on heart rate (4.9 bpm mean error) and respiration, and it recognizes recent exercise from its own readings at 60.9% balanced accuracy, compared with at most 52.7% for the VLMs.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 심리·생리 상태 인지 벤치마크 제안"
+        }
+      ]
+    },
+    "2612.14282": {
+      "arxiv_id": "2612.14282",
+      "paper_title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
+      "abstract": "Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and actions. Our contributions are two-fold. First, we establish a hierarchical label taxonomy covering six major categories and 527 fine-grained classes, and curate HME-1M, a large-scale dataset containing 1.04 million editing quadruplets via systematic data balancing, cleaning, and reverse construction. Second, we introduce the Skeleton Chain-of-Thought (SCoT) framework, a two-stage pipeline consisting of motion reasoning and guided generation. In the reasoning stage, a multimodal large language model serves as a cognitive planner to derive target skeletal keypoints and MetaQueries. These outputs subsequently function as explicit structural and semantic priors, providing the necessary guidance for the diffusion transformer to perform high-fidelity motion generation. Finally, built upon our label taxonomy, we present Human Motion-Bench, the first motion-centric benchmark equipped with multi-category fine-grained evaluation metrics. Extensive experiments demonstrate that AnyMotion achieves state-of-the-art performance across diverse editing scenarios.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "모션 편집 데이터셋/벤치마크, 언어모델 평가 관련성 불명확"
+        }
+      ]
+    },
+    "2612.14480": {
+      "arxiv_id": "2612.14480",
+      "paper_title": "Graph-grounded LLM Agent for Self-evolving Analog Testbench Generation",
+      "abstract": "Automated analog testbench generation remains a critical bottleneck in circuit verification, as existing approaches struggle to reconcile generation flexibility with verification completeness. We propose a graph-grounded large language model agent for self-evolving analog testbench generation. The framework constructs a hierarchical graph representation that integrates circuit structure and verification semantics, and formulates testbench generation as a finite-horizon Markov decision process to preserve verified progress during simulator-guided revisions. It further accumulates verification experience and transfers compatible decision priors across circuits, enabling continuous improvement without parameter updates. Experiments with six historical circuits and 32 distinct test circuits across three large language model backends demonstrate an average verified key performance indicator coverage of 76.42% within a budget of five model calls, outperforming the strongest independent baseline by 42.69 percentage points. With ten model calls, experience accumulation further increases coverage from 78.25% to 86.43%.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "테스트벤치 생성 에이전트 방법론, 벤치마크 아님"
+        }
+      ]
+    },
+    "2612.14537": {
+      "arxiv_id": "2612.14537",
+      "paper_title": "Beyond Hallucinated References: A Benchmark of RAG and Agentic Approaches for Claim Verification",
+      "abstract": "As AI-assisted writing becomes common, checking whether cited sources truly support scientific claims is increasingly important. Existing tools can detect non-existent references, but they do not address claim-source mismatch when citations are real but misused. We benchmark citation-grounded claim verification with two settings: standard retrieval-augmented generation (RAG) and an agentic RAG variant with iterative tool-based retrieval. Across three datasets (FEVER, MMLongBench, and the scientific Error Detection dataset) and four LLMs, performance drops substantially with task complexity. Agentic retrieval is not universally better than standard RAG: with Gemma-4 31B the former is consistently better, but with Qwen3.6-35B-A3B and GPT-OSS 120B it is only better on the two more complex datasets. GPT 5.4-mini degrades except on Error Detection. Increasing retrieval depth does not reliably improve Macro-F1 on the harder datasets, indicating that quantity of evidence alone is not the limiting factor; distinguishing retrieval quality from evidence interpretation requires oracle-evidence experiments that we leave to future work. Overall, robust citation verification requires reliable retrieval, strict output control, and model-specific agent design.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "기존 데이터셋 기반 RAG 비교, 재사용 자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.14640": {
+      "arxiv_id": "2612.14640",
+      "paper_title": "Measured Intervention Value Depends on the Evaluation Setting: Attribution in Discriminative VLM Hallucination Benchmarks",
+      "abstract": "Inference-time interventions improve VLM accuracy on discriminative hallucination benchmarks, but an accuracy gain does not show that the intervention adds sample-specific information about the ground-truth answer. We measure this information as Residual Intervention Value (RIV): the held-out log-loss reduction when a label predictor also receives the intervention response (the change in the Yes-No margin). Measured RIV depends on three choices: retained baseline information, source-image grouping, and predictor family. A compressed baseline creates apparent value even when the response is fully determined by the baseline state, because the response restores what was omitted. Our matched-predictor evaluation declares all three choices, matches folds, preprocessing, and selection between the two predictors, and allows selection to return the response-free predictor. On POPE, XGBoost NLL-RIV ($10^{-3}$) for LLaVA-1.5/VGA falls from $+57.5$ in a compressed, question-level setting to $-0.9$ once the baseline margin is retained and images are grouped. PAI, M3ID, and VGA on a 13B backbone show the same drop. The gap repeats across partitions and is not reproduced by logistic, spline-logistic, or MLP predictors. The evaluation does not return zero by construction: on AMBER, three of four backbone-intervention pairs keep positive NLL-RIV across alternative references and repeated grouped partitions, including LLaVA-1.5/VAF, which lowers accuracy. RIV therefore complements accuracy rather than ranking interventions, and an attribution claim holds only under the retained baseline information, transfer unit, and predictor family it declares.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "환각 벤치마크 평가 방법론, 새 자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.14646": {
+      "arxiv_id": "2612.14646",
+      "paper_title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
+      "abstract": "A dual-system robot can fail because its planner chose the wrong subgoal or because its policy could not execute the right one, and end-to-end success does not tell the two apart. We present RoboEscape, a benchmark of chained escape-room puzzles in Isaac Sim in which a mobile manipulator must discover clues and prerequisites and then physically act on them. RoboEscape diagnoses failures in two ways: it replaces the planner (System 2) or the executor (System 1) with a privileged reference at the subgoal handoff, and it reports success along six difficulty axes rated by humans rather than derived from model success. With execution supplied by the reference, the best of eight VLM planners escape one scenario, but none solves more than one of five puzzles in another; learned VLA executors succeed on 43% to 73% of puzzle trials. RoboEscape Dojo (RED), the accompanying platform, drives the simulated and real FFW-SG2 through one LeRobot and ROS 2 interface.",
+      "paper_updated": "2026-12-10T00:00:00Z",
+      "created_at": "2027-01-02T12:29:42Z",
+      "input_sha256": "1eb1476a2ec91a730cfbfcdd426753fb9f268acf841ef2bc87fa28cce5c00eca",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 플래너·VLA 진단용 탈출방 벤치마크 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -138525,10 +138863,30 @@
         "2612.13125",
         "2612.13165",
         "2612.13254",
-        "2612.13308"
+        "2612.13308",
+        "2612.13404",
+        "2612.13455",
+        "2612.13699",
+        "2410.09569",
+        "2508.04059",
+        "2603.16197",
+        "2605.22258",
+        "2605.26087",
+        "2606.05058",
+        "2606.13385",
+        "2608.13344",
+        "2609.34636",
+        "2612.13725",
+        "2612.13735",
+        "2612.13820",
+        "2612.14282",
+        "2612.14480",
+        "2612.14537",
+        "2612.14640",
+        "2612.14646"
       ],
-      "calls": 7,
-      "cost_usd": 0.5045
+      "calls": 8,
+      "cost_usd": 0.582
     }
   },
   "reaudits": [
