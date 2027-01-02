@@ -139031,6 +139031,366 @@
           "reason": "통합 멀티모달 모델 평가 프레임워크 SGU 제안"
         }
       ]
+    },
+    "2612.27238": {
+      "arxiv_id": "2612.27238",
+      "paper_title": "Benchmarking Large Language Models on Parallel Algorithmic Reasoning",
+      "abstract": "Large language models are widely-adopted in code generation, yet modern performance-critical applications demand programs that are both correct and fast, which increasingly relies on utilizing parallelism. Writing efficient parallel code is not simply a syntactic transformation; it demands specialized knowledge distinct from sequential paradigms, and deep algorithmic reasoning to optimize performance. Whether models can design such algorithms and match the performance of implementations by human experts remains an open problem. We present PABench, a benchmark for evaluating model-generated code on parallel algorithm design and implementation. It contains 50 problems, ranging from fundamental parallel primitives to tasks requiring nontrivial algorithmic reasoning. We categorize the problems based on their inherent difficulty, knowledge availability, and reasoning depth. Each problem provides correctness tests and performance inputs. Generated code is compared with sequential and parallel reference implementations written by human experts. The benchmark tests code generation from problem statements and parallelization of sequential reference code, each with and without algorithmic hints. We evaluate five models under one sequential and four parallel settings, producing 1,250 programs. Of the 1,000 parallel programs evaluated with 192 workers, 669 pass all correctness checks and complete within the time limit. Among these, 644 run faster than the sequential reference, but only 145 outperform the parallel reference. These results show that models often produce code that beats sequential baselines, but matching expert parallel implementations remains difficult. We analyze the models' performance based on different difficulty-knowledge-reasoning level combinations, evaluate the impact of hints and sequential references, and highlight case studies on typical model behaviors.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "병렬 알고리즘 코드 생성 벤치마크 PABench 제안"
+        }
+      ]
+    },
+    "2612.27494": {
+      "arxiv_id": "2612.27494",
+      "paper_title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+      "abstract": "Large language models (LLMs) unlearning seeks to remove targeted knowledge from trained models. However, existing evaluations often assess forgetting under benign conditions, leaving robustness to adversarial recovery unclear. We introduce RECAP (RECovery via Adversarial Probing), a systematic robustness evaluation protocol covering seven black-box attack methods and three prompting strategies across recall-based and recognition-based recovery. Our empirical study with RECAP shows that black-box adversarial probing can recover knowledge deemed forgotten under standard evaluation. Our experiments span five backbones and seven unlearning baselines, covering 252,000 instances from TOFU, a question-answering benchmark for targeted knowledge forgetting, and 1,072,980 instances from WMDP, a multiple-choice benchmark for hazardous knowledge unlearning. On TOFU, adversarial probing increases ROUGE-L by 21.6% and USECS by 26.7% relative to benign evaluation, while WMDP forget-set accuracy increases by 19.6%, shifting from below to above random matching. We further observe that instruction-tuned backbones are more susceptible to adversarial recovery than base models, and that several unlearning methods, particularly SimNPO and UNDIAL, remain vulnerable under black-box probing. We also propose Step Jailbreaking, a new attack template that achieves the strongest recognition-based recovery on WMDP. Overall, RECAP reveals vulnerabilities overlooked by benign evaluation, highlighting the need for robustness evaluation in LLMs unlearning.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "언러닝 강건성 평가 프로토콜, 재사용 자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.27619": {
+      "arxiv_id": "2612.27619",
+      "paper_title": "MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization",
+      "abstract": "Multidisciplinary design optimization (MDO) applies numerical optimization to engineering design problems that involve multiple disciplines. MDO problems with moderate to large numbers of design variables are solved using gradient-based MDO workflows. Implementing these workflows requires coding three components: the primal model mapping design variables to the objective and constraints, the derivative model computing the objective gradient and constraint Jacobian, and the overall MDO solution algorithm. Large language models (LLMs) can help reduce this implementation effort, which is a critical bottleneck in the use of these methods. However, no existing benchmark tests LLMs on their ability to implement and solve a broad suite of moderate- to high-dimensional MDO problems. We introduce MDOBench, a benchmark consisting of 66 MDO problems with an LLM-free harness that evaluates submissions using reference implementations that draw on open-source MDO codebases and the engineering literature. The primal model and derivative model are checked against the reference implementations, and candidate MDO solutions are checked by testing the first-order necessary conditions using reference-implementation gradients, circumventing the need for full lists of local minimizers. The problem suite has a modular design in which 98 human-verified reusable components compose to form 50 models that in turn yield the 66 optimization problems. We propose two scores: a leaderboard score based on task completion and runtime of generated code relative to the reference and an efficiency score comparing runtime relative to the fastest correct generated submission using a Dolan-Moré performance profile. The highest coding-agent leaderboard score on the optimization tasks was 64.7 out of 100. With the paper, we release the harness, the problem suite, and a review website. Website: https://mdobench.pages.dev",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "MDO 코딩 벤치마크 MDOBench 공개"
+        }
+      ]
+    },
+    "2612.27710": {
+      "arxiv_id": "2612.27710",
+      "paper_title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
+      "abstract": "Language-model coders that score research documentation are often validated against a few human labels. We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents. On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct. The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc. Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "의료 에이전트 벤치마크 감사 체크리스트, 기여 성격 불명확"
+        }
+      ]
+    },
+    "2612.27810": {
+      "arxiv_id": "2612.27810",
+      "paper_title": "DAL-PCQA++: A Multi-Task Benchmark for Distortion-Level and Language-Driven Point Cloud Quality Assessment",
+      "abstract": "Point Cloud Quality Assessment (PCQA) methods traditionally focus on predicting overall perceptual quality scores, providing limited insight into the types and severity of individual distortions. Moving toward interpretable and explainable PCQA requires evaluating whether models can identify these distortions and describe them accurately. We introduce DAL-PCQA++, an extended distortion-aware, language-annotated benchmark comprising 3,542 point clouds from four established PCQA datasets. It covers eleven annotation categories with severity or texture-identifiability levels, overall quality labels, and structured natural-language descriptions. We construct 46,046 instruction-style question-answer pairs spanning distortion presence detection, severity estimation, dominant distortion identification, overall quality classification, and quality description. Evaluation of six multimodal large language models shows that task-specific fine-tuning improves performance across these tasks, while zero-shot performance remains limited under the evaluated protocol. Models using rendered views generally outperform the evaluated point-based models in severity estimation and overall quality prediction. However, rare geometric distortions remain difficult to detect, and fluent quality descriptions can contain incorrect distortion attributes, highlighting the gap between readable explanations and perceptual accuracy. DAL-PCQA++ advances the development and evaluation of interpretable quality assessment by measuring how accurately models identify and communicate specific perceptual degradations. The dataset is publicly available at https://github.com/swarna96/DAL-PCQA-PP.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "포인트클라우드 품질평가 MLLM 벤치마크 공개"
+        }
+      ]
+    },
+    "2612.27883": {
+      "arxiv_id": "2612.27883",
+      "paper_title": "Evaluating the epidemiological fidelity of LLM-generated synthetic cardiovascular cohorts: A multi-country benchmarking study",
+      "abstract": "Objectives: Large language models (LLMs) can generate synthetic healthcare data, but their suitability for epidemiological research is uncertain. We assessed whether LLM-generated cardiovascular cohorts reproduce benchmark population characteristics and risk relationships, and whether epidemiologically informed prompts improve fidelity. Methods: Twenty-four open-weight and proprietary LLMs generated cohorts of adults aged 30-74 years without prior cardiovascular disease using a common zero-shot prompt. We compared them with four population-based studies from Australia, New Zealand, the United Kingdom, and the United States. Four models were also assessed under six prompting conditions, including prompts with epidemiological targets. Evaluation covered cohort characteristics, age-stratified distributions, correlations, and Cox model hazard ratios. Results: All models differed substantially from benchmarks in disease prevalence, smoking, socioeconomic status, and five-year cardiovascular event rates. Model size, reasoning capability, and proprietary deployment did not consistently improve realism. Target-informed prompts improved agreement for Google AI Mode but had inconsistent effects on open-weight models. Better agreement with population targets sometimes coincided with weaker correlations and did not ensure accurate hazard ratios. Conclusions: Plausible risk patterns do not establish population representativeness or valid downstream analyses. Suitability depends on the intended use and requires evaluation of both cohort characteristics and the analyses the data are intended to support.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "합성 코호트 충실도 평가, 재사용 평가자원 불명확"
+        }
+      ]
+    },
+    "2612.28138": {
+      "arxiv_id": "2612.28138",
+      "paper_title": "Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks",
+      "abstract": "We compare two language models on a fixed set of questions. Each model makes $R$ independent attempts per question. For every $1\\le k\\le R$, we give a finite-sample confidence interval for the difference in average probabilities of solving a question in $k$ attempts. Fractional weights let us use every subset of attempts without rounding $R/k$ down. The variance of a binary $k$-attempt score admits an unbiased estimate exactly when $2k\\le R$. For larger $k$, we bound the effect of overlap by counting questions solved exactly once. The resulting intervals use only success counts under independent model runs. For paired draws, one additional count per question recovers the interval based on the full pairs. We give separate bounds for lost pairings and for arbitrary dependence between runs. On 1,060 public mathematics questions with 128 attempts per model, simultaneous 95% lower bounds are positive at budgets 1 through 10 under independent runs and 1 through 8 under arbitrary cross-model dependence. Neither band establishes a loss at larger budgets.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "통계 추론 방법론, 새 벤치마크 자원 없음"
+        }
+      ]
+    },
+    "2612.28201": {
+      "arxiv_id": "2612.28201",
+      "paper_title": "MMAX-ja: A Japanese Audio Benchmark that Localizes, Extends, and Audits Its Source Benchmarks",
+      "abstract": "Standard benchmarks broadly evaluate large audio-language models (LALMs). However, regional audio understanding falls outside their scope. This paper proposes MMAX-ja, a Japanese audio understanding benchmark suite that extends MMAU, MMAU-Pro, and MMAR with regional sounds. MMAX-ja localizes the three benchmarks into Japanese (7305 items) to test universal audio understanding, and extends them with 775 items using Japanese-sourced audio to test how that understanding applies to regional sounds. A human-in-the-loop process with LLM-human quality gates translates and generates the items. Its cross-lingual verification also audits the original benchmarks, uncovering 394 questionable items that distort sub-category scores and 231 local-knowledge items that add difficulty beyond listening. Evaluations of five LALMs confirm that scores stay consistent across translation, and that the extended items assess audio understanding of regional sounds. We release our benchmark to foster reliable LALM evaluation in the Japanese context.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "일본어 오디오 벤치마크, 과제 언어가 한·영 아님"
+        }
+      ]
+    },
+    "2612.28293": {
+      "arxiv_id": "2612.28293",
+      "paper_title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
+      "abstract": "Game development is a continual process of building interacting gameplay mechanics while keeping their program logic, runtime behavior, and visual feedback consistent. As design requirements evolve, mechanics may be added, revised, or withdrawn, so verification needs to evolve with each version rather than simply evaluating the final game. However, existing game development benchmarks typically target a single mechanic or a complete game, with requirements and verification that never change. We therefore introduce GameEvoBench, a benchmark for evaluating multimodal coding agents under evolving game requirements. It comprises 360 multi-turn tasks derived from open-source Godot projects, each progressing through three to nine stages, where every stage builds on the previous one with a new request. At each stage, we verify the delivered version against all active requirements, checking that requested changes are implemented, earlier behavior is preserved, and withdrawn mechanics have no effect. For this verification, we design executable behavioral validators paired with a vision-language model that judges gameplay screenshots. Experiments show that even frontier models struggle to stay correct at every stage. To address this, we introduce Active Specification Memory, which makes the current requirements explicit at each stage and improves their performance. In addition, fine-tuning an open-source model on development trajectories collected from our tasks substantially improves its performance on external game development benchmarks.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "진화하는 요구사항 게임 코딩 에이전트 벤치마크"
+        }
+      ]
+    },
+    "2612.28470": {
+      "arxiv_id": "2612.28470",
+      "paper_title": "PACE-Bench: Evaluating Large Language Models on Exercise Science Reasoning and Safe Clinical Exercise Prescription",
+      "abstract": "Safe exercise guidance requires large language models (LLMs) to combine exercise-science reasoning, medical risk triage, and actionable program design. Static multiple-choice exams permit guessing shortcuts, and additive rubrics can mask unsafe advice. We introduce PACE-Bench to evaluate exercise-science reasoning (Track 1) and clinical exercise prescription (Track 2). Track 1 derives 1,111 shortcut-free variants from 953 expert-curated multiple-choice questions on identical concepts, testing open terminology recall, dose calculation, close-option discrimination, missing-premise detection, and multi-step reasoning. Track 2 covers 100 consultations across four clinical risk tiers, from routine and adapted plans to medical-clearance deferral and immediate refusal. A binary safety and compliance gate zeros responses with hard safety breaches or missing required single-turn actions. A validated cross-family panel of three models applies a 100-point, five-module rubric. Across six models from three families and two generations (Gemini-4-Carbon, GPT-6.2-sol, DeepSeek-V4.1-Flash, Gemini-3.7-Flash, GPT-5.5, and DeepSeek-V4-Pro), stripping answer choices reduces matched-concept accuracy by up to 30.1 percentage points. Gemini-4-Carbon leads GPT-6.2-sol by 11.24 percentage points on Track 1 and trails by 4.03 points on Track 2. DeepSeek-V4.1-Flash (89.22) and GPT-5.5 (88.56) earn the highest raw prescription scores and attach unauthorized exercise plans in high-risk scenarios. After gating, GPT-6.2-sol ranks first at 87.85. Executable dosing and follow-up monitoring remain bottlenecks for all six models. Requiring verbatim quotes reduces false blocking to 0.0% on 100 compliant controls. Blinded specialist validation yields 98.0% agreement within $\\pm 1$ point (49/50, mean absolute error 0.270), 79.2% overall safety agreement (19/24), and 0/15 severe misses.",
+      "paper_updated": "2026-12-25T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "운동과학 추론·처방 안전성 벤치마크 PACE-Bench"
+        }
+      ]
+    },
+    "2612.28509": {
+      "arxiv_id": "2612.28509",
+      "paper_title": "Are the Judges Really Listening? Causal Acoustic Grounding for Reliable Long-Audio Evaluation",
+      "abstract": "Recent audio-language models show strong performance on long-form audio tasks, and large language model (LLM)-based judges are widely used to evaluate such benchmarks. However, a subtle but critical flaw undermines the reliability of this evaluation pipeline: as generated text lengthens, both generator and judge models become increasingly reliant on language-model priors while gradually detaching from the actual audio content, thus producing untrustworthy evaluation results. To address this issue, we propose the Causal Acoustic Grounding (CAG) Loop, a closed-loop framework that enforces acoustic grounding on both the generation and evaluation sides. During generation, CAG employs a dual-stream suppression decoding strategy that adaptively attenuates the dominance of text priors when acoustic influence weakens. During evaluation, we devise a confidence metric to quantify the reliability of judge models by examining whether their outputs change correspondingly with semantic perturbations in audio signals. These metric scores are then converted into weights on the leaderboard, down-weighting judges that lack authentic audio perception. Experiments demonstrate that reliable long-audio evaluation requires both the generation and evaluation sides to be grounded in acoustic signals. The CAG loop effectively mitigates language prior reliance during generation, identifies judge models with insufficient acoustic grounding, and improves ranking stability under unreliable evaluation conditions. Furthermore, it provides a general framework for constructing long-form audio benchmarks that reflect genuine audio capabilities.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "장문 오디오 평가 프레임워크, 벤치마크 자원 불명확"
+        }
+      ]
+    },
+    "2612.28517": {
+      "arxiv_id": "2612.28517",
+      "paper_title": "From Local Edits to Repository Closure: A Benchmark and Evolved Skills for LaTeX Authoring Agents",
+      "abstract": "Current large language model agents can perform local LaTeX edits, but they struggle to maintain consistency across paper repositories. Open-loop editing also lacks mechanisms for continuous verification and correction. We define reliable scientific writing as preserving valid content while achieving Run Closure, Synchronization Closure, and Delivery Closure. Within this framework, we introduce TexAgent-Skills, which provides detailed LaTeX domain knowledge, establishes a closed-loop verification workflow, and evolves through failure feedback. To evaluate agents' closed-loop authoring capabilities, we construct TexAgentBench with 750 repository-level cases across six task families and 21 subtypes. Across three agent--model configurations, TexAgent-Skills improves average Completion on TexAgentBench from 0.614 under the No skill condition to 0.856. These results show that closed-loop verification helps improve the reliability of LaTeX authoring.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "LaTeX 저작 에이전트 벤치마크 TexAgentBench 구축"
+        }
+      ]
+    },
+    "2612.28533": {
+      "arxiv_id": "2612.28533",
+      "paper_title": "A Benchmarking and Evaluation Framework for Measuring the Performance of Large Language Models in Open-Ended Medical Question Answering",
+      "abstract": "Recent advances in large language models (LLMs) have generated significant interest in their application to medical question answering (QA), particularly for open-ended, patient-facing scenarios. However, existing evaluation approaches for medical QA often rely on narrow benchmark datasets and limited automatic metrics that fail to assess critical aspects of model responses, including reasoning quality, factual correctness, and uncertainty. This paper presents a comprehensive benchmarking and evaluation framework for assessing LLM performance in open-ended medication-related QA. To support this evaluation, we introduce MedicineQuAD, a benchmark dataset comprising 17,592 open-ended QA pairs derived from official medication information published by the Therapeutic Goods Administration (TGA). The dataset covers 1,466 unique medications and includes six standardized patient-oriented questions with both short and long expert reference answers. Using this benchmark, we evaluate 16 widely used LLMs spanning both decoder-only and encoder-decoder architectures under a standardized zero-shot prompting setting. Model outputs are assessed using 14 complementary lexical and semantic evaluation metrics designed to capture multiple dimensions of answer quality. Experimental results show that although modern LLMs can generate fluent responses, many models still exhibit limitations in domain specificity, factual consistency, and safety-critical reasoning. These findings highlight the importance of rigorous benchmarking frameworks and domain-grounded evaluation methodologies for the safe deployment of LLM-based systems in healthcare information applications.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "개방형 의약 QA 데이터셋 MedicineQuAD 공개"
+        }
+      ]
+    },
+    "2612.28670": {
+      "arxiv_id": "2612.28670",
+      "paper_title": "$M^3$-DETECT: Black-Box Auditing of Benchmark Contamination in Medical Multimodal Large Language Models",
+      "abstract": "Benchmark contamination can overstate the performance of medical multimodal large language models (MLLMs), yet independent evaluators rarely have access to model internals or training corpora. Generated reports alone are difficult to interpret because radiology templates, prompt sensitivity, and language familiarity can all resemble training-data reuse. We present $M^3$-DETECT, a black-box audit that uses only generated responses and organizes the analysis into three layers. Layer 1 measures recovery of distinctive content from a candidate report. Layer 2 tests whether this recovery persists across prompts and remains clinically consistent according to an external labeler. Layer 3 examines whether the signal follows the image-report association using matched, no-image, and clinical-decoy queries. Controlled correct-versus-shuffled pairing experiments and reverse queries test this attribution. Across controlled experiments, preserved image-report pairings produced a repeatable attribution signal. Shuffling suppressed this signal, and querying the image assigned during training restored it. The result was consistent across independent training runs and transferred across models and datasets, while detectability varied with exposure strength and model configuration. With frozen thresholds, the full pipeline yielded no observed false positives on held-out controls. Code available: https://github.com/Bean-Young/M3-DETECT",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "오염 탐지 감사 방법, 벤치마크 자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.28703": {
+      "arxiv_id": "2612.28703",
+      "paper_title": "LexBench-Web-Fetch: A Live-Web Content Acquisition Benchmark for Agent-Oriented Browsers and Web Tools",
+      "abstract": "As LLM-based agents advance in autonomous search, web browsing, and tool use, browsers and web tools have become critical infrastructure connecting agents to the open Web. To systematically evaluate their capabilities, we introduce Webstone (https://github.com/lexmount/webstone), an open evaluation framework supporting end-to-end evaluation across multiple tracks, benchmarks, and methods, with metrics for effectiveness, latency, and cost where applicable. Despite recent progress in static HTML extraction and end-to-end web agent evaluation, live-web content acquisition remains insufficiently evaluated as a standalone capability. Furthermore, a successful web request does not necessarily guarantee the delivery of usable content. To address these limitations, we present LexBench-Web-Fetch (LB-WF, https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch), a live-web content acquisition benchmark within Webstone's Web Fetch track. Its v5.0.0 release comprises 532 tasks across eight categories, covering static, dynamic, popular and access-restricted webpages, as well as articles, documents, embedded webpage media, and direct media files. Beyond HTTP status codes and text similarity, LB-WF employs task-specific acceptance contracts to programmatically verify the delivered text, structured records, resource links, and files under two evaluation scopes, namely main and full content. Experiments with five browser-based web-fetching configurations reveal substantial discrepancies between request success and task-compliant content delivery, as well as considerable performance variations across task categories. Through versioned benchmark resources (https://huggingface.co/Lexmount) and a publicly maintained leaderboard (https://webstone.lexmount.io), Webstone facilitates transparent, auditable, and multidimensional comparisons of agent-oriented browsers and web tools.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "라이브 웹 수집 벤치마크 LexBench-Web-Fetch"
+        }
+      ]
+    },
+    "2612.28726": {
+      "arxiv_id": "2612.28726",
+      "paper_title": "RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments",
+      "abstract": "Navigating among people requires reaching goals, avoiding pedestrians, and obeying spatial rules, yet arrival rates capture only the first. We introduce RAC-Nav (Reach, Avoid, Comply), combining a closed-loop benchmark (RAC-NavBench) with a real-time safety harness (RAC-Harness). RAC-NavBench spans 32 indoor, outdoor, and transitional scenes (1,701,012 m$^2$), 269 routes (15.8 km), and 1,614 PointGoal and vision-and-language navigation (VLN) episodes across three nested crowd loads. Evaluating 25 specialized policies, two open-source vision-language models, four frontier large language models (LLMs), and human teleoperation yields three findings on the paired subset. (I) Crowds collapse safe arrivals despite high compliance: with a local planner, frontier LLMs average 78.1% PointGoal and 61.7% VLN arrival in moderate crowds, yet only 21.1% and 12.5% arrive without robot-initiated contact (SafeSR), trailing human VLN (28.1%). (II) Delegation cuts API costs by up to 62% compared with discrete control yet lowers PointGoal SafeSR across all four models, whereas a 10 Hz predictive guard raises SafeSR without LLM calls. (III) Under blocking execution, pooled GPT-6.2 Astra SafeSR falls from 17.2% with simulation paused during inference to 6.3% in real time. Accordingly, RAC-Harness pairs asynchronous buffering with this guard without retraining, raising pooled SafeSR $5.2\\times$ to 32.8% in real time (28.1% VLN, matching observed human SafeSR), $2.7\\times$ to 46.9% paused, and real-time RAC-SR@80 from 4.7% to 25.0%. On quadruped and humanoid robots, it deploys directly, avoids pedestrians, and keeps moving during cloud calls. Safe social navigation thus requires evaluating arrival, avoidance, and compliance in real time while supervising local motion between decisions.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "로봇 내비게이션 벤치마크, LLM 평가 포함, 언어 불명확"
+        }
+      ]
+    },
+    "2612.28814": {
+      "arxiv_id": "2612.28814",
+      "paper_title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "abstract": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present \\textbf{FaithProfile-Bench}, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes \\textit{static descriptive faithfulness} from \\textit{dynamic temporal faithfulness}, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce \\textit{Counterfactual Temporal Faithfulness (CTF)}, a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "사용자 프로필 충실도 벤치마크 FaithProfile-Bench"
+        }
+      ]
+    },
+    "2612.28947": {
+      "arxiv_id": "2612.28947",
+      "paper_title": "Bilge-9B on a Single Laptop: A Local Evaluation of a Turkish Base Language Model against Gemma-2-9b and Qwen3-8B",
+      "abstract": "Bilge-9B-Base is an open-weight Turkish base model that TUBITAK BILGEM released in December 2026, and its developers have not published the protocol behind the benchmark scores on its model card. We evaluate the model on one laptop with 64 GB of unified memory and compare it with two base models of the same size, Gemma-2-9b and Qwen3-8B-Base, under one fixed protocol. The evaluation covers ten multiple-choice tasks with 9,071 items, 2,400 minimal pairs from TurBLiMP, and 511,026 characters of Turkish text. Bilge-9B obtains the best result of the three models in Turkish grammar (95.4% on TurBLiMP), in the prediction of recent Turkish text (0.671 bits per character), and in tokenizer efficiency (1.55 tokens per word). It also has the highest accuracy on two small question sets on Turkish culture and proverbs that we wrote for this study, although its margin over Gemma-2-9b on these sets is not statistically significant. Gemma-2-9b is ahead on all six Turkish benchmarks of reading comprehension, commonsense, and curriculum knowledge, by up to 17.6 points. Quantization to 4 bits reduces the memory of Bilge-9B from 16.9 to 4.8 GB and costs it up to 9.7 points of accuracy, whereas Gemma-2-9b loses at most 2.1 points. The weights of Bilge-9B are uncorrelated with those of Qwen3-8B, which is consistent with training from scratch.",
+      "paper_updated": "2026-12-21T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "터키어 모델 평가 위주, 한·영 과제 아님"
+        }
+      ]
+    },
+    "2612.28948": {
+      "arxiv_id": "2612.28948",
+      "paper_title": "Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling",
+      "abstract": "Large language models (LLMs) are increasingly deployed for mental-health support. Most existing benchmarks, however, focus on single-session dialogues, static reconstructions, or text-only interactions, falling short of evaluating therapeutic continuity across a full course of care. We introduce Omni-PsyBench, a Chinese-language benchmark for evaluating both text and speech language models in simulated multi-session cognitive behavioral therapy (CBT). We simulated a client grounded in diverse profiles that maintains persistent memory and evolving affective and cognitive states across sessions. To assess longitudinal competence, we built a multidimensional evaluation framework integrating clinical instruments with goal-oriented, client-state, and safety measures, refined via expert calibration and examined across multiple automated judges. We evaluated 22 text models and 11 speech systems, and we found frontier models were rated highly on empathy, yet rated relatively low among the CBT skills. We also observed that native interactive speech systems still trail cascaded text-to-speech pipelines, underscoring substantial room for improvement in end-to-end spoken counseling. By unifying stateful multi-session simulation, stage-aware clinical evaluation, and text-and-speech benchmarking, Omni-PsyBench provides a principled testbed for longitudinal, multimodal AI counseling systems. We release our evaluation code at https://github.com/Lingxi-mental-health/Omni-PsyBench",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "중국어 전용 상담 벤치마크, 한·영 아님"
+        }
+      ]
+    },
+    "2612.28950": {
+      "arxiv_id": "2612.28950",
+      "paper_title": "Gettier strikes again: A benchmark for event-centric multi-video claim verification",
+      "abstract": "Video evidence can appear to support a claim about an event while failing to establish crucial facts. Verifying real-world event claims is especially challenging: Systems must reason over incomplete and overlapping multi-modal evidence that spans different locations and times, and establishing a claim may require contextual knowledge beyond what the videos provide or what is available in trusted sources. We introduce The Gettier Event Benchmark (GEB) to evaluate whether models can determine when audiovisual evidence and explicitly supplied contextual facts jointly establish an event claim. GEB contains over 1,000 human-annotated event claims that require cross-video reasoning. We vary claims, evidence bundles, and grants---truthful contextual facts supplied during verification---and assign a separate label to each claim-evidence-grant family. GEB exposes a discrepancy between correctly judging what videos show and establishing claims about the depicted events. Across 8 VLMs we find the rate of false support for claims ranges between 74% and 92% despite correct judgments on matched observations about the same underlying videos. We also find that simply granting that all videos belong to the same event can flip a correct NOT ESTABLISHED verdict to an incorrect SUPPORTED verdict. To test whether verifiers distinguish claim truth from evidential support, we introduce Gettier Challenge Problems, a subset pairing true event claims with convincing but insufficient evidence, inspired by Gettier problems in epistemology.",
+      "paper_updated": "2026-12-18T00:00:00Z",
+      "created_at": "2027-01-02T12:32:21Z",
+      "input_sha256": "04e9bc5dd58111d5048d60d20169bf25abded2ec2f674d372fa6cae965d8869f",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "다중 비디오 주장 검증 벤치마크 GEB 제안"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -142621,10 +142981,30 @@
         "2606.07591",
         "2606.12837",
         "2608.10567",
-        "2608.11907"
+        "2608.11907",
+        "2612.27238",
+        "2612.27494",
+        "2612.27619",
+        "2612.27710",
+        "2612.27810",
+        "2612.27883",
+        "2612.28138",
+        "2612.28201",
+        "2612.28293",
+        "2612.28470",
+        "2612.28509",
+        "2612.28517",
+        "2612.28533",
+        "2612.28670",
+        "2612.28703",
+        "2612.28726",
+        "2612.28814",
+        "2612.28947",
+        "2612.28948",
+        "2612.28950"
       ],
-      "calls": 18,
-      "cost_usd": 1.3128
+      "calls": 19,
+      "cost_usd": 1.3821
     }
   },
   "reaudits": [
