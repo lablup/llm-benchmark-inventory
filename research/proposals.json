@@ -140405,6 +140405,366 @@
           "reason": "거울 반사 공간 추론 VLM 벤치마크 제안"
         }
       ]
+    },
+    "2612.33042": {
+      "arxiv_id": "2612.33042",
+      "paper_title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
+      "abstract": "Large language models now generate cryptographic code, and NIST has standardized the post-quantum ML-KEM as FIPS 203 and the lightweight Ascon as SP 800-232, replacing the round-three Kyber and Ascon v1.2 submissions. With CryptoCTBench, a benchmark for LLM-generated implementations of both standards, we ask whether models implement the superseded versions, whether their correct code is constant-time on the processors it targets, whether prompting helps, and whether a passing self-test can hide a broken cipher. In short, the flagship models mostly write correct code, but correct is not the same as constant-time. We collected 780 generations of C code for Ascon-AEAD128 and ML-KEM-768 from 13 model configurations under 3 prompt conditions, tested them against pinned vectors of both versions and for silent breakage, and checked the correct ones for divides on secret data per target, Valgrind taint and emulated Cortex-M0 cycle counts. The flagship models, chosen before the run, passed every official vector in 17 to 20 of 20 zero-shot samples, and none of the 556 samples that built and ran consistently implemented a superseded version. On an emulated Cortex-M0, 48.8% of the correct ML-KEM samples (-Os builds) had an input-dependent cycle count, and a rule for division on secret data found a divide that the Cortex-M0 keeps even at -O2 in 46.3% of them, where gcc on x86-64 keeps 1.7%; at -Os x86-64 keeps one in 52.9%. In the models that rarely wrote correct code, a passing self-test meant little: every sample of gpt-oss-120b and GPT-4o that passed its own test fails the official vectors, and 14 of gpt-oss-120b's 18 and 13 of GPT-4o's 13 such samples carry a breakage flag. We release the harness, prompts and data as CryptoCTBench, with the generated code marked as insecure.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "암호 코드 생성 LLM 벤치마크 공개, 영어 프롬프트 추정"
+        }
+      ]
+    },
+    "2612.33073": {
+      "arxiv_id": "2612.33073",
+      "paper_title": "QFEA-Bench: Benchmarking LLM-Based Agents on Repo-Level Quantum Feature Implementation",
+      "abstract": "LLM-based coding agents show promise for addressing the growing demand for quantum software features. However, benchmarks for evaluating repository-level quantum feature implementation remain limited. A central requirement is cross-component quantum semantic preservation: maintaining the physical meaning of quantum quantities across repository components and representation changes. We introduce QFEA-Bench, comprising 117 real feature requests from 11 quantum repositories, with reproducible Docker environments and executable tests covering quantum semantics, classical behavior, and interface contracts. Across three agents and five LLMs, the best setting resolves 59.0% of instances, requiring patches from all three independent agent runs to pass all selected tests. Resolution rates decrease for tasks with larger patches and greater dependence on quantum-domain reasoning. Analysis of 1,617 annotated test cases reveals that quantum-semantic tests have the lowest pooled F2P+P2P pass rates across agents. Tasks with quantum-semantic fail-to-pass tests are resolved less often than those without them (27.0% versus 52.1%). Among quantum-semantic categories, Application Semantics has the lowest test pass rates. We further inspect agent-submitted patches for all 38 instances unresolved across all settings and annotate the implementation defects underlying 1,907 failure observations across 280 test cases. Contract implementation is the most frequent root cause across the three main constraint categories. Within Application Semantics, representation conversion ranks second (31.3%). These findings highlight a central challenge for coding agents: translating mathematical results into the quantum representations required by applications while preserving their physical meaning across repository components.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "저장소 수준 양자 기능 구현 에이전트 벤치마크"
+        }
+      ]
+    },
+    "2612.33357": {
+      "arxiv_id": "2612.33357",
+      "paper_title": "DomainXiom: Auditable LLM Benchmarks for Closed Domains via Grounded Generation and Expert Interaction",
+      "abstract": "Organizations that deploy large language models (LLMs) on their own documents need benchmarks built from those documents. Pub- lic benchmarks do not cover them, domain experts are scarce, and the resulting dataset must withstand audit. The standard recipe generates question-answer (QA) pairs from retrieved passages and filters them with an LLM judge. In this setting it cannot abstain when the retrieved evidence is insufficient, discards borderline items without human review, reduces expert review to a binary verdict, and verifies items in isolation. We present DomainXiom, a construction pipeline that answers each limitation with one ele- ment: a sufficiency check before generation; nine automatic checks that route each candidate to acceptance, rejection, or expert review; an expert interface that measures every edit and requires a sub- stantive one on free-form answers; and a dataset-level check. The pipeline records check results and expert actions so that the deliv- ered benchmark can be audited. Deployed on a 59-million-character Korean defense corpus, it delivered 2,100 items (1,378 generated, 722 paraphrases), filled all 45 category quotas, and had every item reviewed by a domain expert at about one expert-minute per item. We found no evidence that retrieval-side metrics predict item yield. Automatic checks and experts rarely flagged the same items. And the dataset-level check found defects that no item-level check can observe and that had survived full expert review, among them a skewed answer key: repairing it moved the accuracy of both evalu- ated models by nearly twice the gap between them, while the gap itself did not move.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "한국어 국방 코퍼스 기반 벤치마크 구축 파이프라인"
+        }
+      ]
+    },
+    "2612.33378": {
+      "arxiv_id": "2612.33378",
+      "paper_title": "W3B: Recreating Legacy Enterprise Software to Benchmark Web Agents",
+      "abstract": "Many organizations continue to rely on legacy enterprise software, and it is unclear how well current web agents can navigate these systems. Their limited availability in public data is a major complication. While it is possible to recreate legacy applications using human experts, this approach is costly and difficult to scale. We introduce the World Wide Web Benchmark (W3B) to study AI performance in legacy software. It consists of 165 programmatically verifiable tasks across six synthetic environments simulating old enterprise applications. Moreover, combining evolutionary methods for environment generation with prior techniques such as reverse task synthesis reduces the needed human effort. We evaluate ten large language models (LLMs) totaling 1,650 task attempts. Our findings reveal a large 34.6 percentage-point gap in average task success rates between proprietary and open-weight models (78.5% vs. 43.9%). In general, SAP R/3 is the hardest of the six, mainly attributed to its spread of information. In light of this, we find evidence that increasing the number of unique views in a task can double the failure rates and thereby increase difficulty. This is an important finding that may help environment and benchmark designers to calibrate difficulty at generation time. In essence, W3B offers empirical insights and a scalable methodology for agent training and evaluation, with potential applications beyond the web domain.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "웹 에이전트 벤치마크 W3B 신규 제안"
+        }
+      ]
+    },
+    "2612.33417": {
+      "arxiv_id": "2612.33417",
+      "paper_title": "DeepVisualMath: Comprehensive Evaluation of Visual Mathematical Reasoning in Large Multimodal Models",
+      "abstract": "Visual mathematical reasoning requires integrating visual evidence with mathematical concepts, yet its evaluation in multimodal large language models (MLLMs) remains fragmented across benchmarks targeting limited domains and skills. We introduce DeepVisualMath, a unified benchmark and evaluation framework for holistic assessment of visual mathematical reasoning. The benchmark comprises 10,298 questions, organized into 7 categories, 18 subcategories, and 80 tasks, spanning applied sciences, continuous mathematics, relational geometry across dimensions, discrete mathematics and formal logic, plane geometry, contextual mathematics, and solid geometry. Beyond the benchmark, we provide an automated curation pipeline, a reproducible evaluation harness, and an automated error analysis framework for detailed diagnosis across the task hierarchy. Evaluation of 10 MLLMs reveals substantial and uneven performance gaps: across models scored on all questions, overall accuracy ranges from 15.50% to 51.36%, and the strongest model trails high school students by 34.38 points. Performance also varies markedly across mathematical domains; the leading model achieves 70.94% in continuous mathematics but only 13.89% on physics-grounded applied problems, highlighting limitations obscured by aggregate scores. These findings demonstrate that strong performance in one mathematical domain does not imply broad visual mathematical competence. DeepVisualMath provides a systematic foundation for evaluating these capabilities and identifying priorities for improving mathematical reasoning grounded in visual evidence.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "시각 수학 추론 멀티모달 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.33507": {
+      "arxiv_id": "2612.33507",
+      "paper_title": "IDS-LLMBench: Benchmarking Different Large Language Models for Network Intrusion Detection",
+      "abstract": "Classical machine-learning approaches to network intrusion detection offer limited adaptability and interpretability, motivating growing interest in large language models (LLMs). However, existing studies typically evaluate a single model with one prompt, focus on accuracy, and overlook strong classical baselines, significance tests, failed requests, and the influence of provided examples. We develop IDS-LLMBench, a controlled benchmark of 21 open-weight LLMs for binary intrusion detection on the recent IDS2025 dataset. Each model is evaluated in three prompting modes (zero-shot, few-shot with 10 fixed examples, and retrieval of the 8 nearest labeled flows) on 1,009 test flows, and compared with random forest and k-nearest-neighbour baselines. We add exact McNemar tests, a 909-flow held-out check, a few-shot example-draw ablation, a leave-one-attack-family-out test and a controlled latency measurement. Retrieval gives the highest accuracy for every model, with Gemma4:26b-a4b reaching 0.966. However, 13 of the 21 retrieval runs are statistically indistinguishable from one-nearest-neighbor (0.957), none significantly outperforms it, and all 21 are significantly worse than random forest (0.988). Few-shot accuracy depends strongly on which examples are drawn, and the best few-shot model changes with the draw. For an attack family absent from the pool, retrieval performs comparably to kNN (mean recall 0.11), while few-shot learning keeps partial, model-dependent recall (0.63-0.71) at the cost of more false alarms. In a controlled timing run in retrieval mode, the median time per request is 0.28 to 3.85 s for non-reasoning models and 1.6 to 19.8 s for reasoning models, and the most accurate retrieval model is also the fastest. We release the code, splits and prompts to reproduce the benchmark and extend it with new models and datasets.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "침입 탐지용 LLM 벤치마크, 코드·프롬프트 공개"
+        }
+      ]
+    },
+    "2612.33522": {
+      "arxiv_id": "2612.33522",
+      "paper_title": "FrontierSpatial: Holistic Evaluation of Spatial Reasoning in Large Multimodal Models",
+      "abstract": "Spatial reasoning is foundational to intelligent systems, yet its evaluation in multi-modal large language models (MLLMs) remains fragmented across narrow benchmarks that test isolated skills. We introduce FrontierSpatial, a unified bench- mark and evaluation framework for large-scale spatial reasoning. We consolidate 22 existing datasets into 7,838 questions paired with 11,825 images, organizedinto 7 categories, 19 sub-categories, and 65 fine-grained tasks spanning physical,geometric, knowledge-grounded, relational/causal, temporal, quantitative, and perceptual reasoning. Beyond the benchmark, we provide (1) an automated curation pipeline that distills over 60,000 source instances (50,000 admitted to the pipeline) into a balanced dataset and generalizes to other domains, (2) an automated evaluation harness for reproducible assessment of 16 state-of-the-art MLLMs, and (3) an automated error-analysis harness for fine-grained diagnosis across the task hierarchy. Our evaluation reveals large and uneven performance gaps across spatial skills (best model 45.20% vs. human 91.22%), with model rankings that shift across reasoning families, exposing systematic weaknesses that remain hidden in isolated benchmarks. FrontierSpatial provides a rigorous foundation for systematic, fine-grained evaluation and deeper understanding of multimodal spatial reasoning",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "공간 추론 멀티모달 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.33569": {
+      "arxiv_id": "2612.33569",
+      "paper_title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "abstract": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "로봇 사용 에이전트 벤치마크 및 생성 플랫폼"
+        }
+      ]
+    },
+    "2612.33615": {
+      "arxiv_id": "2612.33615",
+      "paper_title": "Feather v1.0: A light-weight modular framework for reproducible Earth system model evaluation and traceable AI-assisted interpretation applied to the EERIE ensemble",
+      "abstract": "High-resolution Earth system model simulations are growing in volume and complexity. Diagnostic frameworks automate data processing, statistics and visualization, but interpreting the many resulting figures remains largely manual, limiting the evaluation of multi-model, multi-member ensembles. We introduce Feather v1.0, a Python framework that integrates modular diagnostics, ensemble analysis, provenance tracking and AI-assisted interpretation. Its diagnostics cover atmospheric and oceanic mean states, including sea ice, and compare simulations with observations and, optionally, CMIP6 and HighResMIP benchmarks. Large Language Models (LLMs) use the figures and their machine-readable records to produce structured descriptions of spatial patterns, model differences and numerical results, while provenance and verification tools flag inconsistencies in inputs, processing and interpretation. We demonstrate Feather with the ten-member EERIE ensemble of four high-resolution coupled models over 1980-2014, estimating intermodel and intramodel spread against observations and the CMIP6 benchmark. Feather produced 681 figure descriptions, about 60 % with recorded summary statistics. Most numerical statements citing these statistics matched the stored values within 2 %. All descriptions are traceable to their figures and records through stored fingerprints, but their spatial and physical interpretations require expert review. A static dashboard shows figures, records and descriptions together. The report stage selected 13 figures under seven themes and drafted a LaTeX report of about 8,400 words that compiled without manual intervention. Applications to sea-surface-height variability and Köppen-Trewartha climate classification show how new analyses are added. Feather reduces repetitive processing and manual inspection, letting researchers focus on the scientific interpretation of model performance.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "지구system 모델 평가 프레임워크, LLM 벤치마크 아님"
+        }
+      ]
+    },
+    "2612.33656": {
+      "arxiv_id": "2612.33656",
+      "paper_title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "abstract": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of 11{,}861 sampled query-code pairs, between 58.9% and 92.6% of candidates marked as relevant by GPT-5.4 are absent from the original positive labels. To address this evaluation inconsistency, we adopt a unified protocol in which a single LLM judge re-annotates the top-10 retrieved candidates for every model under a fixed prompt, replacing heterogeneous annotation protocols with a consistent semantic standard. Applying a related idea at training time, we use a smaller LLM-supervised reranker to construct MegaCode, the largest semantically curated dataset for code search to date, with 193M positive (text, code) pairs, roughly an order of magnitude larger than prior curated corpora, and train a family of embedding models on it at four scales (0.5B-7B) with contrastive learning. Under the unified LLM-judged protocol, our fine-tuned 0.5B model achieves a higher average MRR@10 than the evaluated prior open code-retrieval embeddings with up to 8B parameters, while the fine-tuned 7B model outperforms the strongest baseline by 4.6 points.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코드 검색 벤치마크 재주석 및 MegaCode 데이터셋"
+        }
+      ]
+    },
+    "2612.33757": {
+      "arxiv_id": "2612.33757",
+      "paper_title": "Annotation overlap and publication-level dependence in rare-disease gene-prioritisation benchmarks: an evaluation framework applied to a retrieval-augmented language-model system",
+      "abstract": "Clinical AI benchmarks, including those for rare-disease gene prioritisation, are often transcribed from published case reports that may already be curated into the knowledge resources the evaluated tools read; this matters even when each publication contributes one case. When several cases share a publication, they are also not independent. We present an evaluation framework that measures this annotation overlap per case and clusters statistical inference on source publication. On 1047 Phenopacket Store cases from 415 publications (50-gene candidate lists), we evaluated Exomiser, LIRICAL, a model-free phenotype-similarity ranker, GenoAgent (a retrieval-augmented agentic system) and its no-retrieval language-model control, stratifying top-1 accuracy by whether the causal disease's HPO annotations cite the source publication. Overlap affected 73.1% of cases. LIRICAL, which reads those annotations, fell from 0.978 to 0.777 on overlap-absent cases, losing its 23-point lead over Exomiser, while every system not reading them rose (clustered system-by-overlap interaction p <= 1.3e-6), even after adjustment for curation depth. The model-free ranker had the highest full-cohort top-1 accuracy (0.926). On overlap-absent cases, GenoAgent's margin over both curated tools was significant case-level (p = 0.015, 0.014) but not under publication-clustered inference (p = 0.45, 0.41), because 20 of 22 net discordances came from one publication; superiority was therefore not established. Retrieval and the agentic workflow added 0.191 top-1 accuracy over the same language model (p < 0.001). Benchmarks built from published cases should report knowledge-source overlap and publication-clustered uncertainty.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "희귀질환 벤치마크 평가 프레임워크, 재사용성 불명확"
+        }
+      ]
+    },
+    "2612.33769": {
+      "arxiv_id": "2612.33769",
+      "paper_title": "HOP-CAT: Higher-Order Profile-Constrained Adaptive Testing for Efficient Multidomain LLM Evaluation",
+      "abstract": "Evaluating large language models (LLMs) on modern benchmarks often requires answering a large number of questions (items), making evaluation costly. Existing efficient evaluation methods typically reduce this burden by selecting small subsets of items to estimate overall benchmark scores or preserve model rankings. However, multidomain benchmarks are also used to assess performance in individual domains. Accurate overall score estimates can coexist with large domain-level errors, and some domains may remain entirely untested. We argue that efficient evaluation should preserve the information needed for the intended uses of benchmark scores. Accordingly, we formulate efficient multidomain evaluation as estimating a model's full-benchmark scores across all domains (its domain profile) under a fixed item budget while ensuring that every domain is directly tested. Drawing on content-constrained adaptive testing in psychometrics, we introduce HOP-CAT (Higher-Order Profile-Constrained Adaptive Testing), which combines a higher-order latent-trait model that shares information across domains, adaptive item selection that reduces uncertainty in domain score estimates, and a minimum-coverage constraint. Across six benchmarks, five item budgets, and 12,150 evaluation runs, HOP-CAT achieves the lowest domain profile estimation error among all compared methods in 22 of 30 benchmark--budget combinations while ensuring complete domain coverage. Averaged across benchmarks, HOP-CAT achieves significantly lower domain profile estimation error than all baseline methods at every budget of 50 or more items. More broadly, this work highlights the importance of considering the validity of score interpretations and uses when designing efficient LLM evaluations.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "효율적 평가 방법론, 새 벤치마크 여부 불명확"
+        }
+      ]
+    },
+    "2612.33913": {
+      "arxiv_id": "2612.33913",
+      "paper_title": "FoGen-QA: a literature-grounded benchmark for evaluating large language models in forensic genetics",
+      "abstract": "Forensic genetics researchers often need to know what a particular study found under specific experimental conditions. We developed FoGen-QA to assess how accurately large language models (LLMs) report these findings. The benchmark comprises 7,410 multiple-choice questions and 500 open-ended questions covering general knowledge (GK100) and findings from individual studies (G400). We evaluated four open-weight and proprietary LLMs in a closed-book setting without external retrieval, alongside a benchmark comparison with six forensic genetics researchers on a shared subset. On the sampled G400 questions, researchers consulting the primary literature achieved an FCR of 0.77, far surpassing the unaugmented models (0.15-0.45). Multiple-choice accuracy ranged from 48.4% to 68.5%. On open-ended questions, the fact coverage rate (FCR) decreased from 0.81-0.98 on GK100 to 0.19-0.43 on G400. Mixed-effects logistic regression showed that numerical knowledge and knowledge specific to individual studies were associated with lower odds of correct responses in both question formats. Models differed markedly in refusal behaviour, and follow-up prompting rarely converted refusals into fully correct responses. Even when models consistently selected the same option across three independent runs, 22.7-32.8% of such questions were answered incorrectly. These findings demonstrate that strong performance on general knowledge does not imply reliable knowledge of specific research findings. FoGen-QA provides a common evaluation framework for identifying weaknesses in LLMs and assessing the effectiveness of future approaches to improving their reliability in forensic genetics.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "법의유전학 QA 벤치마크 FoGen-QA 신규 제안"
+        }
+      ]
+    },
+    "2612.33931": {
+      "arxiv_id": "2612.33931",
+      "paper_title": "LawBranch: Branch-Aware Evaluation of Multi-Turn Legal Consultation",
+      "abstract": "Large language models (LLMs) hold promise for making legal consultation more accessible. In realistic legal consultation, however, user queries are often initially underspecified and incomplete, so legal experts must ask clarification questions over multiple turns to elicit missing legal facts. Since different answers can lead to substantially different legal reasoning and advice, existing benchmarks, which typically evaluate a single fixed scenario per case and report average-case metrics, obscure failures on consequential factual branches. Meanwhile, cloud-based LLMs achieve strong performance but incur high costs and privacy risks, whereas smaller local models are more affordable yet typically lack sufficient legal-reasoning capabilities. To address these gaps, we introduce LawBranch, a branch-aware Chinese civil-law benchmark comprising 1,500 human-verified cases and 5,399 factual branches. Further analysis reveals that both clarification and advice quality degrade consistently in multi-turn dialogue, while worst-branch reliability is at least 40% lower than the corresponding average-branch metric. We therefore propose Clarification-First Edge-Cloud Collaboration (CFCol), where a cloud agent handles clarification planning and legal advice generation, while an on-device agent and a memory manager are responsible for de-identification and dialogue coordination. Across diverse cloud and edge LLM instantiations, CFCol improves both clarification and advice performance, reduces cloud cost by at least 25%, and offers privacy advantages over cloud-only deployment.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "중국 민법 전용 벤치마크로 한·영 과제 아님"
+        }
+      ]
+    },
+    "2612.33932": {
+      "arxiv_id": "2612.33932",
+      "paper_title": "SpaCE-Eval: A Benchmark for Real-World Multi-Modal Reasoning",
+      "abstract": "Multi-modal Large Language Models (MLLMs) represent a significant advancement in artificial intelligence. Among the growing capabilities exhibited by MLLMs, abilities to understand and reason in real-world environments stand out as particularly vital as a fundamental prerequisite for a wide array of real-world applications. The current methods for evaluating MLLMs often fall short in their ability to comprehensively assess these crucial capabilities. However, being able to reason on complex environment-scale spaces, for example, room spaces, building spaces, and even urban spaces, and to predict the future and plan actions, is essential for humans and various autonomous agents to survive in the real physical world. To address these gaps, we propose a visual-question-answering benchmark, SpaCE-Eval (Spatial Reasoning, Commonsense Knowledge and Environment Interaction), designed to evaluate MLLM's reasoning abilities in real-world environments. As the name suggests, it challenges the models to reason on complex spatial scenarios, invoke commonsense knowledge of the physical world, and interact with the environment. The dataset consists of all new diagrams purposefully produced by humans, where diagram-question pairs are meticulously refined and selected through a rigorous pipeline. Additionally, with the benchmark, we evaluate a selection of leading MLLMs, both proprietary and open source. The results suggest that significant enhancement of MLLMs in reasoning in the real physical world is necessary to realise more advanced general artificial intelligence. Code and dataset available at https://github.com/xuyou-yang/SpaCE-Eval",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "실세계 멀티모달 추론 벤치마크 신규 제안"
+        }
+      ]
+    },
+    "2612.33941": {
+      "arxiv_id": "2612.33941",
+      "paper_title": "PartGround: Benchmarking, Analyzing, and Improving VLM-Based 3D Generation",
+      "abstract": "Vision-Language Models (VLMs) can generate editable 3D assets through code, complementing diffusion-based methods. Whole-object similarity alone cannot establish component, material, and relational fidelity in an assembled asset. To address this evaluation need, we introduce PartGround-Bench for reconstruction from reference images and supplied part specifications, with 1,195 manually annotated objects selected from 82,717 Blendkit models across 12 category groups. Supplying the target part decomposition decouples open-ended segmentation ambiguity from 3D construction and spatial assembly: fixed part correspondences and shared whole-object alignment enable direct scoring of overall shape, part geometry and completeness, per-part materials, and spatial relationships, preserving placement errors. We evaluate nine single-call configurations on the full benchmark and five agent configurations on a subset. Under Visual Part Guidance, two agents achieve similar mean IoU (0.370 and 0.372) but different mean Part-F1 (0.149 and 0.168). Higher reasoning effort accompanies better single-call geometry scores, without uniformly improving materials or reducing inter-part penetration. We further evaluate a reusable multi-agent modeling skill with shared planning and independent review, improving overall and part geometry, layout, and contact consistency across three agent configurations. For Kimi-K3 (max) under Visual Part Guidance, our relative gains are 5.9% in whole-object IoU, 17.4% in Part-F1, 3.2% in layout $Δ\\mathrm{AUC}$, and 4.7% in ContactF-AUC, demonstrating the effectiveness of our multi-agent modeling skill in improving geometric and relational fidelity.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "VLM 기반 3D 생성 벤치마크 PartGround-Bench"
+        }
+      ]
+    },
+    "2612.34004": {
+      "arxiv_id": "2612.34004",
+      "paper_title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived from real human activities to help embodied intelligence transfer from the laboratory to the real-world works. In the few-shot track, we fine-tune models on 10 human demonstrations for each of 95 tasks. The zero-shot track provides no demonstrations. In the ICL track, the model observes one human or robot demonstration at test time without updating its parameters. Beyond success rate, EmbodiGrade measures safety score, execution quality, latency, and Inertia-Weighted Displacement Error (IWDE), an open-loop metric that matches closed-loop model rankings with a Pearson correlation of above 0.90 on both simulation and real-robot datasets. Evaluating 21 models in controlled generalization settings, EmbodiGrade-Lab identifies new object positions and actions as the most challenging dimensions, whereas background, camera, and embodiment perturbations are handled comparatively well. EmbodiGrade-Real shows that real-world tasks remain demanding for VLM agents in terms of completion, safety and efficiency. Further, we verify the validity of human-data scaling, whose gains come from visual supervision together with data curation to enlarge the data pool from lower-quality data.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "체화 일반화 벤치마크 EmbodiGrade 신규 제안"
+        }
+      ]
+    },
+    "2612.34210": {
+      "arxiv_id": "2612.34210",
+      "paper_title": "A Complexity-Aware and Multidimensional Benchmark for Evaluating Large Language Models in Clinical Decision-Making and Hospital Operations",
+      "abstract": "Large language models (LLMs) are increasingly explored for clinical decision support and hospital operations, but their ability to solve medical problems with distinct computational structures remains unclear. We developed a complexity-aware benchmark encoding decision tasks through entities, attributes, rules, constraints, and outputs. It covers nine task families spanning polynomial-time (P), NP-complete feasibility, and NP-hard optimization, with 100 paired medical and symbolic instances per family across ten scales. We evaluated eight LLMs for answer correctness, solution feasibility, failure patterns, and optimization quality, using a distance-sensitive reference score ($S_d$) for NP-hard tasks. Our findings revealed substantial differences in model performance across computational complexity classes, with weighted accuracy highest on P tasks and lowest on NP-hard tasks. GPT-5.6 Sol achieved the highest weighted accuracy in all three classes. Scale effects also varied: accuracy declined with increasing scale in P tasks, showed no consistent trend in NP-complete tasks, and depended on task structure in NP-hard tasks. Correspondingly, token-limit errors were prominent in P and NP-complete tasks, whereas optimization errors dominated NP-hard tasks. Task-specific analyses linked these computational failures to clinical and operational decisions. Further analysis of NP-hard tasks showed that effective-answer counts and optimization quality were not consistently aligned. Paired comparisons further showed that the accuracy advantage of symbolic representation diminished across complexity classes, whereas medical framing was associated with higher optimization quality in diagnostic optimization. Together, these findings characterize the computational capabilities and limitations of LLMs in structured medical decision-making beyond answer accuracy alone.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "복잡도 기반 임상·병원 운영 LLM 벤치마크"
+        }
+      ]
+    },
+    "2612.34231": {
+      "arxiv_id": "2612.34231",
+      "paper_title": "A Hippocampus-Inspired Node Index for Biomedical RAG: What Helped and What Did Not on a Small, Lexically Strong Benchmark",
+      "abstract": "Retrieval-augmented generation (RAG) over biomedical text must find the right passage and show where it came from. Inspired by hippocampal indexing theory, we built a retrieval system over 13.9M chunks (drug labels, trial records, PubMed, PMC) that combines lexical search, a MeSH-anchored concept graph (2.9M nodes, 8.6M edges), personalized PageRank (PPR) spreading, and weighted rank fusion, and that lists the evidence trail of every answer. We ablate it cumulatively on a small, self-built 50-question benchmark (mostly drug, trial and numeric questions, which favor lexical search) whose relevance pool, extended by 548 question-chunk pairs graded by two LLM judges, covers every retrieved top-5 chunk. An in-memory node index ran at about 0.55 of the base time within the same run (probably an overestimate) and changed hit@5 by one question (0.740 vs. 0.760). Adding PPR (with our graph and seeds) lowered hit@5 to 0.600 (0 wins, 8 losses against base). Storing an evidence-chunk pointer on graph edges shrank the extra time PPR added; seeding PPR with one node per query concept recovered half of the loss (0.680), but PPR still did not beat the lexical baseline. A weight sweep shows that graph paths added no recall here and lowered P@5 once their summed fusion weight reached the lexical weight. We report these negative results, which hold for this graph, these seeds and this benchmark, and the limits of our relevance labels.",
+      "paper_updated": "2026-12-29T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "자체 소규모 벤치마크, 재사용 자원 여부 불명확"
+        }
+      ]
+    },
+    "2612.34255": {
+      "arxiv_id": "2612.34255",
+      "paper_title": "VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers",
+      "abstract": "Visual generative models based on diffusion or flow matching produce high-fidelity images and videos by aligning prompts with visual content in learned latent spaces. These spaces are opaque: when generation or editing fails, the error is difficult to trace directly to its source or correct in isolation. In contrast, programs offer an explicit, compositional alternative. Building on this explicit representation, coding agents powered by multimodal large language models can reason about a scene and compose it from visual primitives (e.g., in SVG, Pillow, or Blender), enabling precise control over task requirements while making individual drawing operations traceable to editable code. Moreover, executable code provides a shared interface for image and video generation, editing, and pixel-level prediction, allowing language models to tackle all task types through the same autoregressive next-token prediction mechanism. To study how well coding agents turn reasoning into visual outputs through code, we introduce ViSual-Code Bench (VS-Code Bench), extending multimodal evaluation beyond visual understanding to visual production and pixel-level prediction. VS-Code Bench comprises 1,373 instances, with 523 for image generation and editing, 500 for video generation and editing, and 350 for seven pixel-level vision tasks. We compare language models against open-source visual generative models and task-specific vision models using source-derived evaluation criteria, with documented adaptations. Coding agents excel at structured tasks and can even transfer styles across subjects. Their strengths extend to pixel-level prediction, where GPT-6.3 Astra with Codex beats specialists on five of seven tasks, though its denoising lead hinges on one exact reconstruction. Yet visual generators still lead on some appearance and motion metrics, pointing to a gap between precision and realism.",
+      "paper_updated": "2026-12-22T00:00:00Z",
+      "created_at": "2027-01-02T12:33:10Z",
+      "input_sha256": "a1156a80eb7462370c625631876b5d2bd2c6ca753963387bf93e92d28ede5b45",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "코딩 에이전트 시각 생성 벤치마크 VS-Code Bench"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -144075,10 +144435,30 @@
         "2612.32905",
         "2612.33010",
         "2612.33038",
-        "2612.33040"
+        "2612.33040",
+        "2612.33042",
+        "2612.33073",
+        "2612.33357",
+        "2612.33378",
+        "2612.33417",
+        "2612.33507",
+        "2612.33522",
+        "2612.33569",
+        "2612.33615",
+        "2612.33656",
+        "2612.33757",
+        "2612.33769",
+        "2612.33913",
+        "2612.33931",
+        "2612.33932",
+        "2612.33941",
+        "2612.34004",
+        "2612.34210",
+        "2612.34231",
+        "2612.34255"
       ],
-      "calls": 22,
-      "cost_usd": 1.5888
+      "calls": 23,
+      "cost_usd": 1.661
     }
   },
   "reaudits": [
