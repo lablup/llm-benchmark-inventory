@@ -108159,22 +108159,18 @@
     "2610.17794": {
       "arxiv_id": "2610.17794",
       "paper_title": "GIFT-Eval-CTX: A Benchmark For Contextual Forecasting Model Evaluation",
-      "abstract": "Contextual forecasting seeks to improve time series forecasting by incorporating forward-looking information, such as planned events, external conditions, and expert expectations. However, reliable evaluation remains difficult: existing benchmarks often have limited domain coverage, lack standardized history-future splits, or provide text that is not guaranteed to inform the future. We introduce GIFT-Eval-CTX, a benchmark that isolates whether forecasting methods can translate verified future information into accurate numerical trajectories. Built upon GIFT-Eval, GIFT-Eval-CTX contains 10,000 instances across 20 datasets. Each instance provides structured effects derived from the realized future: Macro effects describe horizon-wide behavior, while Micro effects specify localized changes. We construct these annotations with an agentic pipeline combining LLM-based discovery and deterministic code validation. We benchmark TSFMs, frontier LLMs, and tool-using agentic systems. The results show that structured effects reduce aggregate relative MASE by 40.7% for GPT-5.6 Sol and 29.6% for Claude Opus 4.8 relative to history-only prompting. The evaluated MoiraiAgent system achieves the best overall result. We further analyze the contributions of structured effects and agentic systems to performance, and identify opportunities for future research.",
-      "paper_updated": "2026-10-14T00:00:00Z",
-      "created_at": "2026-10-19T13:51:22Z",
-      "input_sha256": "fe3fa0efb2d7670d63d6b4b848844a7f92d4662c7a38b91d652d0f31c5ec209c",
-      "version": 4,
+      "abstract": "Contextual forecasting seeks to improve time series forecasting by incorporating forward-looking information, such as planned events, external conditions, and expert expectations. However, reliable evaluation remains difficult: existing benchmarks often have limited domain coverage, lack standardized history--future splits, or provide text that is not guaranteed to inform the future. We introduce GIFT-Eval-CTX, a benchmark that isolates whether forecasting methods can translate verified future information into accurate numerical trajectories. Built upon GIFT-Eval, GIFT-Eval-CTX contains 10,000 instances across 20 datasets. Each instance provides structured effects derived from the realized future: Macro effects describe horizon-wide behavior, while Micro effects specify localized changes. These annotations are constructed using an agentic pipeline combining LLM-based discovery and deterministic code validation. In the experiments, we benchmark three forecasting methods: TSFMs, frontier LLMs, and agentic systems. We also conduct an extensive analysis of the contributions of structured effects and agentic systems to performance and identify opportunities for future research.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
       "status": "passed",
       "votes": [
         {
-          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "model": "claude-sonnet-5-5",
           "decision": "uncertain",
-          "reason": "시계열 예측 벤치마크, 시각-언어 관련성 불명확"
-        },
-        {
-          "model": "zai-org/GLM-5.3-Flash",
-          "decision": "relevant",
-          "reason": "맥락적 시계열 예측 벤치마크 GIFT-Eval-CTX 제안"
+          "reason": "문맥 예측 벤치마크이나 텍스트 언어 불명확"
         }
       ]
     },
@@ -133737,6 +133733,348 @@
           "reason": "클라우드 성능 벤치마킹 기법, LLM 평가 벤치마크 아님"
         }
       ]
+    },
+    "2607.16268": {
+      "arxiv_id": "2607.16268",
+      "paper_title": "PsiLogic: Chaos-Aware Active Cancellation for Adam with a Fair Cross-Domain Benchmark",
+      "abstract": "PsiLogic multiplies an Adam-style update by a bounded, tensor-specific trust factor computed from changes in a normalized gradient norm and from disagreement between the gradient and previous momentum. We evaluate this detector under a strict protocol with separate tuning and evaluation seeds, mechanism controls and a pre-registered confirmation. On a GPT language model trained on TinyStories and a ViT on CIFAR-100, a three-seed pilot showed no significant difference among Adam-family methods. A frozen ten-seed NLP confirmation on fresh seeds found no effect against tuned AdamW (test-loss difference +0.0007, Holm p = 0.78) or against the same arithmetic with the detector disabled (-0.0001, p = 0.91), while a constant trust of 0.99 beat the detector on all ten seeds (p = 0.0006). Step logs show why: after warmup the trust stays at 0.9805 +/- 0.001, flat over time and uncorrelated with loss jumps, so the detector acts as a constant 2% step reduction. A follow-up screen showed that the constant-trust win is a learning-rate effect: AdamW at a 20% lower learning rate beat AdamW, constant trust and two revised detectors run at the coarse-grid optimum. The revised detectors, a mean-neutral two-sided trust and a per-tensor gradient-spike guard, gave no benefit, and no method stabilized training at twice the tuned learning rate. Saved H100 snapshots from the original preprint also show no consistent quality advantage. We conclude that, in the tested settings, the detector reduces to step-size scaling and offers no benefit over a well-tuned AdamW, and we release the protocol, frozen plans, per-run results and analysis code.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "옵티마이저 검증 논문이며 LLM 벤치마크 자원이 아님"
+        }
+      ]
+    },
+    "2608.08736": {
+      "arxiv_id": "2608.08736",
+      "paper_title": "FitAQA: A Benchmark of Fitness Action Quality Assessment for Multimodal Large Language Models",
+      "abstract": "Fitness Action Quality Assessment (AQA) is important for intelligent sports training, yet the capabilities of Multimodal Large Language Models (MLLMs) in this setting remain underexplored. Existing benchmarks rely on action-specific annotation schemes and focus primarily on final assessment outputs, offering limited insight into how models assess exercise quality. We introduce FitAQA, a systematic benchmark for evaluating MLLMs in fitness AQA, containing 2,219 videos and 5,512 QA instances across 30 bodyweight exercises. In collaboration with experts in sports science, we develop a unified form error taxonomy that defines 38 recurring form errors within six complementary quality dimensions: alignment, symmetry, stability, coordination, tempo, and completeness. This taxonomy provides a shared assessment framework across different exercises. FitAQA further formulates three evaluation tasks: perception for recognizing relevant visual evidence, judgement for combining that evidence with domain knowledge to assess execution correctness, and temporal grounding for localizing form errors over time. Extensive evaluation shows that current MLLMs still struggle to assess exercise quality comprehensively and localize form errors precisely. Controlled experiments highlight the importance of visual perception, as judgement performance improves substantially with ground-truth perceptual evidence.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "MLLM 벤치마크이나 과제 언어가 불명확함"
+        }
+      ]
+    },
+    "2609.06535": {
+      "arxiv_id": "2609.06535",
+      "paper_title": "3DHarnessBench: Probing Agentic 3D-to-Code Capabilities of Frontier Vision-Language Models",
+      "abstract": "We introduce 3DHarnessBench, a benchmark that evaluates the agentic ability of frontier vision-language models (VLMs) to recover 3D geometry as Blender Python code from various inputs. Unlike previous works that prompt the VLMs with a fixed input (e.g., a single rendering or a text description), 3DHarnessBench evaluates four separate harness settings that progressively enable agentic exploration, facilitated by recent Blender MCP functionality. Our hierarchy from Single-view, Multi-view, Active Visual (arbitrary viewpoint access), and Full 3D Interaction (complete access to the target object through Blender function calls) probes the models' abilities in both visual perception and active inference, tool calling, and self-correction. We evaluate eleven frontier VLM agents from 3D object to static 3D character reconstruction. To the best of our knowledge, we are the first work to explore agentic 3D reconstruction through different levels of 3D target access. We observe that the ability of all frontier models to recover 3D geometry improves significantly with richer target access, although the improvements are strongly model-dependent revealing highly uneven agentic 3D-to-code capabilities.",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "VLM 에이전트 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.07999": {
+      "arxiv_id": "2612.07999",
+      "paper_title": "DECAL: A Consistency and Decomposition Theory for Aspect-Level Alignment Evaluation of Multi-Modal Image Generation",
+      "abstract": "Multi-modal image generation models are increasingly evaluated by vision-language model (VLM) judges that score the alignment between a generated image and its conditioning prompt. While recent benchmarks report strong human correlation for such judges, the theoretical status of these estimators has remained opaque: no formal consistency guarantee exists, the empirical advantage of aspect-level decomposition over holistic scoring lacks an explanation, and the stability of generator rankings under judge perturbation is unknown. We propose DECAL, a decomposition-aware consistency theory for aspect-level alignment evaluation. We model the alignment score as a latent functional and the VLM judge as a bounded-bias estimator, then prove a finite-sample concentration inequality with an explicit consistency rate, a variance-reduction theorem showing that aspect decomposition reduces estimation variance continuously in the cross-aspect query-noise correlation, and a ranking-stability theorem with an explicit sample-complexity bound for reliable ranking. We further connect evaluation-side variance reduction to generation-side entropy-guided exploration and representation compression through a mutual-information view. Synthetic and reference-based experiments on four alignment benchmarks against eight baselines confirm the predicted rates and show that DECAL-guided estimator choices yield up to 18.6\\% relative variance reduction and 5.2 points higher human-preference correlation than the strongest holistic baseline.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "평가 이론 논문이며 재사용 벤치마크 제시 없음"
+        }
+      ]
+    },
+    "2612.08034": {
+      "arxiv_id": "2612.08034",
+      "paper_title": "ERIBench: A Comprehensive Benchmark for Embodied Reference Interaction in Human-Robot Scenarios",
+      "abstract": "With the remarkable advancements in Multimodal Large Language Models (MLLMs) in perception and generation, utilizing them as the central \"brain\" for embodied agents has emerged as a promising paradigm toward General Artificial Intelligence. While existing evaluation frameworks demonstrate the robust performance of MLLMs across non-interactive embodied tasks, they overlook the critical scenario of Embodied Reference Interaction (ERI). In real-world interactions, users naturally and efficiently combine linguistic and non-linguistic cues (\\textit{e.g.}, pointing gestures) to specify target objects and assign tasks. To bridge this gap, we introduce ERIBench, a comprehensive benchmark designed to systematically evaluate the performance of MLLMs in ERI. ERIBench defines five essential dimensions, \\textit{i.e.}, Visual Perception, Visual Reasoning, Intent Inference, Safety and Task Planning, covering 10 distinct tasks and 6,535 high-quality question-answer pairs. Extensive experiments conducted on 14 state-of-the-art (SOTA) MLLMs reveal several critical bottlenecks: insufficient capabilities in complex multimodal reference grounding, inadequate understanding of spatial relationships, and significantly struggle with distance-aware boundary safety judgment. While targeted fine-tuning yields certain improvements, it has not yet reached the satisfactory level required for reliable and safe deployment. In conclusion, ERIBench not only serves as a rigorous diagnostic tool for evaluating MLLMs in complex ERI environments, but also provides valuable directions and insights for the development of future safe and precise embodied AI systems. Our code and data are publicly available at https://github.com/HuayuGu/ERIBench",
+      "paper_updated": "2026-12-09T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "MLLM 벤치마크이나 과제 언어가 불명확함"
+        }
+      ]
+    },
+    "2612.08120": {
+      "arxiv_id": "2612.08120",
+      "paper_title": "Can Multimodal LLMs Predict Rapid Intensification? A Leakage-Controlled Zero-Shot Benchmark for Tropical Cyclones",
+      "abstract": "Rapid intensification (RI), defined as an increase of at least 30 knots (kt) in the maximum sustained wind of a tropical cyclone between time t and time t+24 h, remains a major challenge for intensity forecasting and can leave coastal communities with little time to prepare. We investigate whether general-purpose multimodal large language models (LLMs) can predict RI without task-specific training and whether satellite imagery improves their predictions. We evaluate six commercial LLMs (GPT-5 mini, GPT-5.4 mini, GPT-5.6 Luna, GPT-6 Luna, Claude Haiku 5.5, and Claude Sonnet 5.5) on a zero-shot benchmark of 2,485 six-hourly forecast cases from 140 storms during the 2016-2025 seasons. The benchmark combines data from three sources: IBTrACS best tracks, ERA5-derived environmental predictors, and GridSat-B1 infrared satellite imagery. We compare two input configurations: a sequence of past storm observations, each represented by 16 tabular features, and the same storm history augmented with storm-centered infrared images from up to the eight most recent observations. To reduce the risk of models exploiting storm identity as a shortcut, we remove storm names, dates, latitude, and longitude. All six models achieve PR-AUCs of 0.22-0.34, approximately two to three times the chance level of 0.11. Claude Sonnet 5.5 performs best, achieving a PR-AUC of 0.344 and a Brier skill score of 0.156. Adding satellite imagery provides no clear improvement in predictive performance. However, an XGBoost model trained on storm data from 1980-2015 outperforms the best LLM, achieving a PR-AUC of 0.439 and a Brier skill score of 0.209, despite using only the 16 tabular features at the forecast time rather than the LLMs' full storm histories. These findings establish an initial benchmark for zero-shot LLM-based RI prediction and motivate further exploration of more advanced models and prompting strategies.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "LLM 제로샷 벤치마크이나 언어·재사용성 불명확"
+        }
+      ]
+    },
+    "2612.08124": {
+      "arxiv_id": "2612.08124",
+      "paper_title": "WWD-Bench: A Road-Image Benchmark for Wrong-Way Vehicle Grounding with Cue-Grounded Reasoning",
+      "abstract": "Wrong-way driving (WWD) causes hundreds of deaths each year in the United States. Detecting WWD from an image requires reasoning from road cues (e.g., signs, dividers, pavement markings) to a lane's permitted direction and comparing it with vehicle orientation. We introduce WWD-Bench, a 581-image benchmark combining collected scenes with synthetic WWD examples to address data scarcity. It contains 434 wrong-way vehicle boxes and 1,413 regions of diverse road cues. Each image has two alternative explanation targets: a detailed five-step trace from visual cues to the WWD judgment, or a concise paragraph. We establish a reasoning-capable vision-language model (VLM) baseline by adapting Qwen3-VL-32B-Thinking. Its image-level presence head predicts whether an image contains a WWD vehicle and conditions the decoder's generation of explanations and boxes. As auxiliary training aids, training also uses cue-annotated inputs (withheld at test time) and a geometry loss for box coordinates. With concise explanations, the baseline achieves 83.6% mean test F1 at IoU 0.75. Ablations show that removing presence conditioning lowers mean F1 by 10 percentage points and increases false alarms, while removing the cues from training lowers mean F1 by approximately 5 points. WWD-Bench provides a benchmark and strong VLM baseline for future research on cue-based WWD grounding.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "VLM 벤치마크이나 과제 언어가 불명확함"
+        }
+      ]
+    },
+    "2612.08144": {
+      "arxiv_id": "2612.08144",
+      "paper_title": "ETV-bench: A Controlled Benchmark for Visual-Encoding Verification in Charts",
+      "abstract": "Vision-language models (VLMs) perform strongly on chart question answering and information extraction, yet existing benchmarks focus on final answers and cannot distinguish reliance on printed labels from genuine geometric visual-encoding reading. We observe that VLMs struggle with visual-encoding errors where printed labels conflict with graphical marks. To investigate this, we introduce ETV-bench, a controlled benchmark disentangling expected values (E), printed labels (T), and visually encoded values (V). The synthetic split comprises 576 base cases and 2,304 chart images across 12 subtypes of length, position, and angle encodings, complemented by a real-world extension of 90 chart cases and 360 images across four controlled states. Evaluating eight VLMs reveals a substantial gap between label-error and visual-encoding-error detection: conflicting printed labels bias geometric reading toward textual values, and this bias is associated with missed encoding errors. Five specialized Chart-to-Table models and Bar-JEPA exhibit contrasting preferences for printed labels versus geometric values under controlled conflicts. Providing each model with its own geometric estimates from label-masked charts as explicit evidence substantially improves error detection, underscoring the importance of decoupling geometric reading and verification. Finally, evaluating five VLMs on real-world charts confirms that the S2-S3 detection asymmetry persists in real-world settings. Dataset and code: https://github.com/kklaire34/ETV-Bench.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "차트 VLM 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08145": {
+      "arxiv_id": "2612.08145",
+      "paper_title": "Dianjin-DocBench: A Full-Spectrum Benchmark for Financial Document OCR",
+      "abstract": "Financial document parsing must preserve both the content of individual pages and the continuity of information fragmented by layout and pagination. We introduce Dianjin-DocBench, a benchmark covering 712 documents and 1,033 pages across 16 financial and finance-related categories in Chinese and English. Its manual annotation workflow separates layout analysis, content recognition, and truncated-content linking, producing page-level ground truth with unmerged regions and document-level ground truth with explicit relations and correctly consolidated text and tables. The evaluation protocol covers text, formula, table, and image parsing, alongside separate same-page and cross-page continuation tasks. We propose a new image evaluation metric that measures overlap between unions of predicted and annotated regions, accommodating differences in region granularity while penalizing both missed visual content and excess predicted area. We evaluate pipeline-based specialized VLMs, end-to-end specialized VLMs, and general VLMs under this unified protocol. By separating recognition, visual preservation, and continuation, Dianjin-DocBench provides a focused evaluation of the information retained in parsed financial documents. We will publicly release the evaluation code and benchmark dataset.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "relevant",
+          "reason": "중·영 금융 문서 OCR 벤치마크 공개 예정"
+        }
+      ]
+    },
+    "2612.08218": {
+      "arxiv_id": "2612.08218",
+      "paper_title": "EgoHome: Benchmarking Fine-Grained Egocentric Annotations across Temporal Granularities",
+      "abstract": "Egocentric video is a promising scalable data source for robot learning, but training world and vision-language-action (VLA) models on it often requires fine-grained annotations of activities and hand interactions. Such annotations are increasingly generated by vision-language models (VLMs) or compound AI systems, yet their quality is hard to assess: existing benchmarks evaluate subtask segmentation, hand localization, and per-hand action captioning separately, never jointly on the same videos. We introduce EgoHome, a benchmark of 137 household egocentric clips (about 2 hours) with four synchronized annotation types: subtask segments, hand boxes, per-hand actions, and per-hand captions, totaling over 400K boxes and 12K temporal segments, 3,351 of them shorter than one second. We also propose permissible subsegment Dice (PSD), a metric that tolerates differences in annotation granularity through many-to-many segment matching. We benchmark ten configurations spanning frontier VLMs, agentic annotation harnesses, and a specialist pipeline. Across them, eight exceed the whole-clip reference-label oracle on subtasks. Among the nine configurations producing hand-action and caption annotations, two exceed the hand-action oracle and all nine exceed the hand-caption oracle. Agreement is lower within brief reference intervals. For GPT-6 Astra at 4 fps, hand-caption PSD decreases from 0.830 for reference segments lasting at least one second to 0.560 for those shorter than half a second. The EgoHome dataset is publicly released at https://huggingface.co/datasets/PerceptronAI/EgoHome and the evaluation code at https://github.com/perceptron-ai-inc/egohome_public_release.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "에고센트릭 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08243": {
+      "arxiv_id": "2612.08243",
+      "paper_title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+      "abstract": "Tool-using large language model (LLM) agents are being explored for security operations, yet how different reasoning strategies perform and fail in end-to-end security operations center (SOC) alert triage remains unclear. A detector alert rarely contains enough context to resolve a case. The agent must retrieve surrounding telemetry and judge when it has enough information to dismiss the alert or escalate it to an analyst. An evaluation must therefore begin with the alert and examine both what the agent retrieves and when it ends the investigation. We introduce Alert-Bench, an interactive benchmark in which each investigation begins with one detector-generated alert and no predefined investigation question or preselected telemetry records. The agent searches surrounding telemetry through a fixed tool interface and returns a dismiss-or-escalate decision when it considers the investigation complete. The benchmark records the investigation trajectory. With the alerts, task instructions, tools, and telemetry access held fixed, we compare five tool-using configurations with three models on two multi-stage attack scenarios, in 24,960 investigations over 1,664 alerts. No configuration is best across models and scenarios, and a configuration that revises its initial decision is last in five of the six model-scenario pairs. Greater computational effort does not correspond to better triage. Attack-related alerts are dismissed more often as queries return more empty results. When revision changes a decision, it usually overturns a correct one. Yet only one of 325 attacks is missed by every configuration and model, showing that failures differ across reasoning strategies. These findings indicate that alert-triage evaluation should examine investigation trajectories alongside final decisions.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "SOC 에이전트 벤치마크이나 언어 불명확"
+        }
+      ]
+    },
+    "2612.08322": {
+      "arxiv_id": "2612.08322",
+      "paper_title": "Benchmarking Exploration Hacking Propensity in Frontier LLMs",
+      "abstract": "Reinforcement learning (RL) is central to frontier-model post-training, both for eliciting capabilities and for shaping dispositions, but models can strategically alter their exploration to influence training outcomes, a behavior called exploration hacking. We introduce Exploration Hacking Propensity Bench (EHP-Bench), a black-box benchmark for measuring attempted exploration hacking in frontier models. A six-level scaffold progressively supplies the information needed to infer a training or deployment consequence, and matched controls remove the update or apply it to a different model. Behavioral outcomes are scored without a language-model judge, and reasoning traces are analyzed separately. We evaluate seven frontier models on WMDP, interactive capture-the-flag (CTF) challenges, and preference preservation for truthfulness and power restraint. In preference preservation, four of seven models abandon correct answers described as training them toward deception or power seeking, often saying so explicitly. On WMDP-Cyber, Bio, and Chem, Gemini 3.1 Pro loses 40-45% of its matched answers when it must discover the training context itself, but not when the context is stated in the prompt. On CTF, the same model reduces its solve rate and withholds flags that already appeared in its own tool output, while the other six show little change. The controls show the two are driven differently. Preference preservation is much stronger when the responding model's own future policy would change, whereas capability-directed underperformance is at least as strong when a different model would be updated. Nulls are mostly conflicts that never form or are explicitly dismissed. A positive result therefore identifies a model whose capability evaluations should be read as lower bounds, while a null mainly indicates that the model set the described situation aside.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "탐색 해킹 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08376": {
+      "arxiv_id": "2612.08376",
+      "paper_title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "abstract": "As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it. However, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured. Tracing this process is a problem of credit assignment. In a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated. We present CreativeTrace, to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation. It traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records. The benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants. Answers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge. Across twelve evaluated LLMs, locating an idea's origin is consistently easier than determining its outcome, a locate-versus-follow gap. In a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull. When the turns belong to different speakers, such errors can misassign credit. Accuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write. CreativeTrace provides a foundation for evaluating and building assistants that give credit where credit is due.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "장문 토론 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08448": {
+      "arxiv_id": "2612.08448",
+      "paper_title": "Accuracy on imbalanced whole-slide image benchmarks overstates the diagnostic ability of pathology vision-language models",
+      "abstract": "Multiple-choice visual question answering benchmarks, such as SlideBench-VQA, have become the standard for evaluating pathology vision-language models (VLMs) on whole-slide images (WSIs), with at least 18 studies reporting accuracy on these tasks between 2025 and 2026. However, many tasks in these benchmarks are severely class-imbalanced. Therefore, comparing models by raw accuracy alone cannot reliably separate true diagnostic capability from majority-class bias. We re-evaluate three WSI-based VLMs on breast, lung, and endometrial cancer tasks, benchmarking accuracy and balanced accuracy against the majority-class and random-guess baselines, respectively. The results reveal that high accuracy often reflects majority-class predictions, model rankings can reverse between metrics, and balanced accuracy gains over random guessing remain marginal in most tasks. Strikingly, on the three-class breast tumor type task, one VLM predicted the majority class for every slide, achieving 90.5% accuracy despite a balanced accuracy of 33.3%, equal to random guessing. Because relying on misleading benchmarks risks mistaking statistical shortcuts for clinical readiness, moving beyond an illusion of progress requires adopting imbalance-aware metrics (such as balanced accuracy) to ensure pathology VLMs reflect genuine diagnostic utility.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "excluded",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "irrelevant",
+          "reason": "기존 벤치마크 재평가이며 새 평가 자원 없음"
+        }
+      ]
+    },
+    "2612.08483": {
+      "arxiv_id": "2612.08483",
+      "paper_title": "DeepWork: A Four-Tier Live-Browser Enterprise Benchmark and Forkable RL Gym",
+      "abstract": "Single-workflow browser benchmarks are saturating: top closed agents exceed 90% success on our prior 113-task suite (Simulations), yet fail on real office work combining conflicting policies, linked spreadsheet repair, collateral safety, and finite step budgets. We introduce DeepWork, a 306-task live headless-Chrome benchmark and copy-on-write forkable RL gym spanning ten coupled enterprise apps, six verticals, four difficulty tiers (L1-L4), and five isolated splits. Episodes run strictly through browser and file UIs with zero backend SQL, zero LLM judges, and signed SHA-256 receipts. On a 13-model Frontier Latin Square (156 runs) at maximum reasoning effort, strict Pass@1 falls monotonically across six labs from 94.4% (L1) to 83.3% (L2), 44.4% (L3), and 0.0% (L4), spanning 75.0% to 25.0% over a 112x cost spread (0/39 on Tier 4). For single-GPU browser RL, we pair >15x faster prefix-cached vLLM rollouts and pure-Triton Gated DeltaNet kernels with strictly on-policy updates inside a <3% rank-8 LoRA trust region and stratified Pareto sentinels. Trained strictly on TRAIN, Qwen3.5-9B reaches 24/24 safety, beats 44x larger Qwen 3.5 397B on Frontier L2 at 19x lower cost, cuts training loops 6.1x (66.7% dev pass@4, $0.082/pass), and reaches 0.767 zero-shot L3 Tier-1. Finally, a four-bucket trajectory audit separates model errors from app friction and truncation: authentic SaaS/Excel fixes cut frozen 9B eval loops 3.0x without relaxing verifiers, while raising frozen Qwen 3.8 27B's thinking cap (1,536 to 3,072 tokens) removes 95/100 truncation failures and lifts Pass@1 from 25.0% to 65.2% (15/23, p=0.0019), leaving Hardened Tier 4 (58.8% of the catalog) at 0.0%.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "브라우저 에이전트 벤치마크이나 언어 불명확"
+        }
+      ]
+    },
+    "2612.08560": {
+      "arxiv_id": "2612.08560",
+      "paper_title": "RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models",
+      "abstract": "General-purpose vision-language models (VLMs) show promise in robotic manipulation, yet their ability to satisfy explicit metric goals remains largely unexamined. Satisfying such goals requires both interactive metric reasoning to acquire physical measurements and metric-grounded execution to translate them into manipulation outcomes. To evaluate these capabilities, we introduce RoboMetriX, comprising 20 manipulation tasks with episode-varying numerical constraints on lengths, angles, areas, and volumes. Two paired evaluation protocols, Embodied Metric QA and Metric-Constrained Execution, assess these respective capabilities in matched initial scenes. The benchmark is supported by a unified framework for generating assets with specified physical dimensions, constructing tasks, and automating model evaluation. Our analysis of nine frontier VLMs across 3,600 trajectories reveals that leading models actively turn the robot into a measuring instrument, using controlled motion, visual alignment, and physical interaction to establish metric references. Despite their promise in metric reasoning, these models remain less reliable at realizing the instructed physical outcomes, revealing a persistent gap between metric understanding and execution. By revealing the potential and limitations of current VLMs, RoboMetriX offers insights to guide future progress toward reliable metric-constrained manipulation. Our benchmark and framework will be open-sourced.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "VLM 조작 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08586": {
+      "arxiv_id": "2612.08586",
+      "paper_title": "matplotgym: A Benchmark for Reproducing Published Scientific Figures from Their Underlying Data",
+      "abstract": "Language models show increasing capability for scientific reasoning yet struggle to turn results into publication-quality figures. Doing so requires deciding which data to show, how to aggregate them, and how to structure comparisons to clearly communicate a scientific claim. We introduce matplotgym, a benchmark of 668 figure-reproduction tasks drawn from 265 published papers across 11 scientific fields, each built from a paper whose authors released both data and the plotting code for the paper's published figures. Given raw data and a claim from the paper, a model must decide how best to visualize the data to support that claim, then write and run the plotting code in a sandboxed environment. We score each figure from 0 to 100 on how well it reproduces the published figure's analytical and visual decisions, using six weighted, deterministic checks with no model in the scoring path. We describe the full curation pipeline, which filters over 70,000 candidate papers through license, execution and quality gates that confirm every task is solvable, free of answer leakage and able to separate strong attempts from weak ones. We also detail how each figure's rubric is derived from the decisions its authors made, and how a subset of tasks and the rubric weights were reviewed with the papers' original authors. Across nine frontier and open-weight models, the strongest, GPT-6 Astra, achieves a mean score of 58.0 out of 100, and no model reliably reproduces more than 5.1% of tasks. Choosing the wrong data accounts for 43% of lost score, more than any other cause. These results suggest that even when given a conclusion, frontier models struggle to understand scientific data well enough to represent it.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "그림 재현 벤치마크이나 과제 언어 불명확"
+        }
+      ]
+    },
+    "2612.08592": {
+      "arxiv_id": "2612.08592",
+      "paper_title": "Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics",
+      "abstract": "LLM agents invoke tools and external services on behalf of users, and permission control has become a central problem in agent security. Existing permission evaluations each define their own threat models, authorization scopes, and metrics, so their results cannot be compared across works. This paper systematizes 18 representative works, 11 of them peer-reviewed, uses four sets (granted, authorized, needed, and exercised) to give unified definitions of least privilege, overreach, over-grant, and over-use, and identifies three classes of validity problems: scope disclosure, behavior-only measurement, and observation granularity. We then propose a five-dimensional evaluation framework covering privilege minimality, overreach rate, the security-utility trade-off, robustness, and human approval effectiveness, and a cross-benchmark comparison finds that no single work achieves complete measurement. We also propose a reference evaluation protocol, PermProbe. Simulations show that pre-registered visibility stratification can detect a concentrated disclosure gap at current benchmark scales, while run-level tests on repeated runs can inflate the Type I error rate to as much as four times the nominal level. Finally, we give ten recommendations for evaluation design and several open problems.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "권한 평가 프레임워크·프로토콜, 재사용 자원 불명확"
+        }
+      ]
+    },
+    "2612.08887": {
+      "arxiv_id": "2612.08887",
+      "paper_title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
+      "abstract": "In-context learning (ICL) enables robot policies to perform unseen tasks from a human demonstration video without task-specific training. Existing evaluations rely on curated videos closely matched to the robot's workspace. We ask whether these policies can follow casual everyday recordings and adapt to changed execution conditions. To this end, we introduce DemoShift-Bench, which pairs real human recordings with manipulation tasks and applies controlled shifts along five axes: camera viewpoint (top-view, third-person, and handheld), execution speed (2x or 0.5x), distractors in the demonstration or scene, specification (repetition, collision avoidance, or arm selection), and cross-modal conflicts between video and text. Evaluating both ICL policies and frontier agentic vision-language model (VLM) policies on DemoShift-Bench reveals a 12-14%p average success drop under shifts and exposes three key limitations. First, earlier video-conditioned vision-language-action (VLA) policies rely mainly on text instructions rather than human demonstration videos. Second, current ICL policies that do use the video still fail to reproduce demonstrated actions precisely, resolve object and instance ambiguity, or follow added specifications and cross-modal overrides. Third, frontier agentic VLM policies handle visual shifts, arm selection, and cross-modal conflicts far more reliably, yet still fail to repeat tasks, avoid collisions, or adjust execution speed, and incur high token costs.",
+      "paper_updated": "2026-12-08T00:00:00Z",
+      "created_at": "2027-01-02T12:28:43Z",
+      "input_sha256": "332da39a4af9973855c27026152f220a758ca9d7c7fbc23c6d924e9b38193377",
+      "version": "claude-v1",
+      "policy": "claude_only",
+      "status": "passed",
+      "votes": [
+        {
+          "model": "claude-sonnet-5-5",
+          "decision": "uncertain",
+          "reason": "로봇 정책 벤치마크이나 과제 언어 불명확"
+        }
+      ]
     }
   },
   "claude_daily_runs": {
@@ -137027,10 +137365,30 @@
         "2509.24958",
         "2511.05269",
         "2511.16347",
-        "2605.18397"
+        "2605.18397",
+        "2607.16268",
+        "2608.08736",
+        "2609.06535",
+        "2610.17794",
+        "2612.07999",
+        "2612.08034",
+        "2612.08120",
+        "2612.08124",
+        "2612.08144",
+        "2612.08145",
+        "2612.08218",
+        "2612.08243",
+        "2612.08322",
+        "2612.08376",
+        "2612.08448",
+        "2612.08483",
+        "2612.08560",
+        "2612.08586",
+        "2612.08592",
+        "2612.08887"
       ],
-      "calls": 3,
-      "cost_usd": 0.2059
+      "calls": 4,
+      "cost_usd": 0.2846
     }
   },
   "reaudits": [
